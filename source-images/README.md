@@ -15,12 +15,14 @@ That's it. No renaming needed. Claude reads each image to see what it is and rou
 ## One folder per project
 
 - `octafast/` — Octafast Fun Delivery brand identity
-- `sydney-airport/` — Sydney Airport 100 Years Annual Report
-- `whelton/` — Whelton School of Marketing session deck
-- `wwf-earth-hour/` — WWF India Earth Hour campaign poster
-- `sabio/` — SABIO Group trade-show branded environment
 - `two-one-o/` — Two One O Skin Science brand + packaging
-- `dmi/` — Digital Marketing Institute (already populated)
+- `globally-united/` — Globally United
+- `sydney-airport/` — Sydney Airport 100 Years Annual Report
+- `niti-aayog/` — Niti Aayog
+- `wharton/` — Wharton School of Marketing session deck
+- `dmi/` — Digital Marketing Institute (6 placeholders — replace with full export)
+- `wwf-earth-hour/` — WWF India Earth Hour campaign posters
+- `sabio/` — SABIO Group trade-show branded environment
 
 ## What's useful per project
 
