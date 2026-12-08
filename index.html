@@ -169,19 +169,15 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .hss-tags{display:flex;gap:8px;flex-wrap:wrap;}
 .hss-tag{font-size:0.72rem;padding:4px 12px;border-radius:100px;background:var(--accent-soft);color:var(--accent);font-weight:600;border:1px solid rgba(91,60,245,0.15);}
 .hss-right{display:flex;flex-direction:column;gap:12px;}
-.hss-card{background:var(--bg-soft);border:1.5px solid var(--border);border-radius:14px;padding:18px 20px;transition:var(--transition);}
-.hss-card:hover{border-color:var(--accent);box-shadow:var(--shadow-sm);}
-.hss-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
-.hss-card-title{font-size:0.82rem;font-weight:700;color:var(--text-primary);}
-.hss-card-badge{font-size:0.65rem;padding:3px 9px;border-radius:100px;font-weight:700;}
-.badge-done{background:rgba(34,197,94,0.1);color:#16A34A;}
-.badge-live{background:rgba(91,60,245,0.1);color:var(--accent);}
-.hss-bars{display:flex;flex-direction:column;gap:6px;}
-.hss-bar{height:6px;border-radius:3px;background:var(--border);}
-.hss-bar.grad{background:var(--gradient);}
-.hss-bar.w95{width:95%;}.hss-bar.w75{width:75%;}.hss-bar.w55{width:55%;}
-.hss-bar.w85{width:85%;}.hss-bar.w65{width:65%;}.hss-bar.w45{width:45%;}
-.hss-bar.w80{width:80%;}.hss-bar.w60{width:60%;}.hss-bar.w40{width:40%;}
+.hss-feature{display:block;border-radius:14px;overflow:hidden;background:var(--bg-soft);border:1.5px solid var(--border);transition:var(--transition);text-decoration:none;color:inherit;}
+.hss-feature:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-3px);}
+.hss-feature-media{aspect-ratio:4/3;overflow:hidden;background:var(--bg-soft);position:relative;}
+.hss-feature-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+.hss-feature:hover .hss-feature-media img{transform:scale(1.05);}
+.hss-feature-info{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.hss-feature-client{font-size:0.88rem;font-weight:700;color:var(--text-primary);line-height:1.3;}
+.hss-feature-link{font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:.04em;white-space:nowrap;}
+.hss-feature-link::after{content:' \2192';}
 .hss-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--bg-soft);border-top:1px solid var(--border);}
 .hss-progress{display:flex;gap:6px;}
 .hss-dot{width:6px;height:6px;border-radius:50%;background:var(--border);cursor:pointer;transition:all 0.3s;border:none;padding:0;}
@@ -762,49 +758,45 @@ body { overflow-x: hidden !important; width: 100% !important; }
         <div class="hero-showcase-toolbar">
           <div class="hero-showcase-dots-mac"><span></span><span></span><span></span></div>
           <div class="hero-showcase-tabs">
-            <div class="hstab active" onclick="hsGoTo(0)">Presentation Design</div>
+            <div class="hstab active" onclick="hsGoTo(0)">E-Learning</div>
             <div class="hstab" onclick="hsGoTo(1)">Annual Reports</div>
-            <div class="hstab" onclick="hsGoTo(2)">E-Learning</div>
-            <div class="hstab" onclick="hsGoTo(3)">Whitepapers</div>
+            <div class="hstab" onclick="hsGoTo(2)">Session Decks</div>
+            <div class="hstab" onclick="hsGoTo(3)">Campaigns</div>
           </div>
         </div>
         <div class="hero-showcase-track-wrap">
           <div class="hero-showcase-track" id="hs-track">
 
-            <!-- SLIDE 1: Presentation Design -->
+            <!-- SLIDE 1: E-Learning / DMI -->
             <div class="hero-showcase-slide">
               <div class="hss-content">
                 <div class="hss-left">
-                  <div class="hss-category">Presentation Design</div>
-                  <div class="hss-title">Slides that command the room.</div>
-                  <div class="hss-desc">From executive briefings to investor pitches &mdash; we transform raw content into structured, visual, on-brand decks that communicate with authority. Delivered in 24 hours.</div>
+                  <div class="hss-category">E-Learning &amp; Certification</div>
+                  <div class="hss-title">Course materials that earn trust.</div>
+                  <div class="hss-desc">For global certification bodies and training institutes &mdash; module systems, course covers and learning spreads built to signal authority and scale across chapters.</div>
                   <div class="hss-tags">
                     <span class="hss-tag">PowerPoint</span>
-                    <span class="hss-tag">Google Slides</span>
-                    <span class="hss-tag">Keynote</span>
-                    <span class="hss-tag">24hr turnaround</span>
+                    <span class="hss-tag">Course systems</span>
+                    <span class="hss-tag">Multi-module</span>
+                    <span class="hss-tag">Brand-aligned</span>
                   </div>
                 </div>
                 <div class="hss-right">
-                  <div class="hss-card">
-                    <div class="hss-card-head"><span class="hss-card-title">Q4 Strategy Deck &mdash; 28 slides</span><span class="hss-card-badge badge-done">Delivered</span></div>
-                    <div class="hss-bars"><div class="hss-bar grad w95"></div><div class="hss-bar w75"></div><div class="hss-bar w55"></div></div>
-                  </div>
-                  <div class="hss-card">
-                    <div class="hss-card-head"><span class="hss-card-title">Investor Pitch &mdash; Series B</span><span class="hss-card-badge badge-live">In progress</span></div>
-                    <div class="hss-bars"><div class="hss-bar grad w85"></div><div class="hss-bar w65"></div><div class="hss-bar w45"></div></div>
-                  </div>
+                  <a class="hss-feature" href="work/dmi.html">
+                    <div class="hss-feature-media"><img src="images/work/dmi.webp" alt="Digital Marketing Institute DMI Pro course design" loading="lazy"></div>
+                    <div class="hss-feature-info"><span class="hss-feature-client">Digital Marketing Institute</span><span class="hss-feature-link">View case study</span></div>
+                  </a>
                 </div>
               </div>
             </div>
 
-            <!-- SLIDE 2: Annual Reports -->
+            <!-- SLIDE 2: Annual Reports / Sydney Airport -->
             <div class="hero-showcase-slide">
               <div class="hss-content">
                 <div class="hss-left">
                   <div class="hss-category">Annual &amp; Impact Reports</div>
                   <div class="hss-title">Publications worth keeping.</div>
-                  <div class="hss-desc">Typography-led, data-rich annual reports designed to communicate impact at the highest level &mdash; for print, digital, and every screen in between.</div>
+                  <div class="hss-desc">Typography-led, data-rich reports designed for investor-grade rigour and civic weight &mdash; from financial statements to centenary editions, delivered as one coherent book.</div>
                   <div class="hss-tags">
                     <span class="hss-tag">InDesign</span>
                     <span class="hss-tag">Print-ready</span>
@@ -813,68 +805,56 @@ body { overflow-x: hidden !important; width: 100% !important; }
                   </div>
                 </div>
                 <div class="hss-right">
-                  <div class="hss-card">
-                    <div class="hss-card-head"><span class="hss-card-title">Impact Report 2024 &mdash; 72 pages</span><span class="hss-card-badge badge-done">Delivered</span></div>
-                    <div class="hss-bars"><div class="hss-bar grad w95"></div><div class="hss-bar w80"></div><div class="hss-bar w60"></div></div>
-                  </div>
-                  <div class="hss-card">
-                    <div class="hss-card-head"><span class="hss-card-title">NGO Annual Review &mdash; 48 pages</span><span class="hss-card-badge badge-done">Delivered</span></div>
-                    <div class="hss-bars"><div class="hss-bar grad w85"></div><div class="hss-bar w65"></div><div class="hss-bar w40"></div></div>
-                  </div>
+                  <a class="hss-feature" href="work/sydney-airport.html">
+                    <div class="hss-feature-media"><img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy"></div>
+                    <div class="hss-feature-info"><span class="hss-feature-client">Sydney Airport</span><span class="hss-feature-link">View case study</span></div>
+                  </a>
                 </div>
               </div>
             </div>
 
-            <!-- SLIDE 3: E-Learning -->
+            <!-- SLIDE 3: Session Decks / Whelton -->
             <div class="hero-showcase-slide">
               <div class="hss-content">
                 <div class="hss-left">
-                  <div class="hss-category">E-Learning &amp; Training</div>
-                  <div class="hss-title">Learning content that actually works.</div>
-                  <div class="hss-desc">Hundreds of course modules, standardized templates, and brand guidelines &mdash; built for consistency at scale across entire e-learning platforms.</div>
+                  <div class="hss-category">Session &amp; Teaching Decks</div>
+                  <div class="hss-title">Decks that work live and later.</div>
+                  <div class="hss-desc">Session-style presentation design built to hold a live room and survive as a self-paced study artefact &mdash; one deck doing two jobs, without doubling the slide count.</div>
                   <div class="hss-tags">
-                    <span class="hss-tag">LMS-ready</span>
-                    <span class="hss-tag">Slide modules</span>
-                    <span class="hss-tag">Templates</span>
-                    <span class="hss-tag">High volume</span>
+                    <span class="hss-tag">PowerPoint</span>
+                    <span class="hss-tag">Keynote</span>
+                    <span class="hss-tag">Modular</span>
+                    <span class="hss-tag">Template-ready</span>
                   </div>
                 </div>
                 <div class="hss-right">
-                  <div class="hss-card">
-                    <div class="hss-card-head"><span class="hss-card-title">Medical CME Modules &mdash; 500+ slides</span><span class="hss-card-badge badge-done">Ongoing</span></div>
-                    <div class="hss-bars"><div class="hss-bar grad w95"></div><div class="hss-bar w75"></div><div class="hss-bar w55"></div></div>
-                  </div>
-                  <div class="hss-card">
-                    <div class="hss-card-head"><span class="hss-card-title">Corporate L&amp;D Series &mdash; 12 modules</span><span class="hss-card-badge badge-live">In progress</span></div>
-                    <div class="hss-bars"><div class="hss-bar grad w80"></div><div class="hss-bar w60"></div><div class="hss-bar w40"></div></div>
-                  </div>
+                  <a class="hss-feature" href="work/whelton.html">
+                    <div class="hss-feature-media"><img src="images/work/whelton.webp" alt="Whelton School of Marketing Social Media Marketing Trends session deck" loading="lazy"></div>
+                    <div class="hss-feature-info"><span class="hss-feature-client">Whelton School of Marketing</span><span class="hss-feature-link">View case study</span></div>
+                  </a>
                 </div>
               </div>
             </div>
 
-            <!-- SLIDE 4: Whitepapers -->
+            <!-- SLIDE 4: Campaigns / WWF -->
             <div class="hero-showcase-slide">
               <div class="hss-content">
                 <div class="hss-left">
-                  <div class="hss-category">Whitepapers &amp; Publications</div>
-                  <div class="hss-title">Research made readable.</div>
-                  <div class="hss-desc">Long-form editorial design that transforms dense research into authoritative publications &mdash; structured for expert audiences, designed for credibility.</div>
+                  <div class="hss-category">Campaigns &amp; Advocacy</div>
+                  <div class="hss-title">One idea, delivered cleanly.</div>
+                  <div class="hss-desc">Campaign posters and advocacy materials for NGOs and global movements &mdash; a single clear visual device, sized for everything from a phone feed to a billboard.</div>
                   <div class="hss-tags">
-                    <span class="hss-tag">Whitepapers</span>
-                    <span class="hss-tag">Research papers</span>
-                    <span class="hss-tag">Brochures</span>
-                    <span class="hss-tag">Newsletters</span>
+                    <span class="hss-tag">Poster</span>
+                    <span class="hss-tag">Digital &amp; print</span>
+                    <span class="hss-tag">Advocacy</span>
+                    <span class="hss-tag">NGO</span>
                   </div>
                 </div>
                 <div class="hss-right">
-                  <div class="hss-card">
-                    <div class="hss-card-head"><span class="hss-card-title">Policy Brief &mdash; 24 pages</span><span class="hss-card-badge badge-done">Delivered</span></div>
-                    <div class="hss-bars"><div class="hss-bar grad w90"></div><div class="hss-bar w70"></div><div class="hss-bar w50"></div></div>
-                  </div>
-                  <div class="hss-card">
-                    <div class="hss-card-head"><span class="hss-card-title">Research Series &mdash; Q1 2025</span><span class="hss-card-badge badge-live">In progress</span></div>
-                    <div class="hss-bars"><div class="hss-bar grad w85"></div><div class="hss-bar w60"></div><div class="hss-bar w40"></div></div>
-                  </div>
+                  <a class="hss-feature" href="work/wwf-earth-hour.html">
+                    <div class="hss-feature-media"><img src="images/work/wwf.webp" alt="WWF India Earth Hour campaign poster" loading="lazy"></div>
+                    <div class="hss-feature-info"><span class="hss-feature-client">WWF India &mdash; Earth Hour</span><span class="hss-feature-link">View case study</span></div>
+                  </a>
                 </div>
               </div>
             </div>
