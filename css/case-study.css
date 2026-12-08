@@ -75,8 +75,27 @@ img{max-width:100%;display:block;}
 .cs-chapter-media img{width:100%;height:auto;display:block;}
 .cs-chapter-media.frame{padding:28px 28px 0;}
 .cs-chapter-media.frame img{border-radius:var(--radius);}
+.cs-chapter-media.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:transparent;border-radius:0;overflow:visible;}
+.cs-chapter-media.two > .cell{border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-soft);}
+.cs-chapter-media.stack{display:grid;grid-template-columns:1fr;gap:24px;background:transparent;border-radius:0;overflow:visible;}
+.cs-chapter-media.stack > .cell{border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-soft);}
 .cs-chapter-caption{font-size:0.86rem;color:var(--text-muted);margin-top:14px;padding-left:4px;}
-@media (max-width:860px){.cs-chapter-head{grid-template-columns:1fr;gap:18px;margin-bottom:28px;} .cs-chapter-head h2{max-width:none;} .cs-chapter{padding:48px 0;} .cs-chapter-media{border-radius:var(--radius-lg);}}
+@media (max-width:860px){.cs-chapter-head{grid-template-columns:1fr;gap:18px;margin-bottom:28px;} .cs-chapter-head h2{max-width:none;} .cs-chapter{padding:48px 0;} .cs-chapter-media{border-radius:var(--radius-lg);} .cs-chapter-media.two{grid-template-columns:1fr;gap:16px;}}
+
+/* INTERLUDE — full-bleed image beat between hero and first chapter */
+.cs-interlude{padding:40px 0;}
+.cs-interlude-media{border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-soft);}
+.cs-interlude-media img{width:100%;height:auto;display:block;}
+@media (max-width:860px){.cs-interlude{padding:24px 0;} .cs-interlude-media{border-radius:var(--radius-lg);}}
+
+/* COLOR SWATCHES */
+.cs-swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:var(--radius-xl);overflow:hidden;}
+.cs-swatch{padding:28px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-size:0.86rem;line-height:1.5;}
+.cs-swatch.dark{color:#fff;}
+.cs-swatch.light{color:var(--text-primary);}
+.cs-swatch .hex{font-weight:700;letter-spacing:.02em;}
+.cs-swatch .rgb{opacity:0.72;font-size:0.78rem;}
+@media (max-width:860px){.cs-swatches{grid-template-columns:1fr 1fr;}.cs-swatch{min-height:140px;}}
 
 /* PULLQUOTE */
 .cs-pull{padding:64px 0;}
