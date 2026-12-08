@@ -1274,7 +1274,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
     <p style="max-width:560px;margin-top:20px;">A selection of presentations, reports and brand work built around complex content &mdash; delivered fast, refined until it&apos;s exactly right.</p>
     <div class="work-grid">
 
-      <a class="work-card fade-up" href="#" onclick="return false;">
+      <a class="work-card fade-up" href="work/dmi.html">
         <div class="work-media">
           <img src="images/work/dmi.webp" alt="Digital Marketing Institute &mdash; DMI Pro course cover" loading="lazy">
           <div class="work-view">VIEW</div>
@@ -1285,7 +1285,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
         </div>
       </a>
 
-      <a class="work-card fade-up" href="#" onclick="return false;">
+      <a class="work-card fade-up" href="work/sydney-airport.html">
         <div class="work-media">
           <img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy">
           <div class="work-view">VIEW</div>
@@ -1296,7 +1296,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
         </div>
       </a>
 
-      <a class="work-card fade-up" href="#" onclick="return false;">
+      <a class="work-card fade-up" href="work/whelton.html">
         <div class="work-media">
           <img src="images/work/whelton.webp" alt="Whelton School of Marketing &mdash; Social Media Marketing Trends session deck" loading="lazy">
           <div class="work-view">VIEW</div>
@@ -1304,6 +1304,17 @@ body { overflow-x: hidden !important; width: 100% !important; }
         <div class="work-meta">
           <h3>Whelton School of Marketing</h3>
           <div class="work-caption"><span>Presentation Design</span><span class="dot"></span><span>Session Deck</span></div>
+        </div>
+      </a>
+
+      <a class="work-card fade-up" href="work/wwf-earth-hour.html">
+        <div class="work-media">
+          <img src="images/work/wwf.webp" alt="WWF India &mdash; Earth Hour campaign poster" loading="lazy">
+          <div class="work-view">VIEW</div>
+        </div>
+        <div class="work-meta">
+          <h3>WWF India &mdash; Earth Hour</h3>
+          <div class="work-caption"><span>Campaign</span><span class="dot"></span><span>Poster</span></div>
         </div>
       </a>
 
@@ -1315,17 +1326,6 @@ body { overflow-x: hidden !important; width: 100% !important; }
         <div class="work-meta">
           <h3>Octafast</h3>
           <div class="work-caption"><span>Brand Identity</span><span class="dot"></span><span>Food Delivery</span></div>
-        </div>
-      </a>
-
-      <a class="work-card fade-up" href="#" onclick="return false;">
-        <div class="work-media">
-          <img src="images/work/wwf.webp" alt="WWF India &mdash; Earth Hour campaign poster" loading="lazy">
-          <div class="work-view">VIEW</div>
-        </div>
-        <div class="work-meta">
-          <h3>WWF India &mdash; Earth Hour</h3>
-          <div class="work-caption"><span>Campaign</span><span class="dot"></span><span>Poster</span></div>
         </div>
       </a>
 
@@ -1545,7 +1545,15 @@ body { overflow-x: hidden !important; width: 100% !important; }
 
 <script>
 // PAGE NAV
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
+// Deep-link handling for return from case study pages
+(function(){
+  var valid=['home','work','services','about','contact'];
+  function routeFromHash(){var h=location.hash.replace('#','');if(valid.indexOf(h)>-1)showPage(h);}
+  function routeFromSession(){var g=sessionStorage.getItem('goto');if(g&&valid.indexOf(g)>-1){sessionStorage.removeItem('goto');showPage(g);}}
+  window.addEventListener('DOMContentLoaded',function(){routeFromSession();if(!sessionStorage.getItem('goto'))routeFromHash();});
+  window.addEventListener('hashchange',routeFromHash);
+})();
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);});
 function toggleMenu(){var m=document.getElementById('mob-menu');m.style.display=m.style.display==='flex'?'none':'flex';}
 
