@@ -376,20 +376,18 @@ footer{background:#07071A;padding:80px 0 40px;}
 /* WORK PAGE */
 .page-hero{padding:180px 0 80px;position:relative;overflow:hidden;}
 .page-hero p{font-size:1.1rem;}
-.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:60px;}
-.work-card{background:white;border:1.5px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;transition:var(--transition);box-shadow:var(--shadow-sm);}
-.work-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);border-color:var(--accent);}
-.work-visual{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:32px;}
-.work-info{padding:32px 36px;}
-.work-tags{display:flex;gap:8px;margin-bottom:14px;}
-.work-tag{font-size:0.72rem;padding:5px 12px;border-radius:100px;font-weight:700;}
-.work-tag.primary{background:var(--accent-soft);color:var(--accent);}
-.work-tag.secondary{background:var(--bg-soft);color:var(--text-muted);border:1px solid var(--border);}
-.work-card h3{font-size:1.1rem;font-weight:700;margin-bottom:10px;line-height:1.4;}
-.work-card p{font-size:0.95rem;margin-bottom:22px;line-height:1.75;}
-.work-stats{display:flex;gap:28px;padding-top:18px;border-top:1px solid var(--border);}
-.work-stat strong{display:block;font-size:0.95rem;font-weight:700;}
-.work-stat span{font-size:0.78rem;color:var(--text-muted);}
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:64px 32px;margin-top:72px;}
+.work-card{display:block;cursor:pointer;text-decoration:none;color:inherit;}
+.work-media{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--bg-soft);}
+.work-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1);}
+.work-card:hover .work-media img{transform:scale(1.035);}
+.work-view{position:absolute;left:22px;bottom:22px;width:78px;height:78px;border-radius:50%;background:var(--text-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;letter-spacing:.16em;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease;pointer-events:none;}
+.work-card:hover .work-view{opacity:1;transform:translateY(0);}
+.work-meta{padding:22px 6px 0;}
+.work-meta h3{font-size:1.4rem;font-weight:700;margin-bottom:10px;letter-spacing:-0.015em;line-height:1.25;}
+.work-caption{display:flex;align-items:center;gap:10px;font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.13em;font-weight:600;flex-wrap:wrap;}
+.work-caption .dot{width:3px;height:3px;border-radius:50%;background:var(--text-muted);display:inline-block;}
+@media (max-width:768px){.work-grid{gap:48px 16px;margin-top:50px;} .work-media{border-radius:18px;} .work-meta h3{font-size:1.2rem;} .work-view{width:64px;height:64px;font-size:0.6rem;left:14px;bottom:14px;}}
 
 /* SERVICES FULL */
 .svcs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;}
@@ -1271,14 +1269,88 @@ body { overflow-x: hidden !important; width: 100% !important; }
 <section class="page-hero">
   <div class="blob blob-1"></div>
   <div class="container" style="position:relative;z-index:1;">
-    <div class="label">Our work</div>
+    <div class="label">Selected work</div>
     <h1>Projects that speak <span class="grad">for themselves.</span></h1>
-    <p style="max-width:520px;margin-top:20px;">A selection of presentation and editorial design projects &mdash; each built around the client&apos;s content, delivered fast, and refined until it&apos;s exactly right.</p>
+    <p style="max-width:560px;margin-top:20px;">A selection of presentations, reports and brand work built around complex content &mdash; delivered fast, refined until it&apos;s exactly right.</p>
     <div class="work-grid">
-      <div class="work-card"><div class="work-visual" style="background:linear-gradient(135deg,rgba(91,60,245,0.08),rgba(192,132,252,0.12));"><div style="width:80%;background:white;border-radius:12px;padding:22px;box-shadow:0 8px 32px rgba(91,60,245,0.12);border:1px solid rgba(91,60,245,0.1);"><div style="height:8px;border-radius:4px;background:linear-gradient(135deg,#5B3CF5,#C084FC);width:70%;margin-bottom:16px;"></div><div style="display:flex;gap:8px;margin-bottom:12px;"><div style="flex:1;height:38px;background:#F8F7FF;border-radius:6px;"></div><div style="flex:2;height:38px;background:#F8F7FF;border-radius:6px;"></div></div><div style="height:5px;background:#EBEBF5;border-radius:3px;width:80%;margin-bottom:7px;"></div><div style="height:5px;background:#EBEBF5;border-radius:3px;width:55%;"></div></div></div><div class="work-info"><div class="work-tags"><span class="work-tag primary">E-Learning</span><span class="work-tag secondary">Presentation</span></div><h3>Medical E-Learning Presentation System</h3><p>A complete presentation design system for a European medical education platform &mdash; 500+ slide modules, standardized templates, and brand guidelines.</p><div class="work-stats"><div class="work-stat"><strong>500+</strong><span>Slides</span></div><div class="work-stat"><strong>3 yrs</strong><span>Partnership</span></div><div class="work-stat"><strong>Europe</strong><span>Region</span></div></div></div></div>
-      <div class="work-card"><div class="work-visual" style="background:linear-gradient(135deg,rgba(34,197,94,0.06),rgba(16,185,129,0.05));"><div style="width:80%;background:white;border-radius:12px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,0.07);border:1px solid #EBEBF5;"><div style="font-weight:700;font-size:0.875rem;margin-bottom:16px;">Impact Report 2024</div><div style="display:flex;gap:6px;align-items:flex-end;margin-bottom:14px;"><div style="width:16px;height:22px;background:rgba(91,60,245,0.15);border-radius:3px;"></div><div style="width:16px;height:38px;background:rgba(91,60,245,0.3);border-radius:3px;"></div><div style="width:16px;height:30px;background:rgba(91,60,245,0.45);border-radius:3px;"></div><div style="width:16px;height:52px;background:rgba(91,60,245,0.65);border-radius:3px;"></div><div style="width:16px;height:44px;background:#5B3CF5;border-radius:3px;"></div></div><div style="height:5px;background:#EBEBF5;border-radius:3px;width:90%;margin-bottom:7px;"></div><div style="height:5px;background:#EBEBF5;border-radius:3px;width:65%;"></div></div></div><div class="work-info"><div class="work-tags"><span class="work-tag primary">NGO</span><span class="work-tag secondary">Editorial</span></div><h3>NGO Annual Impact Report Series</h3><p>Publication-quality annual reports for international development organizations &mdash; data-heavy, mission-driven, designed for print and digital distribution.</p><div class="work-stats"><div class="work-stat"><strong>80+</strong><span>Pages</span></div><div class="work-stat"><strong>4 yrs</strong><span>Annual</span></div><div class="work-stat"><strong>Global</strong><span>Reach</span></div></div></div></div>
-      <div class="work-card"><div class="work-visual" style="background:linear-gradient(135deg,rgba(249,115,22,0.05),rgba(251,191,36,0.07));"><div style="width:80%;background:white;border-radius:12px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,0.07);border:1px solid #EBEBF5;"><div style="font-weight:700;font-size:0.875rem;margin-bottom:14px;">Q4 Strategy</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div style="background:#F8F7FF;border-radius:8px;height:46px;"></div><div style="background:rgba(91,60,245,0.07);border-radius:8px;height:46px;"></div><div style="background:rgba(251,191,36,0.1);border-radius:8px;height:46px;"></div><div style="background:rgba(34,197,94,0.07);border-radius:8px;height:46px;"></div></div></div></div><div class="work-info"><div class="work-tags"><span class="work-tag primary">Consulting</span><span class="work-tag secondary">Presentation</span></div><h3>Consulting Firm Strategy Presentations</h3><p>High-stakes strategy decks for senior leadership audiences &mdash; structured for clarity, designed to command confidence in the room.</p><div class="work-stats"><div class="work-stat"><strong>200+</strong><span>Decks</span></div><div class="work-stat"><strong>24hr</strong><span>Turnaround</span></div><div class="work-stat"><strong>C-Suite</strong><span>Audience</span></div></div></div></div>
-      <div class="work-card"><div class="work-visual" style="background:linear-gradient(135deg,rgba(14,165,233,0.05),rgba(99,102,241,0.07));"><div style="width:80%;background:white;border-radius:12px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,0.07);border:1px solid #EBEBF5;"><div style="font-weight:700;font-size:0.875rem;margin-bottom:14px;">Research Whitepaper</div><div style="display:flex;flex-direction:column;gap:6px;"><div style="height:5px;background:#EBEBF5;border-radius:3px;width:100%;"></div><div style="height:5px;background:#EBEBF5;border-radius:3px;width:85%;"></div><div style="height:5px;background:linear-gradient(135deg,#5B3CF5,#C084FC);border-radius:3px;width:58%;margin-top:4px;"></div><div style="height:5px;background:#EBEBF5;border-radius:3px;width:80%;"></div><div style="height:5px;background:#EBEBF5;border-radius:3px;width:68%;"></div></div></div></div><div class="work-info"><div class="work-tags"><span class="work-tag primary">Corporate L&amp;D</span><span class="work-tag secondary">Whitepaper</span></div><h3>Corporate Learning &amp; Development Materials</h3><p>Comprehensive training materials, whitepapers, and learning guides designed to engage employees and drive knowledge retention at scale.</p><div class="work-stats"><div class="work-stat"><strong>50+</strong><span>Publications</span></div><div class="work-stat"><strong>Enterprise</strong><span>Scale</span></div><div class="work-stat"><strong>Multi-lang</strong><span>Support</span></div></div></div></div>
+
+      <a class="work-card fade-up" href="#" onclick="return false;">
+        <div class="work-media">
+          <img src="images/work/dmi.webp" alt="Digital Marketing Institute &mdash; DMI Pro course cover" loading="lazy">
+          <div class="work-view">VIEW</div>
+        </div>
+        <div class="work-meta">
+          <h3>Digital Marketing Institute</h3>
+          <div class="work-caption"><span>Presentation Design</span><span class="dot"></span><span>E-Learning</span></div>
+        </div>
+      </a>
+
+      <a class="work-card fade-up" href="#" onclick="return false;">
+        <div class="work-media">
+          <img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy">
+          <div class="work-view">VIEW</div>
+        </div>
+        <div class="work-meta">
+          <h3>Sydney Airport</h3>
+          <div class="work-caption"><span>Editorial Design</span><span class="dot"></span><span>Annual Report</span></div>
+        </div>
+      </a>
+
+      <a class="work-card fade-up" href="#" onclick="return false;">
+        <div class="work-media">
+          <img src="images/work/whelton.webp" alt="Whelton School of Marketing &mdash; Social Media Marketing Trends session deck" loading="lazy">
+          <div class="work-view">VIEW</div>
+        </div>
+        <div class="work-meta">
+          <h3>Whelton School of Marketing</h3>
+          <div class="work-caption"><span>Presentation Design</span><span class="dot"></span><span>Session Deck</span></div>
+        </div>
+      </a>
+
+      <a class="work-card fade-up" href="#" onclick="return false;">
+        <div class="work-media">
+          <img src="images/work/octafast.webp" alt="Octafast food delivery brand identity" loading="lazy">
+          <div class="work-view">VIEW</div>
+        </div>
+        <div class="work-meta">
+          <h3>Octafast</h3>
+          <div class="work-caption"><span>Brand Identity</span><span class="dot"></span><span>Food Delivery</span></div>
+        </div>
+      </a>
+
+      <a class="work-card fade-up" href="#" onclick="return false;">
+        <div class="work-media">
+          <img src="images/work/wwf.webp" alt="WWF India &mdash; Earth Hour campaign poster" loading="lazy">
+          <div class="work-view">VIEW</div>
+        </div>
+        <div class="work-meta">
+          <h3>WWF India &mdash; Earth Hour</h3>
+          <div class="work-caption"><span>Campaign</span><span class="dot"></span><span>Poster</span></div>
+        </div>
+      </a>
+
+      <a class="work-card fade-up" href="#" onclick="return false;">
+        <div class="work-media">
+          <img src="images/work/sabio.webp" alt="SABIO Group trade show booth and banner system" loading="lazy">
+          <div class="work-view">VIEW</div>
+        </div>
+        <div class="work-meta">
+          <h3>SABIO Group</h3>
+          <div class="work-caption"><span>Branded Environments</span><span class="dot"></span><span>Exhibition</span></div>
+        </div>
+      </a>
+
+      <a class="work-card fade-up" href="#" onclick="return false;">
+        <div class="work-media">
+          <img src="images/work/two-one-o.webp" alt="Two One O Skin Science brand identity and packaging" loading="lazy">
+          <div class="work-view">VIEW</div>
+        </div>
+        <div class="work-meta">
+          <h3>Two One O Skin Science</h3>
+          <div class="work-caption"><span>Brand Identity</span><span class="dot"></span><span>Packaging</span></div>
+        </div>
+      </a>
+
     </div>
   </div>
 </section>
