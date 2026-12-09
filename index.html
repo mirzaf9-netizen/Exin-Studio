@@ -1344,9 +1344,9 @@ body { overflow-x: hidden !important; width: 100% !important; }
 <div id="page-about" class="page">
 <section class="page-hero">
   <div class="blob blob-1"></div>
-  <div class="container" style="position:relative;z-index:1;">
+  <div class="container" style="position:relative;z-index:1;max-width:760px;">
     <div class="label">About</div>
-    <h1>Design as a <span class="grad">long-term practice.</span></h1>
+    <h1>Design as a <span class="grad"><span style="white-space:nowrap;">long-term</span> practice.</span></h1>
   </div>
 </section>
 
@@ -1475,7 +1475,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
 
 <script>
 // PAGE NAV
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');if(n!=='home')document.body.classList.remove('theme-dark');if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh();},60);window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
 // Deep-link handling for return from case study pages
 (function(){
   var valid=['home','work','services','about','contact'];
@@ -1535,16 +1535,19 @@ document.addEventListener('DOMContentLoaded',function(){
   if(window.gsap && window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
     // Pain section triggers a dark theme on the body; Services section too (last card is dark)
+    // Dark theme is homepage-only: other pages have white cards, so it must never apply there.
     const pain=document.querySelector('.pain-section');
+    const homeActive=()=>document.getElementById('page-home').classList.contains('active');
+    const setDark=(on)=>{ if(on&&!homeActive())return; document.body.classList.toggle('theme-dark',on); };
     if(pain){
       ScrollTrigger.create({
         trigger:pain,
         start:'top 60%',
         end:'bottom 40%',
-        onEnter:()=>document.body.classList.add('theme-dark'),
-        onLeave:()=>document.body.classList.remove('theme-dark'),
-        onEnterBack:()=>document.body.classList.add('theme-dark'),
-        onLeaveBack:()=>document.body.classList.remove('theme-dark'),
+        onEnter:()=>setDark(true),
+        onLeave:()=>setDark(false),
+        onEnterBack:()=>setDark(true),
+        onLeaveBack:()=>setDark(false),
       });
     }
     // Stacking cards via GSAP pin — each card pins at its offset and stays
