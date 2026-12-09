@@ -75,11 +75,12 @@
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden;}
-body{font-family:var(--font);background:var(--bg);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--font);background:var(--bg);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;}
 
 /* TYPOGRAPHY — improved sizing, line-height, spacing */
-h1,h2,h3,h4{font-weight:700;line-height:1.2;letter-spacing:-0.03em;}
+h1,h2,h3,h4{font-weight:700;line-height:1.2;letter-spacing:-0.03em;text-wrap:balance;}
+p{text-wrap:pretty;}
 h1{font-size:clamp(2.8rem,5.5vw,5.2rem);line-height:1.12;}
 h2{font-size:clamp(2rem,3.5vw,3.2rem);line-height:1.18;}
 h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.3;}
@@ -138,55 +139,44 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
 .hero-badge span{font-size:0.82rem;font-weight:600;color:var(--text-secondary);}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.6;transform:scale(1.3);}}
-.hero h1{margin-bottom:28px;max-width:680px;margin-left:auto;margin-right:auto;white-space:normal;}
-@media(max-width:900px){.hero h1{font-size:2.4rem;}}
+.hero h1{margin-bottom:28px;max-width:900px;margin-left:auto;margin-right:auto;white-space:normal;text-wrap:balance;}
+.hero-sub{text-wrap:pretty;}
+@media(max-width:900px){.hero h1{font-size:2.4rem;max-width:100%;}}
 .hero h1 .grad,.grad{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-sub{font-size:1.2rem;max-width:580px;margin:0 auto 52px;color:var(--text-secondary);line-height:1.75;}
+.hero-sub{font-size:1.2rem;max-width:720px;margin:0 auto 52px;color:var(--text-secondary);line-height:1.6;text-wrap:balance;}
 .hero-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
 .hero-trust{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
 .hero-trust-item{display:flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:600;color:var(--text-muted);}
 .hero-trust-icon{color:var(--accent);}
 
-/* HERO CAROUSEL (work showcase) */
-.hero-showcase{position:relative;max-width:960px;margin:0 auto;overflow:hidden;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);border:1.5px solid var(--border);width:100%;}
-.hero-showcase-toolbar{background:var(--bg-soft);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;gap:12px;}
-.hero-showcase-dots-mac{display:flex;gap:6px;}
-.hero-showcase-dots-mac span{width:10px;height:10px;border-radius:50%;}
-.hero-showcase-dots-mac span:nth-child(1){background:#FF5F57;}
-.hero-showcase-dots-mac span:nth-child(2){background:#FEBC2E;}
-.hero-showcase-dots-mac span:nth-child(3){background:#28C840;}
-.hero-showcase-tabs{display:flex;gap:2px;margin-left:16px;flex:1;overflow:hidden;}
-.hstab{font-size:0.75rem;font-weight:600;padding:5px 14px;border-radius:6px;cursor:pointer;color:var(--text-muted);transition:all 0.2s;white-space:nowrap;border:1px solid transparent;}
-.hstab.active{background:white;color:var(--accent);border-color:var(--border);box-shadow:var(--shadow-sm);}
-.hero-showcase-track-wrap{overflow:hidden;}
-.hero-showcase-track{display:flex;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);}
-.hero-showcase-slide{min-width:100%;background:white;}
-.hss-content{padding:40px 48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:360px;}
-.hss-left{}
-.hss-category{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:12px;}
-.hss-title{font-size:1.8rem;font-weight:800;letter-spacing:-0.04em;line-height:1.2;margin-bottom:16px;}
-.hss-desc{font-size:0.95rem;color:var(--text-secondary);line-height:1.75;margin-bottom:24px;}
-.hss-tags{display:flex;gap:8px;flex-wrap:wrap;}
-.hss-tag{font-size:0.72rem;padding:4px 12px;border-radius:100px;background:var(--accent-soft);color:var(--accent);font-weight:600;border:1px solid rgba(91,60,245,0.15);}
-.hss-right{display:flex;flex-direction:column;gap:12px;}
-.hss-feature{display:block;border-radius:14px;overflow:hidden;background:var(--bg-soft);border:1.5px solid var(--border);transition:var(--transition);text-decoration:none;color:inherit;}
-.hss-feature:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-3px);}
-.hss-feature-media{aspect-ratio:4/3;overflow:hidden;background:var(--bg-soft);position:relative;}
-.hss-feature-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
-.hss-feature:hover .hss-feature-media img{transform:scale(1.05);}
-.hss-feature-info{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.hss-feature-client{font-size:0.88rem;font-weight:700;color:var(--text-primary);line-height:1.3;}
-.hss-feature-link{font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:.04em;white-space:nowrap;}
-.hss-feature-link::after{content:' \2192';}
-.hss-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--bg-soft);border-top:1px solid var(--border);}
-.hss-progress{display:flex;gap:6px;}
-.hss-dot{width:6px;height:6px;border-radius:50%;background:var(--border);cursor:pointer;transition:all 0.3s;border:none;padding:0;}
-.hss-dot.active{width:20px;border-radius:3px;background:var(--gradient);}
-.hss-arrows{display:flex;gap:8px;}
-.hss-arrow{width:32px;height:32px;border-radius:50%;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);color:var(--text-secondary);}
-.hss-arrow:hover{border-color:var(--accent);color:var(--accent);}
-.hss-counter{font-size:0.78rem;font-weight:600;color:var(--text-muted);}
-@media(max-width:768px){.hss-content{grid-template-columns:1fr;min-height:auto;padding:28px 24px;}.hero-showcase-tabs{display:none;}.hss-right{display:none;}}
+/* HERO SHOWCASE BANNER */
+.hero-showcase{position:relative;max-width:1200px;margin:0 auto;width:100%;}
+.hero-showcase-track-wrap{overflow:hidden;border-radius:var(--radius-xl);}
+.hero-showcase-track{display:flex;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);}
+.hero-showcase-slide{min-width:100%;}
+.hss-slide-link{display:block;text-decoration:none;color:inherit;}
+.hss-media{position:relative;overflow:hidden;border-radius:var(--radius-xl);aspect-ratio:16/9;background:var(--bg-soft);box-shadow:0 30px 80px -40px rgba(13,13,26,0.35);}
+.hss-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1);}
+.hss-slide-link:hover .hss-media img{transform:scale(1.025);}
+.hss-meta{text-align:center;padding:40px 20px 0;max-width:720px;margin:0 auto;}
+.hss-title{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:14px;text-wrap:balance;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;display:inline-block;}
+.hss-desc{font-size:1.05rem;color:var(--text-secondary);line-height:1.55;margin-bottom:20px;text-wrap:balance;max-width:560px;margin-left:auto;margin-right:auto;}
+.hss-view{display:inline-flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:700;color:var(--accent);transition:gap .2s;}
+.hss-view svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+.hss-slide-link:hover .hss-view svg{transform:translateX(5px);}
+.hss-nav{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:32px;}
+.hss-progress{display:flex;gap:8px;align-items:center;}
+.hss-dot{width:7px;height:7px;border-radius:50%;background:var(--border);cursor:pointer;transition:all 0.3s;border:none;padding:0;}
+.hss-dot.active{width:28px;border-radius:4px;background:var(--gradient);}
+.hss-arrow{width:40px;height:40px;border-radius:50%;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);color:var(--text-secondary);}
+.hss-arrow:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm);}
+@media(max-width:768px){
+  .hero-showcase{max-width:100%;}
+  .hss-media{aspect-ratio:4/3;border-radius:var(--radius-lg);}
+  .hss-meta{padding:24px 16px 0;}
+  .hss-title{font-size:1.4rem;}
+  .hss-desc{font-size:0.95rem;}
+}
 
 /* STATS */
 .stats{border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
@@ -224,15 +214,22 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .stat-row-label{font-size:0.92rem;color:rgba(255,255,255,0.7);line-height:1.7;}
 
 /* PAIN */
-.pain-section{background:var(--text-primary);position:relative;overflow:hidden;}
+/* Page-wide theme — body colour transitions via JS when Pain section enters */
+body{transition:background-color .6s cubic-bezier(.2,.6,.2,1),color .6s cubic-bezier(.2,.6,.2,1);}
+body.theme-dark{background:#0D0D1A;color:#fff;}
+body.theme-dark nav{background:rgba(13,13,26,0.78);border-bottom-color:rgba(255,255,255,0.08);}
+body.theme-dark .nav-links a{color:rgba(255,255,255,0.6);}
+body.theme-dark .nav-links a:hover{color:#fff;}
+body.theme-dark .nav-logo img{filter:brightness(0) invert(1);}
+.pain-section{background:transparent;position:relative;overflow:hidden;}
 .pain-blob{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(91,60,245,0.3) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none;}
 .pain-section .label{color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.08);}
 .pain-section h2{color:white;margin-bottom:60px;}
 .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:60px;}
-.pain-card{background:#141428;padding:52px 40px;transition:var(--transition);}
+.pain-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);padding:52px 40px;transition:var(--transition);}
 .pain-card:first-child{border-radius:var(--radius-lg) 0 0 var(--radius-lg);}
 .pain-card:last-child{border-radius:0 var(--radius-lg) var(--radius-lg) 0;}
-.pain-card:hover{background:#1A1A35;}
+.pain-card:hover{background:rgba(255,255,255,0.07);}
 .pain-card-icon{width:56px;height:56px;border-radius:14px;background:rgba(91,60,245,0.15);border:1px solid rgba(91,60,245,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:28px;}
 .pain-card h3{color:white;font-size:1.3rem;margin-bottom:16px;line-height:1.3;}
 .pain-card p{color:rgba(255,255,255,0.5);font-size:0.975rem;line-height:1.75;}
@@ -288,6 +285,39 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .svc-card p{font-size:0.95rem;margin-bottom:20px;line-height:1.75;}
 .svc-tags{display:flex;flex-wrap:wrap;gap:6px;}
 .svc-tag{font-size:0.72rem;padding:5px 11px;border-radius:100px;background:var(--bg-soft);border:1px solid var(--border);color:var(--text-muted);font-weight:500;}
+
+/* SERVICES — STACKING CARDS (Renegade-style) */
+.svc-stack{padding:120px 0 160px;position:relative;}
+.svc-stack-intro{text-align:center;margin-bottom:60px;max-width:760px;margin-left:auto;margin-right:auto;}
+.svc-stack-intro .label{margin-bottom:20px;}
+.svc-stack-intro h2{margin-bottom:20px;text-wrap:balance;}
+.svc-stack-intro p{font-size:1.15rem;color:var(--text-secondary);max-width:580px;margin:0 auto;}
+.svc-stack-cards{position:relative;padding-top:20px;}
+.svc-sticky{background:var(--bg-soft);border-radius:28px;padding:36px 56px;height:520px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -30px rgba(13,13,26,0.25);margin-bottom:40px;will-change:transform;}
+.svc-sticky:last-child{margin-bottom:0;}
+.svc-sticky:nth-child(1){background:#F0EEF7;}
+.svc-sticky:nth-child(2){background:#E8E2F6;}
+.svc-sticky:nth-child(3){background:#DDD4F3;}
+.svc-sticky:nth-child(4){background:#000;color:#fff;}
+.svc-sticky-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:28px;border-bottom:1px solid currentColor;opacity:0.82;font-size:0.7rem;font-weight:700;letter-spacing:.14em;}
+.svc-sticky:nth-child(4) .svc-sticky-top{border-color:rgba(255,255,255,0.18);}
+.svc-sticky-body{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;flex:1;padding-top:40px;}
+.svc-sticky-num{font-size:clamp(5rem,10vw,9rem);font-weight:800;letter-spacing:-0.05em;line-height:1;color:currentColor;opacity:0.86;}
+.svc-sticky-content{max-width:620px;}
+.svc-sticky-content h3{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.025em;line-height:1.08;margin-bottom:20px;text-wrap:balance;color:currentColor;}
+.svc-sticky-content p{font-size:1.1rem;line-height:1.6;margin-bottom:32px;max-width:52ch;color:currentColor;opacity:0.72;}
+.svc-sticky-tags{display:flex;gap:10px;flex-wrap:wrap;}
+.svc-sticky-tags span{font-size:0.78rem;font-weight:600;padding:8px 16px;border-radius:100px;background:rgba(255,255,255,0.65);color:var(--accent);}
+.svc-sticky:nth-child(4) .svc-sticky-tags span{background:rgba(255,255,255,0.08);color:#fff;}
+@media(max-width:860px){
+  .svc-stack{padding:80px 0 100px;}
+  .svc-sticky{padding:28px 24px;height:auto;min-height:440px;margin-bottom:24px;}
+  .svc-sticky-body{grid-template-columns:1fr;gap:12px;padding-top:24px;}
+  .svc-sticky-num{font-size:3.5rem;}
+  .svc-sticky-content h3{font-size:1.6rem;}
+  .svc-sticky-content p{font-size:0.95rem;}
+  .svc-sticky-top{font-size:0.62rem;flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:18px;}
+}
 
 /* BENEFITS */
 .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;border-radius:var(--radius-xl);overflow:hidden;}
@@ -461,8 +491,6 @@ footer{background:#07071A;padding:80px 0 40px;}
   .contact-grid{grid-template-columns:1fr;}
   .process-steps{grid-template-columns:repeat(2,1fr);}
   .process-block{padding:52px 36px;}
-  .hss-content{grid-template-columns:1fr;padding:32px 28px;}
-  .hss-right{display:none;}
 }
 @media(max-width:768px){
   .container{padding:0 16px;}
@@ -604,28 +632,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
   .hero-showcase-track-wrap { overflow: hidden !important; }
   .hero-showcase-track { overflow: visible !important; }
   .hero-showcase-slide { min-width: 100% !important; overflow: hidden !important; }
-  .hss-content {
-    display: block !important;
-    padding: 20px 16px !important;
-    overflow: hidden !important;
-  }
-  .hss-left { width: 100% !important; overflow: hidden !important; }
-  .hss-right { display: none !important; }
-  .hss-category { display: block !important; }
-  .hss-title {
-    display: block !important;
-    font-size: 1.2rem !important;
-    word-break: break-word !important;
-  }
-  .hss-desc {
-    display: block !important;
-    font-size: 0.85rem !important;
-    word-break: break-word !important;
-  }
-  .hss-tags { flex-wrap: wrap !important; }
-  .hss-tag { font-size: 0.68rem !important; }
-  .hero-showcase-tabs { display: none !important; }
-  .hss-nav { padding: 12px 16px !important; }
+  .hss-title { word-break: break-word !important; }
 
   /* Stats — 2 col clean */
   .stats-inner {
@@ -699,6 +706,8 @@ body { overflow-x: hidden !important; width: 100% !important; }
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
 
@@ -741,7 +750,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
         <span>Presentation &amp; Editorial Design Studio</span>
       </div>
       <h1>Design that makes <span class="grad">complex content</span> clear.</h1>
-      <p class="hero-sub">A long-term design partner for teams with complex, high-volume content needs. Presentations, reports, and everything in between.</p>
+      <p class="hero-sub">The long-term design partner for teams with complex, high-volume content.</p>
       <div class="hero-actions">
         <a href="#" class="btn btn-primary btn-lg" onclick="showPage('work')">See our work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="#" class="btn btn-secondary btn-lg" onclick="showPage('contact')">Get in touch</a>
@@ -753,126 +762,70 @@ body { overflow-x: hidden !important; width: 100% !important; }
         <div class="hero-trust-item"><span class="hero-trust-icon">&#10003;</span> Unlimited revisions</div>
       </div>
 
-      <!-- WORK SHOWCASE CAROUSEL -->
+      <!-- WORK SHOWCASE BANNER CAROUSEL -->
       <div class="hero-showcase">
-        <div class="hero-showcase-toolbar">
-          <div class="hero-showcase-dots-mac"><span></span><span></span><span></span></div>
-          <div class="hero-showcase-tabs">
-            <div class="hstab active" onclick="hsGoTo(0)">E-Learning</div>
-            <div class="hstab" onclick="hsGoTo(1)">Annual Reports</div>
-            <div class="hstab" onclick="hsGoTo(2)">Session Decks</div>
-            <div class="hstab" onclick="hsGoTo(3)">Campaigns</div>
-          </div>
-        </div>
         <div class="hero-showcase-track-wrap">
           <div class="hero-showcase-track" id="hs-track">
 
-            <!-- SLIDE 1: E-Learning / DMI -->
+            <!-- SLIDE 1: DMI -->
             <div class="hero-showcase-slide">
-              <div class="hss-content">
-                <div class="hss-left">
-                  <div class="hss-category">E-Learning &amp; Certification</div>
-                  <div class="hss-title">Course materials that earn trust.</div>
-                  <div class="hss-desc">For global certification bodies and training institutes &mdash; module systems, course covers and learning spreads built to signal authority and scale across chapters.</div>
-                  <div class="hss-tags">
-                    <span class="hss-tag">PowerPoint</span>
-                    <span class="hss-tag">Course systems</span>
-                    <span class="hss-tag">Multi-module</span>
-                    <span class="hss-tag">Brand-aligned</span>
-                  </div>
+              <a class="hss-slide-link" href="work/dmi.html">
+                <div class="hss-media"><img src="images/work/dmi.webp" alt="Digital Marketing Institute course design" loading="lazy"></div>
+                <div class="hss-meta">
+                  <h3 class="hss-title">E-Learning Presentation</h3>
+                  <p class="hss-desc">Diploma course design system for a global certification body.</p>
+                  <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
-                <div class="hss-right">
-                  <a class="hss-feature" href="work/dmi.html">
-                    <div class="hss-feature-media"><img src="images/work/dmi.webp" alt="Digital Marketing Institute DMI Pro course design" loading="lazy"></div>
-                    <div class="hss-feature-info"><span class="hss-feature-client">Digital Marketing Institute</span><span class="hss-feature-link">View project</span></div>
-                  </a>
-                </div>
-              </div>
+              </a>
             </div>
 
-            <!-- SLIDE 2: Annual Reports / Sydney Airport -->
+            <!-- SLIDE 2: Sydney Airport -->
             <div class="hero-showcase-slide">
-              <div class="hss-content">
-                <div class="hss-left">
-                  <div class="hss-category">Annual &amp; Impact Reports</div>
-                  <div class="hss-title">Publications worth keeping.</div>
-                  <div class="hss-desc">Typography-led, data-rich reports designed for investor-grade rigour and civic weight &mdash; from financial statements to centenary editions, delivered as one coherent book.</div>
-                  <div class="hss-tags">
-                    <span class="hss-tag">InDesign</span>
-                    <span class="hss-tag">Print-ready</span>
-                    <span class="hss-tag">Digital PDF</span>
-                    <span class="hss-tag">Data visualization</span>
-                  </div>
+              <a class="hss-slide-link" href="work/sydney-airport.html">
+                <div class="hss-media"><img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy"></div>
+                <div class="hss-meta">
+                  <h3 class="hss-title">Annual Report</h3>
+                  <p class="hss-desc">A centenary annual report designed as one coherent book.</p>
+                  <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
-                <div class="hss-right">
-                  <a class="hss-feature" href="work/sydney-airport.html">
-                    <div class="hss-feature-media"><img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy"></div>
-                    <div class="hss-feature-info"><span class="hss-feature-client">Sydney Airport</span><span class="hss-feature-link">View project</span></div>
-                  </a>
-                </div>
-              </div>
+              </a>
             </div>
 
-            <!-- SLIDE 3: Session Decks / Whelton -->
+            <!-- SLIDE 3: Welton -->
             <div class="hero-showcase-slide">
-              <div class="hss-content">
-                <div class="hss-left">
-                  <div class="hss-category">Session &amp; Teaching Decks</div>
-                  <div class="hss-title">Decks that work live and later.</div>
-                  <div class="hss-desc">Session-style presentation design built to hold a live room and survive as a self-paced study artefact &mdash; one deck doing two jobs, without doubling the slide count.</div>
-                  <div class="hss-tags">
-                    <span class="hss-tag">PowerPoint</span>
-                    <span class="hss-tag">Keynote</span>
-                    <span class="hss-tag">Modular</span>
-                    <span class="hss-tag">Template-ready</span>
-                  </div>
+              <a class="hss-slide-link" href="work/welton.html">
+                <div class="hss-media"><img src="images/work/welton.webp" alt="Social Media Marketing Trends session deck" loading="lazy"></div>
+                <div class="hss-meta">
+                  <h3 class="hss-title">E-Learning Presentation</h3>
+                  <p class="hss-desc">Session deck built to hold a live room and survive as self-paced study.</p>
+                  <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
-                <div class="hss-right">
-                  <a class="hss-feature" href="work/wharton.html">
-                    <div class="hss-feature-media"><img src="images/work/wharton.webp" alt="Wharton School of Marketing Social Media Marketing Trends session deck" loading="lazy"></div>
-                    <div class="hss-feature-info"><span class="hss-feature-client">Wharton School of Marketing</span><span class="hss-feature-link">View project</span></div>
-                  </a>
-                </div>
-              </div>
+              </a>
             </div>
 
-            <!-- SLIDE 4: Campaigns / WWF -->
+            <!-- SLIDE 4: Octafast -->
             <div class="hero-showcase-slide">
-              <div class="hss-content">
-                <div class="hss-left">
-                  <div class="hss-category">Campaigns &amp; Advocacy</div>
-                  <div class="hss-title">One idea, delivered cleanly.</div>
-                  <div class="hss-desc">Campaign posters and advocacy materials for NGOs and global movements &mdash; a single clear visual device, sized for everything from a phone feed to a billboard.</div>
-                  <div class="hss-tags">
-                    <span class="hss-tag">Poster</span>
-                    <span class="hss-tag">Digital &amp; print</span>
-                    <span class="hss-tag">Advocacy</span>
-                    <span class="hss-tag">NGO</span>
-                  </div>
+              <a class="hss-slide-link" href="work/octafast.html">
+                <div class="hss-media"><img src="images/work/octafast.webp" alt="Octafast food delivery brand identity" loading="lazy"></div>
+                <div class="hss-meta">
+                  <h3 class="hss-title">Brand Identity</h3>
+                  <p class="hss-desc">A full identity system &mdash; logo, colour, pattern, packaging and street &mdash; for a green gifting delivery service.</p>
+                  <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
-                <div class="hss-right">
-                  <a class="hss-feature" href="work/wwf-earth-hour.html">
-                    <div class="hss-feature-media"><img src="images/work/wwf-earth-hour.webp" alt="WWF India Earth Hour campaign poster" loading="lazy"></div>
-                    <div class="hss-feature-info"><span class="hss-feature-client">WWF India &mdash; Earth Hour</span><span class="hss-feature-link">View project</span></div>
-                  </a>
-                </div>
-              </div>
+              </a>
             </div>
 
           </div>
         </div>
         <div class="hss-nav">
+          <button class="hss-arrow" onclick="hsPrev()" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4L6 8l4 4"/></svg></button>
           <div class="hss-progress">
-            <button class="hss-dot active" onclick="hsGoTo(0)"></button>
-            <button class="hss-dot" onclick="hsGoTo(1)"></button>
-            <button class="hss-dot" onclick="hsGoTo(2)"></button>
-            <button class="hss-dot" onclick="hsGoTo(3)"></button>
+            <button class="hss-dot active" onclick="hsGoTo(0)" aria-label="Project 1"></button>
+            <button class="hss-dot" onclick="hsGoTo(1)" aria-label="Project 2"></button>
+            <button class="hss-dot" onclick="hsGoTo(2)" aria-label="Project 3"></button>
+            <button class="hss-dot" onclick="hsGoTo(3)" aria-label="Project 4"></button>
           </div>
-          <div class="hss-counter" id="hs-counter">1 / 4</div>
-          <div class="hss-arrows">
-            <button class="hss-arrow" onclick="hsPrev()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4L6 8l4 4"/></svg></button>
-            <button class="hss-arrow" onclick="hsNext()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
-          </div>
+          <button class="hss-arrow" onclick="hsNext()" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
         </div>
       </div>
 
@@ -934,7 +887,6 @@ body { overflow-x: hidden !important; width: 100% !important; }
           <div class="client-card"><div class="client-card-left"><strong>Medical E-Learning Platform</strong><span>Europe &middot; 3+ year partnership</span></div><div class="client-card-tag">E-Learning</div></div>
           <div class="client-card"><div class="client-card-left"><strong>Global Consulting Firm</strong><span>International &middot; Ongoing</span></div><div class="client-card-tag">Consulting</div></div>
           <div class="client-card"><div class="client-card-left"><strong>NGO &amp; Development Organizations</strong><span>Multiple regions &middot; Publications</span></div><div class="client-card-tag">NGO</div></div>
-          <div class="client-card"><div class="client-card-left"><strong>Corporate L&amp;D Teams</strong><span>Enterprise &middot; Training materials</span></div><div class="client-card-tag">Corporate</div></div>
         </div>
       </div>
       <div class="trusted-right">
@@ -981,7 +933,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
     </div>
     <div class="pain-cta">
       <h2>This is where ExIn Studio comes in.</h2>
-      <p>We embed deeply into your content workflow &mdash; learning your brand, your audience, and your standards &mdash; so every deliverable looks like it was made by someone who actually cares.</p>
+      <p>We embed into your content workflow, learn your brand and audience, and make every deliverable look like someone cared.</p>
       <div class="pain-cta-actions">
         <a href="#" class="btn btn-white btn-lg" onclick="showPage('contact')">Let&apos;s work together <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="#" class="btn btn-ghost btn-lg" onclick="showPage('work')">See our work</a>
@@ -990,114 +942,95 @@ body { overflow-x: hidden !important; width: 100% !important; }
   </div>
 </section>
 
-<!-- HOW WE WORK -->
-<section class="section">
+<!-- SERVICES — STACKING CARDS -->
+<section class="svc-stack">
   <div class="container">
-    <div class="how-wrap">
-      <div class="how-left">
-        <div class="label">How it works</div>
-        <h2>You send the content. We make it exceptional.</h2>
-        <p>No lengthy onboarding. No back-and-forth briefing calls. Just fast, high-quality design that respects your deadline and your brand.</p>
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">01</div>
-            <div>
-              <h4>Send us your content</h4>
-              <p>Share your raw material &mdash; a rough deck, a Word doc, a brief, or just a topic. We work with whatever you have. No templates required, no lengthy forms.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">02</div>
-            <div>
-              <h4>We transform it in 24 hours</h4>
-              <p>Your content comes back structured, visual, and on-brand. We handle hierarchy, layout, and typography &mdash; everything that makes content look like it was made by someone who cares.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">03</div>
-            <div>
-              <h4>Refine until it&apos;s perfect</h4>
-              <p>We revise until you&apos;re completely satisfied. No revision caps, no extra charges. And over time, fewer revisions &mdash; because we know your brand better each time.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="how-visual">
-        <div class="how-visual-label">What your content becomes</div>
-        <div class="mock-task" style="padding:22px;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
-            <div>
-              <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#9896A8;margin-bottom:6px;">Annual Report 2024</div>
-              <div style="font-size:1.1rem;font-weight:800;letter-spacing:-0.03em;color:#0D0D1A;line-height:1.2;">Delivering Impact at Scale</div>
-            </div>
-            <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#5B3CF5,#C084FC);flex-shrink:0;"></div>
-          </div>
-          <div style="display:flex;gap:8px;margin-bottom:12px;">
-            <div style="flex:1;background:rgba(91,60,245,0.06);border-radius:8px;padding:10px;border:1px solid rgba(91,60,245,0.1);">
-              <div style="font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,#5B3CF5,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">94%</div>
-              <div style="font-size:0.62rem;color:#9896A8;margin-top:3px;font-weight:500;">Retention rate</div>
-            </div>
-            <div style="flex:1;background:rgba(34,197,94,0.06);border-radius:8px;padding:10px;border:1px solid rgba(34,197,94,0.1);">
-              <div style="font-size:1.1rem;font-weight:800;color:#16A34A;">+34%</div>
-              <div style="font-size:0.62rem;color:#9896A8;margin-top:3px;font-weight:500;">Revenue growth</div>
-            </div>
-            <div style="flex:1;background:rgba(249,115,22,0.06);border-radius:8px;padding:10px;border:1px solid rgba(249,115,22,0.1);">
-              <div style="font-size:1.1rem;font-weight:800;color:#EA580C;">12</div>
-              <div style="font-size:0.62rem;color:#9896A8;margin-top:3px;font-weight:500;">New markets</div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:5px;">
-            <div style="height:5px;border-radius:3px;background:linear-gradient(90deg,#5B3CF5 72%,#EBEBF5 72%);"></div>
-            <div style="height:5px;border-radius:3px;background:linear-gradient(90deg,#5B3CF5 48%,#EBEBF5 48%);"></div>
-            <div style="height:5px;border-radius:3px;background:linear-gradient(90deg,#5B3CF5 88%,#EBEBF5 88%);"></div>
-          </div>
-        </div>
-        <div class="mock-task" style="padding:22px;">
-          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#9896A8;margin-bottom:10px;">Slide 04 / Executive Briefing</div>
-          <div style="font-size:0.95rem;font-weight:800;letter-spacing:-0.02em;color:#0D0D1A;margin-bottom:14px;">Three strategic priorities for Q4</div>
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(91,60,245,0.06);border-left:3px solid #5B3CF5;border-radius:0 8px 8px 0;">
-              <div style="font-size:0.72rem;font-weight:700;color:#5B3CF5;flex-shrink:0;">01</div>
-              <div style="font-size:0.72rem;color:#5A5870;">Expand into two new European markets</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(91,60,245,0.04);border-left:3px solid #9B59F5;border-radius:0 8px 8px 0;">
-              <div style="font-size:0.72rem;font-weight:700;color:#9B59F5;flex-shrink:0;">02</div>
-              <div style="font-size:0.72rem;color:#5A5870;">Launch updated product training modules</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(91,60,245,0.02);border-left:3px solid #C084FC;border-radius:0 8px 8px 0;">
-              <div style="font-size:0.72rem;font-weight:700;color:#C084FC;flex-shrink:0;">03</div>
-              <div style="font-size:0.72rem;color:#5A5870;">Standardize reporting templates globally</div>
-            </div>
-          </div>
-        </div>
-        <div class="delivery-pill"><div class="delivery-dot"></div><p><strong>First draft delivered</strong> &middot; Within 24 hours</p></div>
-      </div>
+    <div class="svc-stack-intro">
+      <div class="label">Services</div>
+      <h2>Everything your <span class="grad">content needs.</span></h2>
+      <p>Four disciplines, one studio &mdash; built for teams that need design to show up reliably, at volume, without compromise.</p>
     </div>
-  </div>
-</section>
 
-<!-- SERVICES -->
-<section class="section" style="background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div class="container">
-    <div class="services-header">
-      <div><div class="label">Services</div><h2>We cover everything your content needs.</h2></div>
-      <div><p>Deep expertise in presentation and editorial design &mdash; handling your most complex challenges consistently, quickly, and at the standard your audience expects.</p><a href="#" class="btn btn-secondary" style="margin-top:28px;" onclick="showPage('services')">All services</a></div>
-    </div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(this,'tab-pres')">Presentation Design</button>
-      <button class="tab-btn" onclick="switchTab(this,'tab-edit')">Editorial Design</button>
-    </div>
-    <div id="tab-pres" class="tab-content active">
-      <div class="svc-card"><div class="svc-icon">&#128202;</div><h3>Slide Decks &amp; Pitch Presentations</h3><p>High-stakes presentations designed to communicate complex ideas with clarity and confidence.</p><div class="svc-tags"><span class="svc-tag">PowerPoint</span><span class="svc-tag">Google Slides</span><span class="svc-tag">Keynote</span></div></div>
-      <div class="svc-card"><div class="svc-icon">&#127891;</div><h3>E-Learning &amp; Training Materials</h3><p>Educational content designed for retention &mdash; structured, visual, and consistent at scale.</p><div class="svc-tags"><span class="svc-tag">E-Learning</span><span class="svc-tag">LMS</span><span class="svc-tag">Training</span></div></div>
-      <div class="svc-card"><div class="svc-icon">&#128193;</div><h3>Slide Templates &amp; Standards</h3><p>Master templates and design systems that bring consistency across your entire organization.</p><div class="svc-tags"><span class="svc-tag">Templates</span><span class="svc-tag">Brand system</span></div></div>
-      <div class="svc-card"><div class="svc-icon">&#128200;</div><h3>Data &amp; Infographic Design</h3><p>Complex data made visual &mdash; charts, diagrams, and infographics that tell a clear story.</p><div class="svc-tags"><span class="svc-tag">Infographics</span><span class="svc-tag">Data viz</span></div></div>
-    </div>
-    <div id="tab-edit" class="tab-content">
-      <div class="svc-card"><div class="svc-icon">&#128196;</div><h3>Annual &amp; Impact Reports</h3><p>Publication-quality reports designed to communicate results, values, and impact at the highest level.</p><div class="svc-tags"><span class="svc-tag">InDesign</span><span class="svc-tag">Print-ready</span><span class="svc-tag">Digital</span></div></div>
-      <div class="svc-card"><div class="svc-icon">&#128240;</div><h3>Whitepapers &amp; Publications</h3><p>Long-form editorial design that makes dense, technical content readable and authoritative.</p><div class="svc-tags"><span class="svc-tag">Whitepapers</span><span class="svc-tag">Research</span></div></div>
-      <div class="svc-card"><div class="svc-icon">&#128236;</div><h3>Brochures &amp; Newsletters</h3><p>Communication materials that are beautifully designed and consistently on-brand, every time.</p><div class="svc-tags"><span class="svc-tag">Brochures</span><span class="svc-tag">Newsletters</span></div></div>
-      <div class="svc-card"><div class="svc-icon">&#127757;</div><h3>NGO &amp; Development Communications</h3><p>Mission-driven design for organizations that need content to move people, not just inform them.</p><div class="svc-tags"><span class="svc-tag">NGO</span><span class="svc-tag">Impact</span></div></div>
+    <div class="svc-stack-cards">
+      <article class="svc-sticky" style="--i:1;">
+        <div class="svc-sticky-top">
+          <span>PRESENTATIONS</span>
+          <span>SLIDE DESIGN &middot; E-LEARNING &middot; TEMPLATES</span>
+        </div>
+        <div class="svc-sticky-body">
+          <div class="svc-sticky-num">01</div>
+          <div class="svc-sticky-content">
+            <h3>Slides that command attention.</h3>
+            <p>Pitch decks, course covers, data-rich executive briefings. Built to hold a room and survive the handout.</p>
+            <div class="svc-sticky-tags">
+              <span>Pitch decks</span>
+              <span>E-learning</span>
+              <span>Templates</span>
+              <span>Data viz</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc-sticky" style="--i:2;">
+        <div class="svc-sticky-top">
+          <span>EDITORIAL</span>
+          <span>REPORTS &middot; WHITEPAPERS &middot; PUBLICATIONS</span>
+        </div>
+        <div class="svc-sticky-body">
+          <div class="svc-sticky-num">02</div>
+          <div class="svc-sticky-content">
+            <h3>Publications worth keeping.</h3>
+            <p>Annual reports, policy publications and long-form editorial. Typography-led, data-rich, print and screen.</p>
+            <div class="svc-sticky-tags">
+              <span>Annual reports</span>
+              <span>Whitepapers</span>
+              <span>Brochures</span>
+              <span>Research</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc-sticky" style="--i:3;">
+        <div class="svc-sticky-top">
+          <span>BRAND &amp; CAMPAIGN</span>
+          <span>IDENTITY &middot; POSTERS &middot; ENVIRONMENTS</span>
+        </div>
+        <div class="svc-sticky-body">
+          <div class="svc-sticky-num">03</div>
+          <div class="svc-sticky-content">
+            <h3>One idea, delivered cleanly.</h3>
+            <p>Identity systems, campaign posters and branded environments. A single clear device, sized for every placement.</p>
+            <div class="svc-sticky-tags">
+              <span>Brand identity</span>
+              <span>Campaigns</span>
+              <span>Packaging</span>
+              <span>Exhibition</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="svc-sticky" style="--i:4;">
+        <div class="svc-sticky-top">
+          <span>PARTNERSHIP</span>
+          <span>EMBEDDED &middot; LONG-TERM &middot; ON TAP</span>
+        </div>
+        <div class="svc-sticky-body">
+          <div class="svc-sticky-num">04</div>
+          <div class="svc-sticky-content">
+            <h3>A partner, not a vendor.</h3>
+            <p>Our longest client partnerships run three years. We embed, learn your brand, and the output gets better with every deliverable.</p>
+            <div class="svc-sticky-tags">
+              <span>Retainers</span>
+              <span>24hr turnaround</span>
+              <span>Systems</span>
+              <span>Unlimited revisions</span>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1309,13 +1242,13 @@ body { overflow-x: hidden !important; width: 100% !important; }
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/wharton.html">
+      <a class="work-card fade-up" href="work/welton.html">
         <div class="work-media">
-          <img src="images/work/wharton.webp" alt="Wharton School of Marketing &mdash; Social Media Marketing Trends session deck" loading="lazy">
+          <img src="images/work/welton.webp" alt="Welton School of Marketing &mdash; Social Media Marketing Trends session deck" loading="lazy">
           <div class="work-view">VIEW</div>
         </div>
         <div class="work-meta">
-          <h3>Wharton School of Marketing</h3>
+          <h3>Welton School of Marketing</h3>
           <div class="work-caption"><span>Presentation Design</span><span class="dot"></span><span>Session Deck</span></div>
         </div>
       </a>
@@ -1577,8 +1510,6 @@ function hsGoTo(n){
   hsCurrent=n;
   document.getElementById('hs-track').style.transform='translateX(-'+n*100+'%)';
   document.querySelectorAll('.hss-dot').forEach(function(d,i){d.classList.toggle('active',i===n);});
-  document.querySelectorAll('.hstab').forEach(function(t,i){t.classList.toggle('active',i===n);});
-  document.getElementById('hs-counter').textContent=(n+1)+' / '+hsTotal;
   clearInterval(hsTimer);hsTimer=setInterval(function(){hsGoTo((hsCurrent+1)%hsTotal);},5000);
 }
 function hsNext(){hsGoTo((hsCurrent+1)%hsTotal);}
@@ -1605,6 +1536,46 @@ document.addEventListener('DOMContentLoaded',function(){
   hsTimer=setInterval(function(){hsGoTo((hsCurrent+1)%hsTotal);},5000);
   // Init testimonial peek carousel after layout settles
   setTimeout(function(){goToSlide(0);tTimer=setInterval(function(){goToSlide((tCurrent+1)%tTotal);},5000);},100);
+  // GSAP + ScrollTrigger — theme transitions and card animations
+  if(window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    // Pain section triggers a dark theme on the body; Services section too (last card is dark)
+    const pain=document.querySelector('.pain-section');
+    if(pain){
+      ScrollTrigger.create({
+        trigger:pain,
+        start:'top 60%',
+        end:'bottom 40%',
+        onEnter:()=>document.body.classList.add('theme-dark'),
+        onLeave:()=>document.body.classList.remove('theme-dark'),
+        onEnterBack:()=>document.body.classList.add('theme-dark'),
+        onLeaveBack:()=>document.body.classList.remove('theme-dark'),
+      });
+    }
+    // Stacking cards via GSAP pin — each card pins at its offset and stays
+    // until the stack container exits, so later cards slide up over earlier ones.
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    if(isDesktop){
+      const svcCards = gsap.utils.toArray('.svc-sticky');
+      const stackContainer = document.querySelector('.svc-stack-cards');
+      if(svcCards.length && stackContainer){
+        svcCards.forEach((card, i) => {
+          const topOffset = 90 + i * 24;
+          ScrollTrigger.create({
+            trigger: card,
+            start: `top ${topOffset}`,
+            endTrigger: stackContainer,
+            end: `bottom ${topOffset + card.offsetHeight}`,
+            pin: true,
+            pinSpacing: false,
+            invalidateOnRefresh: true,
+          });
+        });
+      }
+    }
+    // Refresh when window changes (handles images loading, SPA page swaps)
+    window.addEventListener('load',()=>ScrollTrigger.refresh());
+  }
 });
 </script>
 </body>
