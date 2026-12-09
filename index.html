@@ -468,10 +468,22 @@ footer{background:#07071A;padding:80px 0 40px;}
 .about-stat-lbl{font-size:0.85rem;color:rgba(255,255,255,0.65);text-align:right;}
 .about-content h2{margin-bottom:24px;}
 .about-content p{margin-bottom:22px;font-size:1.05rem;line-height:1.8;}
-.exp-item{display:flex;justify-content:space-between;align-items:center;padding:17px 22px;background:white;border-radius:var(--radius);border:1.5px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:12px;}
-.exp-name{font-weight:600;font-size:0.9rem;}
-.exp-bar-wrap{width:140px;height:5px;background:var(--bg-soft);border-radius:3px;overflow:hidden;}
-.exp-bar{height:100%;background:var(--gradient);border-radius:3px;}
+/* Expertise marquee — infinite horizontal scroll */
+.exp-marquee{position:relative;overflow:hidden;width:100%;padding:12px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.exp-track{display:flex;gap:28px;width:max-content;animation:expScroll 80s linear infinite;}
+.exp-marquee:hover .exp-track{animation-play-state:paused;}
+@keyframes expScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.exp-card{flex:0 0 auto;width:360px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease;}
+.exp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.exp-card-media{aspect-ratio:4/3;background:var(--bg-soft);overflow:hidden;position:relative;}
+.exp-card-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.exp-card-body{padding:22px 24px 26px;}
+.exp-card-body h3{font-size:1.15rem;font-weight:700;letter-spacing:-0.015em;margin-bottom:4px;line-height:1.3;}
+.exp-card-body p{font-size:0.82rem;color:var(--text-muted);margin:0;}
+@media(max-width:768px){
+  .exp-card{width:260px;}
+  .exp-track{gap:16px;animation-duration:60s;}
+}
 
 /* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;margin-top:60px;}
@@ -1472,16 +1484,33 @@ body { overflow-x: hidden !important; width: 100% !important; }
   </div>
 </section>
 
-<!-- SECTION 5: Expertise bars -->
+<!-- SECTION 5: Expertise marquee -->
 <section class="section">
-  <div class="container" style="max-width:760px;">
+  <div class="container" style="max-width:760px;margin-bottom:48px;">
     <div class="label">Core expertise</div>
-    <h2 style="margin-bottom:48px;">What we&apos;re best at.</h2>
-    <div class="exp-item"><span class="exp-name">Presentation Design</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:98%;"></div></div></div>
-    <div class="exp-item"><span class="exp-name">Editorial &amp; Publication Design</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:90%;"></div></div></div>
-    <div class="exp-item"><span class="exp-name">Typography &amp; Layout</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:95%;"></div></div></div>
-    <div class="exp-item"><span class="exp-name">Data Visualization</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:85%;"></div></div></div>
-    <div class="exp-item"><span class="exp-name">Brand Systems</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:80%;"></div></div></div>
+    <h2 style="margin-bottom:0;">What we&apos;re best at.</h2>
+  </div>
+  <div class="exp-marquee" aria-label="What we're best at">
+    <div class="exp-track" id="expTrack">
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/sabio.webp" alt="Pitch & Strategy Decks" loading="lazy"></div><div class="exp-card-body"><h3>Pitch & Strategy Decks</h3><p>Boardroom-ready presentations</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/wwf-earth-hour.webp" alt="Annual & Impact Reports" loading="lazy"></div><div class="exp-card-body"><h3>Annual & Impact Reports</h3><p>High-volume editorial systems</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/sydney-airport.webp" alt="Editorial Design" loading="lazy"></div><div class="exp-card-body"><h3>Editorial Design</h3><p>Long-form publications, built to scale</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/octafast.webp" alt="Brand Systems" loading="lazy"></div><div class="exp-card-body"><h3>Brand Systems</h3><p>Identities with production discipline</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/dmi.webp" alt="Data Visualization" loading="lazy"></div><div class="exp-card-body"><h3>Data Visualization</h3><p>Complex data, clearly rendered</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/niti-aayog.webp" alt="Report Design" loading="lazy"></div><div class="exp-card-body"><h3>Report Design</h3><p>Policy & research publications</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/globally-united.webp" alt="E-Learning Design" loading="lazy"></div><div class="exp-card-body"><h3>E-Learning Design</h3><p>Course modules, structured for retention</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/two-one-o.webp" alt="Infographics" loading="lazy"></div><div class="exp-card-body"><h3>Infographics</h3><p>Dense stories, told at a glance</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/welton.webp" alt="Template Systems" loading="lazy"></div><div class="exp-card-body"><h3>Template Systems</h3><p>Design systems teams can actually use</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/sabio.webp" alt="Pitch & Strategy Decks" loading="lazy"></div><div class="exp-card-body"><h3>Pitch & Strategy Decks</h3><p>Boardroom-ready presentations</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/wwf-earth-hour.webp" alt="Annual & Impact Reports" loading="lazy"></div><div class="exp-card-body"><h3>Annual & Impact Reports</h3><p>High-volume editorial systems</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/sydney-airport.webp" alt="Editorial Design" loading="lazy"></div><div class="exp-card-body"><h3>Editorial Design</h3><p>Long-form publications, built to scale</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/octafast.webp" alt="Brand Systems" loading="lazy"></div><div class="exp-card-body"><h3>Brand Systems</h3><p>Identities with production discipline</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/dmi.webp" alt="Data Visualization" loading="lazy"></div><div class="exp-card-body"><h3>Data Visualization</h3><p>Complex data, clearly rendered</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/niti-aayog.webp" alt="Report Design" loading="lazy"></div><div class="exp-card-body"><h3>Report Design</h3><p>Policy & research publications</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/globally-united.webp" alt="E-Learning Design" loading="lazy"></div><div class="exp-card-body"><h3>E-Learning Design</h3><p>Course modules, structured for retention</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/two-one-o.webp" alt="Infographics" loading="lazy"></div><div class="exp-card-body"><h3>Infographics</h3><p>Dense stories, told at a glance</p></div></div>
+            <div class="exp-card"><div class="exp-card-media"><img src="images/work/welton.webp" alt="Template Systems" loading="lazy"></div><div class="exp-card-body"><h3>Template Systems</h3><p>Design systems teams can actually use</p></div></div>
+    </div>
   </div>
 </section>
 
