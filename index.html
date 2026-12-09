@@ -129,6 +129,9 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
 .nav-links a{font-size:1.05rem;font-weight:500;color:var(--text-secondary);transition:color 0.2s;}
 .nav-links a:hover{color:var(--text-primary);}
+.nav-links a.active{color:var(--accent);font-weight:600;}
+#mob-menu a.active{color:var(--accent);}
+body.theme-dark .nav-links a.active{color:#fff;}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
 .hamburger span{display:block;width:22px;height:1.5px;background:var(--text-primary);transition:var(--transition);}
 
@@ -418,15 +421,41 @@ footer{background:#07071A;padding:80px 0 40px;}
 
 /* SERVICES FULL */
 .svcs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;}
-.process-block{background:var(--gradient);border-radius:var(--radius-xl);padding:80px;margin-top:80px;position:relative;overflow:hidden;}
-.process-block::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,0.1) 0%,transparent 50%);pointer-events:none;}
-.process-block h2{color:white;margin-bottom:60px;position:relative;}
-.process-block .label{color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.12);position:relative;}
-.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;position:relative;}
-.proc-step{text-align:center;}
-.proc-num{font-size:3rem;font-weight:800;color:rgba(255,255,255,0.15);letter-spacing:-0.05em;line-height:1;margin-bottom:18px;}
-.proc-step h4{color:white;font-weight:700;margin-bottom:12px;font-size:1rem;}
-.proc-step p{color:rgba(255,255,255,0.6);font-size:0.9rem;line-height:1.7;}
+.process-block{background:transparent;padding:80px 0 0;margin-top:80px;border-top:1px solid var(--border);position:relative;}
+.process-block h2{margin-bottom:24px;}
+.process-timeline{position:relative;margin-top:28px;padding:0 20px;}
+.process-line{position:absolute;left:calc(12.5% + 20px);right:calc(12.5% + 20px);top:76px;height:2px;background:var(--border);border-radius:2px;overflow:hidden;z-index:1;}
+.process-line-fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-light) 100%);border-radius:2px;transition:width 2.4s cubic-bezier(.65,.05,.2,1);}
+.process-timeline.is-playing .process-line-fill{width:100%;}
+.process-nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;position:relative;z-index:2;}
+.proc-node{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.proc-num{font-size:0.72rem;font-weight:700;letter-spacing:.2em;color:var(--text-muted);margin-bottom:14px;transition:color .4s ease;}
+.proc-circle{width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .4s ease,border-color .4s ease,box-shadow .4s ease,background .4s ease;}
+.proc-circle svg{width:26px;height:26px;stroke:var(--text-muted);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s ease;}
+.proc-step-body{margin-top:28px;padding:0 10px;}
+.proc-step-body h4{font-weight:700;margin-bottom:10px;font-size:1.05rem;letter-spacing:-0.01em;}
+.proc-step-body p{color:var(--text-muted);font-size:0.9rem;line-height:1.65;}
+
+/* Playing state: staggered reveal */
+.process-timeline.is-playing .proc-node:nth-child(1) .proc-num{animation:procNum .7s ease .3s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(2) .proc-num{animation:procNum .7s ease .95s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(3) .proc-num{animation:procNum .7s ease 1.6s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(4) .proc-num{animation:procNum .7s ease 2.25s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(1) .proc-circle{animation:procCircle .8s cubic-bezier(.34,1.56,.64,1) .25s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(2) .proc-circle{animation:procCircle .8s cubic-bezier(.34,1.56,.64,1) .9s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(3) .proc-circle{animation:procCircle .8s cubic-bezier(.34,1.56,.64,1) 1.55s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(4) .proc-circle{animation:procCircle .8s cubic-bezier(.34,1.56,.64,1) 2.2s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(1) .proc-circle svg{animation:procIcon .5s ease .4s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(2) .proc-circle svg{animation:procIcon .5s ease 1.05s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(3) .proc-circle svg{animation:procIcon .5s ease 1.7s forwards;}
+.process-timeline.is-playing .proc-node:nth-child(4) .proc-circle svg{animation:procIcon .5s ease 2.35s forwards;}
+@keyframes procNum{to{color:var(--accent);}}
+@keyframes procCircle{to{opacity:1;transform:scale(1);border-color:var(--accent);background:var(--accent);box-shadow:0 8px 24px rgba(91,60,245,0.28);}}
+@keyframes procIcon{to{stroke:#fff;}}
+.proc-step-body{text-align:center;margin-top:28px;padding:0 10px;}
+.proc-step-body h4{font-weight:700;margin-bottom:10px;font-size:1.05rem;letter-spacing:-0.01em;}
+.proc-step-body p{color:var(--text-muted);font-size:0.9rem;line-height:1.65;}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:0;padding:0 20px;}
 
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
@@ -439,10 +468,22 @@ footer{background:#07071A;padding:80px 0 40px;}
 .about-stat-lbl{font-size:0.85rem;color:rgba(255,255,255,0.65);text-align:right;}
 .about-content h2{margin-bottom:24px;}
 .about-content p{margin-bottom:22px;font-size:1.05rem;line-height:1.8;}
-.exp-item{display:flex;justify-content:space-between;align-items:center;padding:17px 22px;background:white;border-radius:var(--radius);border:1.5px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:12px;}
-.exp-name{font-weight:600;font-size:0.9rem;}
-.exp-bar-wrap{width:140px;height:5px;background:var(--bg-soft);border-radius:3px;overflow:hidden;}
-.exp-bar{height:100%;background:var(--gradient);border-radius:3px;}
+/* Expertise marquee — infinite horizontal scroll */
+.exp-marquee{position:relative;overflow:hidden;width:100%;padding:12px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.exp-track{display:flex;gap:28px;width:max-content;animation:expScroll 80s linear infinite;}
+.exp-marquee:hover .exp-track{animation-play-state:paused;}
+@keyframes expScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.exp-card{flex:0 0 auto;width:360px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease;}
+.exp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.exp-card-media{aspect-ratio:4/3;background:var(--bg-soft);overflow:hidden;position:relative;}
+.exp-card-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.exp-card-body{padding:22px 24px 26px;}
+.exp-card-body h3{font-size:1.15rem;font-weight:700;letter-spacing:-0.015em;margin-bottom:4px;line-height:1.3;}
+.exp-card-body p{font-size:0.82rem;color:var(--text-muted);margin:0;}
+@media(max-width:768px){
+  .exp-card{width:260px;}
+  .exp-track{gap:16px;animation-duration:60s;}
+}
 
 /* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;margin-top:60px;}
@@ -490,8 +531,12 @@ footer{background:#07071A;padding:80px 0 40px;}
   .about-grid{grid-template-columns:1fr;}
   .about-sticky{position:static;}
   .contact-grid{grid-template-columns:1fr;}
-  .process-steps{grid-template-columns:repeat(2,1fr);}
-  .process-block{padding:52px 36px;}
+  /* Tablet: keep horizontal, tighten */
+  .process-timeline{padding:0 8px;}
+  .process-nodes{gap:20px;}
+  .proc-circle{width:58px;height:58px;}
+  .proc-circle svg{width:22px;height:22px;}
+  .process-line{left:calc(12.5% + 8px);right:calc(12.5% + 8px);top:71px;}
 }
 @media(max-width:768px){
   .container{padding:0 16px;}
@@ -704,6 +749,20 @@ body { overflow-x: hidden !important; width: 100% !important; }
   }
 }
 
+
+/* PROCESS — mobile vertical timeline */
+@media(max-width:768px){
+  .process-timeline{padding:0 8px;margin-top:40px;}
+  .process-line{left:30px;right:auto;top:30px;bottom:30px;width:2px;height:auto;}
+  .process-line-fill{width:100%;height:0;transition:height 2.4s cubic-bezier(.65,.05,.2,1);}
+  .process-timeline.is-playing .process-line-fill{width:100%;height:100%;}
+  .process-nodes{grid-template-columns:1fr;gap:28px;}
+  .proc-node{display:grid;grid-template-columns:60px 1fr;grid-template-rows:auto auto;column-gap:20px;align-items:start;text-align:left;}
+  .proc-circle{grid-row:1 / span 2;grid-column:1;width:60px;height:60px;align-self:start;}
+  .proc-circle svg{width:22px;height:22px;}
+  .proc-num{grid-row:1;grid-column:2;margin:6px 0 4px;}
+  .proc-step-body{grid-row:2;grid-column:2;margin-top:0;padding:0;}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
@@ -717,10 +776,10 @@ body { overflow-x: hidden !important; width: 100% !important; }
     <div class="nav-inner">
       <a href="#" class="nav-logo" onclick="showPage('home')"><img src="logo-full.svg" alt="ExIn Studio"></a>
       <ul class="nav-links">
-        <li><a href="#" onclick="showPage('home')">Home</a></li>
-        <li><a href="#" onclick="showPage('work')">Work</a></li>
-        <li><a href="#" onclick="showPage('services')">Services</a></li>
-        <li><a href="#" onclick="showPage('about')">About</a></li>
+        <li><a href="#" data-nav="home" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" data-nav="work" onclick="showPage('work')">Work</a></li>
+        <li><a href="#" data-nav="services" onclick="showPage('services')">Services</a></li>
+        <li><a href="#" data-nav="about" onclick="showPage('about')">About</a></li>
       </ul>
       <div style="display:flex;align-items:center;gap:12px;">
         <a href="#" class="btn btn-primary nav-cta" onclick="showPage('contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -731,10 +790,10 @@ body { overflow-x: hidden !important; width: 100% !important; }
 </nav>
 
 <div id="mob-menu" style="display:none;position:fixed;inset:0;background:white;z-index:99;padding:100px 32px 40px;flex-direction:column;gap:28px;">
-  <a href="#" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('home');toggleMenu()">Home</a>
-  <a href="#" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('work');toggleMenu()">Work</a>
-  <a href="#" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('services');toggleMenu()">Services</a>
-  <a href="#" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('about');toggleMenu()">About</a>
+  <a href="#" data-nav="home" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#" data-nav="work" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('work');toggleMenu()">Work</a>
+  <a href="#" data-nav="services" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('services');toggleMenu()">Services</a>
+  <a href="#" data-nav="about" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('about');toggleMenu()">About</a>
   <a href="#" class="btn btn-primary" style="margin-top:16px;width:fit-content;" onclick="showPage('contact');toggleMenu()">Get in touch</a>
 </div>
 
@@ -1325,14 +1384,70 @@ body { overflow-x: hidden !important; width: 100% !important; }
         <div class="svc-card"><div class="svc-icon">&#128396;</div><h3>Typography &amp; Layout Systems</h3><p>Bespoke type hierarchies, grid structures, and style guides built to scale.</p><div class="svc-tags"><span class="svc-tag">Typography</span><span class="svc-tag">Systems</span></div></div>
       </div>
     </div>
+  </div>
+</section>
+<!-- Expertise marquee -->
+<section class="section">
+  <div class="container" style="max-width:760px;margin-bottom:48px;">
+    <div class="label">Core expertise</div>
+    <h2 style="margin-bottom:0;">What we&apos;re best at.</h2>
+  </div>
+  <div class="exp-marquee" aria-label="What we're best at">
+        <div class="exp-track">
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/dmi.webp" alt="Pitch & Strategy Decks" loading="lazy"></div><div class="exp-card-body"><h3>Pitch & Strategy Decks</h3><p>Boardroom-ready presentations</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/sydney-airport.webp" alt="Annual & Impact Reports" loading="lazy"></div><div class="exp-card-body"><h3>Annual & Impact Reports</h3><p>High-volume editorial systems</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/globally-united.webp" alt="Editorial Design" loading="lazy"></div><div class="exp-card-body"><h3>Editorial Design</h3><p>Long-form publications, built to scale</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/octafast.webp" alt="Brand Systems" loading="lazy"></div><div class="exp-card-body"><h3>Brand Systems</h3><p>Identities with production discipline</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/niti-aayog.webp" alt="Report Design" loading="lazy"></div><div class="exp-card-body"><h3>Report Design</h3><p>Policy &amp; research publications</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/welton.webp" alt="E-Learning Design" loading="lazy"></div><div class="exp-card-body"><h3>E-Learning Design</h3><p>Course decks that teach, not decorate</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/sabio/02-print-materials.webp" alt="Advertisement Design" loading="lazy"></div><div class="exp-card-body"><h3>Advertisement Design</h3><p>Standees, banners &amp; campaign assets</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/dmi.webp" alt="Pitch & Strategy Decks" loading="lazy"></div><div class="exp-card-body"><h3>Pitch & Strategy Decks</h3><p>Boardroom-ready presentations</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/sydney-airport.webp" alt="Annual & Impact Reports" loading="lazy"></div><div class="exp-card-body"><h3>Annual & Impact Reports</h3><p>High-volume editorial systems</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/globally-united.webp" alt="Editorial Design" loading="lazy"></div><div class="exp-card-body"><h3>Editorial Design</h3><p>Long-form publications, built to scale</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/octafast.webp" alt="Brand Systems" loading="lazy"></div><div class="exp-card-body"><h3>Brand Systems</h3><p>Identities with production discipline</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/niti-aayog.webp" alt="Report Design" loading="lazy"></div><div class="exp-card-body"><h3>Report Design</h3><p>Policy &amp; research publications</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/welton.webp" alt="E-Learning Design" loading="lazy"></div><div class="exp-card-body"><h3>E-Learning Design</h3><p>Course decks that teach, not decorate</p></div></div>
+          <div class="exp-card"><div class="exp-card-media"><img src="images/work/sabio/02-print-materials.webp" alt="Advertisement Design" loading="lazy"></div><div class="exp-card-body"><h3>Advertisement Design</h3><p>Standees, banners &amp; campaign assets</p></div></div>
+        </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
     <div class="process-block">
       <div class="label">How we work</div>
       <h2>Our process.</h2>
-      <div class="process-steps">
-        <div class="proc-step"><div class="proc-num">01</div><h4>Brief</h4><p>Share your content, requirements, and brand guidelines. We get up to speed fast.</p></div>
-        <div class="proc-step"><div class="proc-num">02</div><h4>Design</h4><p>First draft within 24 hours. Structured, visual, and aligned to your standards.</p></div>
-        <div class="proc-step"><div class="proc-num">03</div><h4>Refine</h4><p>Unlimited revisions until you&apos;re completely satisfied.</p></div>
-        <div class="proc-step"><div class="proc-num">04</div><h4>Deliver</h4><p>All source files handed over in any format you need.</p></div>
+      <div class="process-timeline" id="processTimeline">
+        <div class="process-line"><div class="process-line-fill"></div></div>
+        <div class="process-nodes">
+          <div class="proc-node" data-step="1">
+            <div class="proc-num">01</div>
+            <div class="proc-circle">
+              <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
+            </div>
+            <div class="proc-step-body"><h4>Brief</h4><p>Share your content, requirements, and brand guidelines. We get up to speed fast.</p></div>
+          </div>
+          <div class="proc-node" data-step="2">
+            <div class="proc-num">02</div>
+            <div class="proc-circle">
+              <svg viewBox="0 0 24 24"><path d="M14 3l7 7-9 9-7 1 1-7z"/><path d="M12 11l-2 2"/><circle cx="16" cy="8" r="1.2"/></svg>
+            </div>
+            <div class="proc-step-body"><h4>Design</h4><p>First draft within 24 hours. Structured, visual, and aligned to your standards.</p></div>
+          </div>
+          <div class="proc-node" data-step="3">
+            <div class="proc-num">03</div>
+            <div class="proc-circle">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/></svg>
+            </div>
+            <div class="proc-step-body"><h4>Refine</h4><p>Unlimited revisions until you&apos;re completely satisfied.</p></div>
+          </div>
+          <div class="proc-node" data-step="4">
+            <div class="proc-num">04</div>
+            <div class="proc-circle">
+              <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+            </div>
+            <div class="proc-step-body"><h4>Deliver</h4><p>All source files handed over in any format you need.</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1344,9 +1459,9 @@ body { overflow-x: hidden !important; width: 100% !important; }
 <div id="page-about" class="page">
 <section class="page-hero">
   <div class="blob blob-1"></div>
-  <div class="container" style="position:relative;z-index:1;">
+  <div class="container" style="position:relative;z-index:1;max-width:760px;">
     <div class="label">About</div>
-    <h1>Design as a <span class="grad">long-term practice.</span></h1>
+    <h1>Design as a <span class="grad"><span style="white-space:nowrap;">long-term</span> practice.</span></h1>
   </div>
 </section>
 
@@ -1398,16 +1513,29 @@ body { overflow-x: hidden !important; width: 100% !important; }
   </div>
 </section>
 
-<!-- SECTION 5: Expertise bars -->
+<!-- Expertise marquee -->
 <section class="section">
-  <div class="container" style="max-width:760px;">
+  <div class="container" style="max-width:760px;margin-bottom:48px;">
     <div class="label">Core expertise</div>
-    <h2 style="margin-bottom:48px;">What we&apos;re best at.</h2>
-    <div class="exp-item"><span class="exp-name">Presentation Design</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:98%;"></div></div></div>
-    <div class="exp-item"><span class="exp-name">Editorial &amp; Publication Design</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:90%;"></div></div></div>
-    <div class="exp-item"><span class="exp-name">Typography &amp; Layout</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:95%;"></div></div></div>
-    <div class="exp-item"><span class="exp-name">Data Visualization</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:85%;"></div></div></div>
-    <div class="exp-item"><span class="exp-name">Brand Systems</span><div class="exp-bar-wrap"><div class="exp-bar" style="width:80%;"></div></div></div>
+    <h2 style="margin-bottom:0;">What we&apos;re best at.</h2>
+  </div>
+  <div class="exp-marquee" aria-label="What we're best at">
+    <div class="exp-track">
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/dmi.webp" alt="Pitch & Strategy Decks" loading="lazy"></div><div class="exp-card-body"><h3>Pitch & Strategy Decks</h3><p>Boardroom-ready presentations</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/sydney-airport.webp" alt="Annual & Impact Reports" loading="lazy"></div><div class="exp-card-body"><h3>Annual & Impact Reports</h3><p>High-volume editorial systems</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/globally-united.webp" alt="Editorial Design" loading="lazy"></div><div class="exp-card-body"><h3>Editorial Design</h3><p>Long-form publications, built to scale</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/octafast.webp" alt="Brand Systems" loading="lazy"></div><div class="exp-card-body"><h3>Brand Systems</h3><p>Identities with production discipline</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/niti-aayog.webp" alt="Report Design" loading="lazy"></div><div class="exp-card-body"><h3>Report Design</h3><p>Policy &amp; research publications</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/welton.webp" alt="E-Learning Design" loading="lazy"></div><div class="exp-card-body"><h3>E-Learning Design</h3><p>Course decks that teach, not decorate</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/sabio/02-print-materials.webp" alt="Advertisement Design" loading="lazy"></div><div class="exp-card-body"><h3>Advertisement Design</h3><p>Standees, banners &amp; campaign assets</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/dmi.webp" alt="Pitch & Strategy Decks" loading="lazy"></div><div class="exp-card-body"><h3>Pitch & Strategy Decks</h3><p>Boardroom-ready presentations</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/sydney-airport.webp" alt="Annual & Impact Reports" loading="lazy"></div><div class="exp-card-body"><h3>Annual & Impact Reports</h3><p>High-volume editorial systems</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/globally-united.webp" alt="Editorial Design" loading="lazy"></div><div class="exp-card-body"><h3>Editorial Design</h3><p>Long-form publications, built to scale</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/octafast.webp" alt="Brand Systems" loading="lazy"></div><div class="exp-card-body"><h3>Brand Systems</h3><p>Identities with production discipline</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/niti-aayog.webp" alt="Report Design" loading="lazy"></div><div class="exp-card-body"><h3>Report Design</h3><p>Policy &amp; research publications</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/welton.webp" alt="E-Learning Design" loading="lazy"></div><div class="exp-card-body"><h3>E-Learning Design</h3><p>Course decks that teach, not decorate</p></div></div>
+      <div class="exp-card"><div class="exp-card-media"><img src="images/work/sabio/02-print-materials.webp" alt="Advertisement Design" loading="lazy"></div><div class="exp-card-body"><h3>Advertisement Design</h3><p>Standees, banners &amp; campaign assets</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -1467,7 +1595,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
       <div class="footer-brand"><a href="#" class="footer-logo" onclick="showPage('home')"><img src="ExIn_Studio_13_White-Full.svg" alt="ExIn Studio"></a><p>A long-term design partner for teams with complex, high-volume content needs. Presentations, reports, and everything in between.</p></div>
       <div class="footer-col"><h5>Studio</h5><ul><li><a href="#" onclick="showPage('work')">Work</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
       <div class="footer-col"><h5>Services</h5><ul><li><a href="#" onclick="showPage('services')">Presentation Design</a></li><li><a href="#" onclick="showPage('services')">Editorial Design</a></li><li><a href="#" onclick="showPage('services')">E-Learning</a></li><li><a href="#" onclick="showPage('services')">Reports &amp; Publications</a></li></ul></div>
-      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li><li><a href="https://upwork.com" target="_blank">Upwork</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="https://www.linkedin.com/company/exinstudio/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://upwork.com" target="_blank">Upwork</a></li></ul></div>
     </div>
     <div class="footer-bottom"><p>&copy; 2025 ExIn Studio. All rights reserved.</p><a href="mailto:hello@exinstudio.com" class="footer-email">hello@exinstudio.com</a></div>
   </div>
@@ -1475,13 +1603,13 @@ body { overflow-x: hidden !important; width: 100% !important; }
 
 <script>
 // PAGE NAV
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));if(n!=='home')document.body.classList.remove('theme-dark');if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh();},60);window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
 // Deep-link handling for return from case study pages
 (function(){
   var valid=['home','work','services','about','contact'];
   function routeFromHash(){var h=location.hash.replace('#','');if(valid.indexOf(h)>-1)showPage(h);}
   function routeFromSession(){var g=sessionStorage.getItem('goto');if(g&&valid.indexOf(g)>-1){sessionStorage.removeItem('goto');showPage(g);}}
-  window.addEventListener('DOMContentLoaded',function(){routeFromSession();if(!sessionStorage.getItem('goto'))routeFromHash();});
+  window.addEventListener('DOMContentLoaded',function(){routeFromSession();if(!sessionStorage.getItem('goto'))routeFromHash();var cur=document.querySelector('.page.active');var n=cur?cur.id.replace('page-',''):'home';document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));});
   window.addEventListener('hashchange',routeFromHash);
 })();
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);});
@@ -1535,16 +1663,19 @@ document.addEventListener('DOMContentLoaded',function(){
   if(window.gsap && window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
     // Pain section triggers a dark theme on the body; Services section too (last card is dark)
+    // Dark theme is homepage-only: other pages have white cards, so it must never apply there.
     const pain=document.querySelector('.pain-section');
+    const homeActive=()=>document.getElementById('page-home').classList.contains('active');
+    const setDark=(on)=>{ if(on&&!homeActive())return; document.body.classList.toggle('theme-dark',on); };
     if(pain){
       ScrollTrigger.create({
         trigger:pain,
         start:'top 60%',
         end:'bottom 40%',
-        onEnter:()=>document.body.classList.add('theme-dark'),
-        onLeave:()=>document.body.classList.remove('theme-dark'),
-        onEnterBack:()=>document.body.classList.add('theme-dark'),
-        onLeaveBack:()=>document.body.classList.remove('theme-dark'),
+        onEnter:()=>setDark(true),
+        onLeave:()=>setDark(false),
+        onEnterBack:()=>setDark(true),
+        onLeaveBack:()=>setDark(false),
       });
     }
     // Stacking cards via GSAP pin — each card pins at its offset and stays
@@ -1567,6 +1698,16 @@ document.addEventListener('DOMContentLoaded',function(){
           });
         });
       }
+    }
+    // Process timeline: fire a one-shot entrance animation when it enters the viewport.
+    // A plain IntersectionObserver works whether we got here via scroll or via SPA swap.
+    const procTL = document.getElementById('processTimeline');
+    if(procTL){
+      const play = ()=>procTL.classList.add('is-playing');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ play(); io.disconnect(); } });
+      },{threshold:0.25});
+      io.observe(procTL);
     }
     // Refresh when window changes (handles images loading, SPA page swaps)
     window.addEventListener('load',()=>ScrollTrigger.refresh());
