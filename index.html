@@ -149,40 +149,34 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .hero-trust-item{display:flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:600;color:var(--text-muted);}
 .hero-trust-icon{color:var(--accent);}
 
-/* HERO CAROUSEL (work showcase) */
-.hero-showcase{position:relative;max-width:960px;margin:0 auto;overflow:hidden;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);border:1.5px solid var(--border);width:100%;}
-.hero-showcase-toolbar{background:var(--bg-soft);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;gap:12px;}
-.hero-showcase-dots-mac{display:flex;gap:6px;}
-.hero-showcase-dots-mac span{width:10px;height:10px;border-radius:50%;}
-.hero-showcase-dots-mac span:nth-child(1){background:#FF5F57;}
-.hero-showcase-dots-mac span:nth-child(2){background:#FEBC2E;}
-.hero-showcase-dots-mac span:nth-child(3){background:#28C840;}
-.hero-showcase-tabs{display:flex;gap:2px;margin-left:16px;flex:1;overflow:hidden;}
-.hstab{font-size:0.75rem;font-weight:600;padding:5px 14px;border-radius:6px;cursor:pointer;color:var(--text-muted);transition:all 0.2s;white-space:nowrap;border:1px solid transparent;}
-.hstab.active{background:white;color:var(--accent);border-color:var(--border);box-shadow:var(--shadow-sm);}
-.hero-showcase-track-wrap{overflow:hidden;}
-.hero-showcase-track{display:flex;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);}
-.hero-showcase-slide{min-width:100%;background:white;}
-.hss-slide-link{display:grid;grid-template-columns:1.4fr 1fr;align-items:stretch;text-decoration:none;color:inherit;min-height:440px;}
-.hss-media{position:relative;overflow:hidden;background:var(--bg-soft);}
-.hss-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1);}
-.hss-slide-link:hover .hss-media img{transform:scale(1.04);}
-.hss-info{padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;}
-.hss-category{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--accent);}
-.hss-title{font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:800;letter-spacing:-0.025em;line-height:1.15;color:var(--text-primary);margin-top:auto;text-wrap:balance;}
+/* HERO SHOWCASE BANNER */
+.hero-showcase{position:relative;max-width:1200px;margin:0 auto;width:100%;}
+.hero-showcase-track-wrap{overflow:hidden;border-radius:var(--radius-xl);}
+.hero-showcase-track{display:flex;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);}
+.hero-showcase-slide{min-width:100%;}
+.hss-slide-link{display:block;text-decoration:none;color:inherit;}
+.hss-media{position:relative;overflow:hidden;border-radius:var(--radius-xl);aspect-ratio:16/9;background:var(--bg-soft);box-shadow:0 30px 80px -40px rgba(13,13,26,0.35);}
+.hss-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1);}
+.hss-slide-link:hover .hss-media img{transform:scale(1.025);}
+.hss-meta{text-align:center;padding:40px 20px 0;max-width:720px;margin:0 auto;}
+.hss-title{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:14px;text-wrap:balance;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;display:inline-block;}
+.hss-desc{font-size:1.05rem;color:var(--text-secondary);line-height:1.55;margin-bottom:20px;text-wrap:balance;max-width:560px;margin-left:auto;margin-right:auto;}
 .hss-view{display:inline-flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:700;color:var(--accent);transition:gap .2s;}
 .hss-view svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1);}
 .hss-slide-link:hover .hss-view svg{transform:translateX(5px);}
-@media(max-width:768px){.hss-slide-link{grid-template-columns:1fr;grid-template-rows:260px auto;min-height:auto;}.hss-info{padding:28px 24px;gap:16px;}.hss-title{font-size:1.3rem;}}
-.hss-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--bg-soft);border-top:1px solid var(--border);}
-.hss-progress{display:flex;gap:6px;}
-.hss-dot{width:6px;height:6px;border-radius:50%;background:var(--border);cursor:pointer;transition:all 0.3s;border:none;padding:0;}
-.hss-dot.active{width:20px;border-radius:3px;background:var(--gradient);}
-.hss-arrows{display:flex;gap:8px;}
-.hss-arrow{width:32px;height:32px;border-radius:50%;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);color:var(--text-secondary);}
-.hss-arrow:hover{border-color:var(--accent);color:var(--accent);}
-.hss-counter{font-size:0.78rem;font-weight:600;color:var(--text-muted);}
-@media(max-width:768px){.hero-showcase-tabs{display:none;}}
+.hss-nav{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:32px;}
+.hss-progress{display:flex;gap:8px;align-items:center;}
+.hss-dot{width:7px;height:7px;border-radius:50%;background:var(--border);cursor:pointer;transition:all 0.3s;border:none;padding:0;}
+.hss-dot.active{width:28px;border-radius:4px;background:var(--gradient);}
+.hss-arrow{width:40px;height:40px;border-radius:50%;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);color:var(--text-secondary);}
+.hss-arrow:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm);}
+@media(max-width:768px){
+  .hero-showcase{max-width:100%;}
+  .hss-media{aspect-ratio:4/3;border-radius:var(--radius-lg);}
+  .hss-meta{padding:24px 16px 0;}
+  .hss-title{font-size:1.4rem;}
+  .hss-desc{font-size:0.95rem;}
+}
 
 /* STATS */
 .stats{border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
@@ -637,11 +631,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
   .hero-showcase-track-wrap { overflow: hidden !important; }
   .hero-showcase-track { overflow: visible !important; }
   .hero-showcase-slide { min-width: 100% !important; overflow: hidden !important; }
-  .hss-slide-link { grid-template-columns: 1fr !important; grid-template-rows: 220px auto !important; }
-  .hss-info { padding: 22px 18px !important; gap: 14px !important; }
-  .hss-title { font-size: 1.15rem !important; word-break: break-word !important; }
-  .hero-showcase-tabs { display: none !important; }
-  .hss-nav { padding: 12px 16px !important; }
+  .hss-title { word-break: break-word !important; }
 
   /* Stats — 2 col clean */
   .stats-inner {
@@ -771,63 +761,54 @@ body { overflow-x: hidden !important; width: 100% !important; }
         <div class="hero-trust-item"><span class="hero-trust-icon">&#10003;</span> Unlimited revisions</div>
       </div>
 
-      <!-- WORK SHOWCASE CAROUSEL -->
+      <!-- WORK SHOWCASE BANNER CAROUSEL -->
       <div class="hero-showcase">
-        <div class="hero-showcase-toolbar">
-          <div class="hero-showcase-dots-mac"><span></span><span></span><span></span></div>
-          <div class="hero-showcase-tabs">
-            <div class="hstab active" onclick="hsGoTo(0)">E-Learning</div>
-            <div class="hstab" onclick="hsGoTo(1)">Annual Reports</div>
-            <div class="hstab" onclick="hsGoTo(2)">Session Decks</div>
-            <div class="hstab" onclick="hsGoTo(3)">Campaigns</div>
-          </div>
-        </div>
         <div class="hero-showcase-track-wrap">
           <div class="hero-showcase-track" id="hs-track">
 
-            <!-- SLIDE 1: E-Learning Presentation / DMI -->
+            <!-- SLIDE 1: DMI -->
             <div class="hero-showcase-slide">
               <a class="hss-slide-link" href="work/dmi.html">
-                <div class="hss-media"><img src="images/work/dmi.webp" alt="Digital Marketing Institute DMI Pro course design" loading="lazy"></div>
-                <div class="hss-info">
-                  <div class="hss-category">E-Learning Presentation</div>
-                  <div class="hss-title">Digital Marketing Institute</div>
+                <div class="hss-media"><img src="images/work/dmi.webp" alt="Digital Marketing Institute course design" loading="lazy"></div>
+                <div class="hss-meta">
+                  <h3 class="hss-title">E-Learning Presentation</h3>
+                  <p class="hss-desc">Diploma course design system for a global certification body.</p>
                   <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
               </a>
             </div>
 
-            <!-- SLIDE 2: Annual Report / Sydney Airport -->
+            <!-- SLIDE 2: Sydney Airport -->
             <div class="hero-showcase-slide">
               <a class="hss-slide-link" href="work/sydney-airport.html">
                 <div class="hss-media"><img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy"></div>
-                <div class="hss-info">
-                  <div class="hss-category">Annual Report</div>
-                  <div class="hss-title">Sydney Airport</div>
+                <div class="hss-meta">
+                  <h3 class="hss-title">Annual Report</h3>
+                  <p class="hss-desc">A centenary annual report designed as one coherent book.</p>
                   <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
               </a>
             </div>
 
-            <!-- SLIDE 3: E-Learning Presentation / Welton -->
+            <!-- SLIDE 3: Welton -->
             <div class="hero-showcase-slide">
               <a class="hss-slide-link" href="work/welton.html">
-                <div class="hss-media"><img src="images/work/welton.webp" alt="Welton School of Marketing Social Media Marketing Trends session deck" loading="lazy"></div>
-                <div class="hss-info">
-                  <div class="hss-category">E-Learning Presentation</div>
-                  <div class="hss-title">Welton School of Marketing</div>
+                <div class="hss-media"><img src="images/work/welton.webp" alt="Social Media Marketing Trends session deck" loading="lazy"></div>
+                <div class="hss-meta">
+                  <h3 class="hss-title">E-Learning Presentation</h3>
+                  <p class="hss-desc">Session deck built to hold a live room and survive as self-paced study.</p>
                   <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
               </a>
             </div>
 
-            <!-- SLIDE 4: Campaign & Advocacy / WWF -->
+            <!-- SLIDE 4: WWF Earth Hour -->
             <div class="hero-showcase-slide">
               <a class="hss-slide-link" href="work/wwf-earth-hour.html">
                 <div class="hss-media"><img src="images/work/wwf-earth-hour.webp" alt="WWF India Earth Hour campaign poster" loading="lazy"></div>
-                <div class="hss-info">
-                  <div class="hss-category">Campaign &amp; Advocacy</div>
-                  <div class="hss-title">WWF India &mdash; Earth Hour</div>
+                <div class="hss-meta">
+                  <h3 class="hss-title">Campaign &amp; Advocacy</h3>
+                  <p class="hss-desc">Earth Hour poster system across five ecosystems and nine Indian languages.</p>
                   <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
               </a>
@@ -836,17 +817,14 @@ body { overflow-x: hidden !important; width: 100% !important; }
           </div>
         </div>
         <div class="hss-nav">
+          <button class="hss-arrow" onclick="hsPrev()" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4L6 8l4 4"/></svg></button>
           <div class="hss-progress">
-            <button class="hss-dot active" onclick="hsGoTo(0)"></button>
-            <button class="hss-dot" onclick="hsGoTo(1)"></button>
-            <button class="hss-dot" onclick="hsGoTo(2)"></button>
-            <button class="hss-dot" onclick="hsGoTo(3)"></button>
+            <button class="hss-dot active" onclick="hsGoTo(0)" aria-label="Project 1"></button>
+            <button class="hss-dot" onclick="hsGoTo(1)" aria-label="Project 2"></button>
+            <button class="hss-dot" onclick="hsGoTo(2)" aria-label="Project 3"></button>
+            <button class="hss-dot" onclick="hsGoTo(3)" aria-label="Project 4"></button>
           </div>
-          <div class="hss-counter" id="hs-counter">1 / 4</div>
-          <div class="hss-arrows">
-            <button class="hss-arrow" onclick="hsPrev()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4L6 8l4 4"/></svg></button>
-            <button class="hss-arrow" onclick="hsNext()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
-          </div>
+          <button class="hss-arrow" onclick="hsNext()" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
         </div>
       </div>
 
@@ -1531,8 +1509,6 @@ function hsGoTo(n){
   hsCurrent=n;
   document.getElementById('hs-track').style.transform='translateX(-'+n*100+'%)';
   document.querySelectorAll('.hss-dot').forEach(function(d,i){d.classList.toggle('active',i===n);});
-  document.querySelectorAll('.hstab').forEach(function(t,i){t.classList.toggle('active',i===n);});
-  document.getElementById('hs-counter').textContent=(n+1)+' / '+hsTotal;
   clearInterval(hsTimer);hsTimer=setInterval(function(){hsGoTo((hsCurrent+1)%hsTotal);},5000);
 }
 function hsNext(){hsGoTo((hsCurrent+1)%hsTotal);}
