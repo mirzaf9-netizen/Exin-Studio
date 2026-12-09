@@ -20,13 +20,15 @@
 
 <nav class="cs-nav">
   <div class="container">
-    <div class="cs-nav-brand">
-      <a href="../index.html" class="logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
-      <a href="../index.html#work" class="back" onclick="sessionStorage.setItem('goto','work')">Back to work</a>
-    </div>
+    <a href="../index.html" class="logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
     <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
   </div>
 </nav>
+
+<a href="../index.html#work" class="cs-back-float" onclick="sessionStorage.setItem('goto','work')" aria-label="Back to work">
+  <span class="icon" aria-hidden="true">&larr;</span>
+  <span>Back to work</span>
+</a>
 
 <section class="cs-hero">
   <div class="container">
