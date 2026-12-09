@@ -75,8 +75,8 @@
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden;}
-body{font-family:var(--font);background:var(--bg);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:clip;}
+body{font-family:var(--font);background:var(--bg);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;}
 
 /* TYPOGRAPHY — improved sizing, line-height, spacing */
 h1,h2,h3,h4{font-weight:700;line-height:1.2;letter-spacing:-0.03em;text-wrap:balance;}
@@ -292,8 +292,9 @@ body.theme-dark .nav-logo img{filter:brightness(0) invert(1);}
 .svc-stack-intro .label{margin-bottom:20px;}
 .svc-stack-intro h2{margin-bottom:20px;text-wrap:balance;}
 .svc-stack-intro p{font-size:1.15rem;color:var(--text-secondary);max-width:580px;margin:0 auto;}
-.svc-stack-cards{position:relative;padding-top:20px;}
-.svc-sticky{position:sticky;top:calc(90px + (var(--i,1) - 1) * 24px);background:var(--bg-soft);border-radius:28px;padding:36px 56px;height:520px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px -30px rgba(13,13,26,0.2);}
+.svc-stack-cards{position:relative;padding-top:20px;display:flex;flex-direction:column;gap:40px;}
+.svc-sticky{position:sticky;top:calc(90px + (var(--i,1) - 1) * 24px);background:var(--bg-soft);border-radius:28px;padding:36px 56px;height:520px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -30px rgba(13,13,26,0.25);margin-bottom:60vh;}
+.svc-sticky:last-child{margin-bottom:0;}
 .svc-sticky:nth-child(1){background:#F0EEF7;}
 .svc-sticky:nth-child(2){background:#E8E2F6;}
 .svc-sticky:nth-child(3){background:#DDD4F3;}
@@ -310,7 +311,7 @@ body.theme-dark .nav-logo img{filter:brightness(0) invert(1);}
 .svc-sticky:nth-child(4) .svc-sticky-tags span{background:rgba(255,255,255,0.08);color:#fff;}
 @media(max-width:860px){
   .svc-stack{padding:80px 0 100px;}
-  .svc-sticky{padding:28px 24px;height:auto;min-height:440px;top:calc(80px + (var(--i,1) - 1) * 16px);}
+  .svc-sticky{padding:28px 24px;height:auto;min-height:440px;top:calc(80px + (var(--i,1) - 1) * 16px);margin-bottom:30vh;}
   .svc-sticky-body{grid-template-columns:1fr;gap:12px;padding-top:24px;}
   .svc-sticky-num{font-size:3.5rem;}
   .svc-sticky-content h3{font-size:1.6rem;}
