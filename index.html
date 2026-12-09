@@ -293,7 +293,7 @@ body.theme-dark .nav-logo img{filter:brightness(0) invert(1);}
 .svc-stack-intro h2{margin-bottom:20px;text-wrap:balance;}
 .svc-stack-intro p{font-size:1.15rem;color:var(--text-secondary);max-width:580px;margin:0 auto;}
 .svc-stack-cards{position:relative;padding-top:20px;}
-.svc-sticky{position:sticky;top:calc(20px + (var(--i,1) - 1) * 22px);background:var(--bg-soft);border-radius:28px;padding:40px 56px;margin-bottom:28px;min-height:60vh;max-height:620px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px -30px rgba(13,13,26,0.18);transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+.svc-sticky{position:sticky;top:calc(90px + (var(--i,1) - 1) * 24px);background:var(--bg-soft);border-radius:28px;padding:36px 56px;height:520px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px -30px rgba(13,13,26,0.2);}
 .svc-sticky:nth-child(1){background:#F0EEF7;}
 .svc-sticky:nth-child(2){background:#E8E2F6;}
 .svc-sticky:nth-child(3){background:#DDD4F3;}
@@ -310,7 +310,7 @@ body.theme-dark .nav-logo img{filter:brightness(0) invert(1);}
 .svc-sticky:nth-child(4) .svc-sticky-tags span{background:rgba(255,255,255,0.08);color:#fff;}
 @media(max-width:860px){
   .svc-stack{padding:80px 0 100px;}
-  .svc-sticky{padding:28px 24px;min-height:auto;max-height:none;top:calc(16px + (var(--i,1) - 1) * 14px);}
+  .svc-sticky{padding:28px 24px;height:auto;min-height:440px;top:calc(80px + (var(--i,1) - 1) * 16px);}
   .svc-sticky-body{grid-template-columns:1fr;gap:12px;padding-top:24px;}
   .svc-sticky-num{font-size:3.5rem;}
   .svc-sticky-content h3{font-size:1.6rem;}
@@ -802,13 +802,13 @@ body { overflow-x: hidden !important; width: 100% !important; }
               </a>
             </div>
 
-            <!-- SLIDE 4: WWF Earth Hour -->
+            <!-- SLIDE 4: Octafast -->
             <div class="hero-showcase-slide">
-              <a class="hss-slide-link" href="work/wwf-earth-hour.html">
-                <div class="hss-media"><img src="images/work/wwf-earth-hour.webp" alt="WWF India Earth Hour campaign poster" loading="lazy"></div>
+              <a class="hss-slide-link" href="work/octafast.html">
+                <div class="hss-media"><img src="images/work/octafast.webp" alt="Octafast food delivery brand identity" loading="lazy"></div>
                 <div class="hss-meta">
-                  <h3 class="hss-title">Campaign &amp; Advocacy</h3>
-                  <p class="hss-desc">Earth Hour poster system across five ecosystems and nine Indian languages.</p>
+                  <h3 class="hss-title">Brand Identity</h3>
+                  <p class="hss-desc">A full identity system &mdash; logo, colour, pattern, packaging and street &mdash; for a green gifting delivery service.</p>
                   <div class="hss-view">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
                 </div>
               </a>
@@ -1551,9 +1551,9 @@ document.addEventListener('DOMContentLoaded',function(){
         onLeaveBack:()=>document.body.classList.remove('theme-dark'),
       });
     }
-    // Subtle lift as each stacking card comes in
-    document.querySelectorAll('.svc-sticky').forEach((el,i)=>{
-      gsap.fromTo(el,{y:60,opacity:0.6},{y:0,opacity:1,duration:0.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none reverse'}});
+    // Fade in each stacking card as it reaches viewport (no translate — would break sticky)
+    document.querySelectorAll('.svc-sticky').forEach((el)=>{
+      gsap.fromTo(el,{opacity:0.5},{opacity:1,duration:0.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none reverse'}});
     });
     // Refresh when window changes (handles images loading, SPA page swaps)
     window.addEventListener('load',()=>ScrollTrigger.refresh());
