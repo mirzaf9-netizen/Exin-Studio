@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two One O Skin Science — ExIn Studio</title>
-<meta name="description" content="Case study: Two One O Skin Science — brand identity and packaging for a modern skincare line.">
+<meta name="description" content="Two One O Skin Science — brand identity, packaging and system for a modern skincare line built around clinical clarity.">
 <meta property="og:title" content="Two One O Skin Science — ExIn Studio">
-<meta property="og:description" content="Case study: Two One O Skin Science — brand identity and packaging for a modern skincare line.">
+<meta property="og:description" content="Two One O Skin Science — brand identity, packaging and system for a modern skincare line built around clinical clarity.">
 <meta property="og:image" content="https://exinstudio.com/images/work/two-one-o.webp">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,59 +20,197 @@
 
 <nav class="cs-nav">
   <div class="container">
-    <a href="../index.html" class="logo" aria-label="ExIn Studio home">
-      <img src="../logo-full.svg" alt="ExIn Studio">
-    </a>
-    <a href="../index.html#work" class="back" onclick="sessionStorage.setItem('goto','work')">Back to work</a>
-    <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
+    <div class="cs-nav-inner">
+      <a href="../index.html" class="cs-nav-logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
+      <ul class="cs-nav-links">
+        <li><a href="../index.html#home" onclick="sessionStorage.setItem('goto','home')">Home</a></li>
+        <li><a href="../index.html#work" class="active" onclick="sessionStorage.setItem('goto','work')">Work</a></li>
+        <li><a href="../index.html#services" onclick="sessionStorage.setItem('goto','services')">Services</a></li>
+        <li><a href="../index.html#about" onclick="sessionStorage.setItem('goto','about')">About</a></li>
+      </ul>
+      <div class="cs-nav-right">
+        <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button class="cs-hamburger" aria-label="Open menu" onclick="document.getElementById('cs-mob-menu').style.display='flex'"><span></span><span></span><span></span></button>
+      </div>
+    </div>
   </div>
 </nav>
+<div id="cs-mob-menu" class="cs-mob-menu" onclick="if(event.target===this)this.style.display='none'">
+  <a href="../index.html#home" onclick="sessionStorage.setItem('goto','home')">Home</a>
+  <a href="../index.html#work" class="active" onclick="sessionStorage.setItem('goto','work')">Work</a>
+  <a href="../index.html#services" onclick="sessionStorage.setItem('goto','services')">Services</a>
+  <a href="../index.html#about" onclick="sessionStorage.setItem('goto','about')">About</a>
+  <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
+</div>
 
 <section class="cs-hero">
   <div class="container">
-    <div class="label">Brand Identity · Packaging</div>
-    <h1>Skincare with <span class="grad">the receipt shown.</span></h1>
-    <p class="lede">Brand identity and packaging for Two One O Skin Science — a modern skincare line built around clean actives and a quiet, clinical visual voice.</p>
+    <div class="label">Brand Identity · Skincare</div>
+    <h1>Two One O &mdash; <span class="grad">clinical, calm, close.</span></h1>
+    <p class="lede">Brand identity, packaging and system for Two One O Skin Science &mdash; a modern skincare line built around clean actives and a quiet, clinical visual voice.</p>
     <div class="cs-meta">
       <div class="cs-meta-item"><div class="label-sm">Client</div><div class="val">Two One O Skin Science</div></div>
       <div class="cs-meta-item"><div class="label-sm">Discipline</div><div class="val">Brand Identity</div></div>
-      <div class="cs-meta-item"><div class="label-sm">Deliverable</div><div class="val">Logo, packaging, moodboard</div></div>
-      <div class="cs-meta-item"><div class="label-sm">Scope</div><div class="val">Full launch system</div></div>
+      <div class="cs-meta-item"><div class="label-sm">Deliverable</div><div class="val">Logo, packaging, app</div></div>
+      <div class="cs-meta-item"><div class="label-sm">Sector</div><div class="val">Skincare</div></div>
     </div>
-    <div class="cs-hero-media fade-up"><img src="../images/work/two-one-o.webp" alt="Two One O Skin Science — ExIn Studio — cover"></div>
+    <div class="cs-hero-media fade-up"><img src="../images/work/two-one-o/01-cover.webp" alt="Two One O Skin Science product range — off-white packaging, lime accents, tonal photography"></div>
   </div>
 </section>
 
 <section class="cs-section">
   <div class="container">
     <div class="cs-section-grid fade-up">
-      <div class="label-sm">The brief</div>
+      <div class="label-sm">The client</div>
       <div class="copy">
-          <p>The brand is positioned at the intersection of clinical skincare and everyday use. It needed to signal credibility without feeling pharmaceutical, and freshness without defaulting to pastel. The identity had to carry a small launch range — Fresh Start cream, Miracle Revival Cream, Vitality Boost serum — on consistent furniture across the line.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="cs-section">
-  <div class="container">
-    <div class="cs-section-grid fade-up">
-      <div class="label-sm">The approach</div>
-      <div class="copy">
-          <p>The wordmark is split in two lines — TWO / ONE . — with a quiet leaf mark inside the Q of the logo. That mark does double duty: it carries the <strong>natural actives</strong> story without adding a secondary device.</p>
-          <p>Packaging stays off-white across the line, so colour comes from the product itself rather than the design. Each product carries only its name, its SKIN SCIENCE descriptor, and one line of promise copy. The result reads as a single family — not three products that happened to be designed together.</p>
+        <p>Two One O sits at the intersection of clinical skincare and everyday use. The brand needed to signal credibility without feeling pharmaceutical, and <strong>freshness without defaulting to pastel</strong>.</p>
+        <p>We built the identity across launch SKUs &mdash; Fresh Start cream, Miracle Revival Cream and Vitality Boost serum &mdash; with a system flexible enough to scale as the range grows.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="cs-wall">
+<section class="cs-chapter">
   <div class="container">
-    <div class="cs-wall-grid">
-      <div class="fade-up">
-        <div class="cell"><img src="../images/work/two-one-o.webp" alt="The launch range — consistent off-white furniture, product-first, promise copy pulled to one line." loading="lazy"></div>
-        <div class="cs-wall-caption">The launch range — consistent off-white furniture, product-first, promise copy pulled to one line.</div>
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">01 &middot; Moodboard</div>
+        <h2>Clinical, but still skin.</h2>
+      </div>
+      <div class="copy">
+        <p>The reference set set up the two polarities we wanted to hold: the <strong>clinical</strong> (clean lines, laboratory textures, controlled light) and the <strong>natural</strong> (skin, hands, botanical actives). Too far either way and the brand loses credibility.</p>
+        <p>Natural tones, grounded whites, a single serious serif &mdash; the moodboard set the target before the first logo sketch.</p>
       </div>
     </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/two-one-o/02-brand-moodboard.webp" alt="Two One O brand moodboard — clinical textures, skincare references, botanical actives" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">02 &middot; The marque</div>
+        <h2>A wordmark with a leaf tucked inside.</h2>
+      </div>
+      <div class="copy">
+        <p>The marque is a two-line wordmark &mdash; TWO, then ONE &middot; &mdash; with a quiet leaf motif nested inside the O. The leaf does double duty: it carries the natural-actives story without needing a separate device, and it works as a standalone mark at small sizes.</p>
+        <p>The serif is heavy and modern &mdash; <strong>calm authority</strong> rather than medical sterility.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/two-one-o/03-logo-aesthetics.webp" alt="Two One O logo and aesthetic treatment — wordmark with embedded leaf motif" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">03 &middot; Typography</div>
+        <h2>One serif, one sans, no exceptions.</h2>
+      </div>
+      <div class="copy">
+        <p>The typography system is two families only &mdash; a modern serif for the wordmark and display moments, and a neutral humanist sans for every piece of body copy, ingredient list and regulatory line.</p>
+        <p>Deliberately tight. The system survives the next five product SKUs <strong>without a redesign</strong>.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/two-one-o/04-typography.webp" alt="Two One O typography system — serif display paired with humanist sans" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">04 &middot; Colour psychology</div>
+        <h2>Earth, not pastel.</h2>
+      </div>
+      <div class="copy">
+        <p>The palette is grounded &mdash; warm whites, botanical greens, a terracotta skin tone, and a single near-black for body copy. No pink, no lavender, no spa pastels.</p>
+        <p>Each colour carries a job: the greens signal <strong>natural actives</strong>, the skin tone signals <strong>inclusivity</strong>, the warm white is the brand's resting surface.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/two-one-o/05-colour-psychology.webp" alt="Two One O colour system — warm whites, botanical green, terracotta skin tone, near-black" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">05 &middot; The range</div>
+        <h2>One voice across three products.</h2>
+      </div>
+      <div class="copy">
+        <p>Fresh Start cream, Miracle Revival Cream and Vitality Boost serum carry the same packaging furniture &mdash; the same wordmark placement, the same off-white substrate, the same product name typography. Colour comes from the product itself, not the design.</p>
+        <p>The result reads as a single family &mdash; not three products that happened to be designed together.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/two-one-o/06-product-range.webp" alt="Two One O product range — Fresh Start, Miracle Revival Cream, Vitality Boost serum on consistent off-white substrate" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">06 &middot; Pattern &amp; grid</div>
+        <h2>The invisible scaffolding.</h2>
+      </div>
+      <div class="copy">
+        <p>A quiet linework pattern supports the brand on packaging, while the packaging grid holds every SKU to the same proportional system &mdash; label field, actives field, directions field.</p>
+        <p>Not decorative. The grid is <strong>the brand</strong>, repeated.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media two fade-up">
+      <div class="cell bg-two-sand"><img src="../images/work/two-one-o/07-packaging-pattern.webp" alt="Two One O packaging pattern — quiet linework behind the marque" loading="lazy"></div>
+      <div class="cell bg-two-pink"><img src="../images/work/two-one-o/08-packaging-grid.webp" alt="Two One O packaging grid system — consistent label proportions across SKUs" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">07 &middot; Product pattern</div>
+        <h2>Soft, tonal, layered.</h2>
+      </div>
+      <div class="copy">
+        <p>Product photography treats the bottles as still life &mdash; soft light, tonal backgrounds, botanical props. The brand is calm; the images should be too.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/two-one-o/09-product-pattern.webp" alt="Two One O product still-life pattern — soft tonal photography with botanical props" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">08 &middot; Print collateral</div>
+        <h2>Business card to booklet, one surface.</h2>
+      </div>
+      <div class="copy">
+        <p>The system scales down to a business card (wordmark, warm white, nothing else) and up to a product booklet with ingredient breakdowns and usage instructions &mdash; same type, same white, same leaf.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/two-one-o/10-print-collateral.webp" alt="Two One O print collateral — business cards, booklets, stationery" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">09 &middot; In the hand</div>
+        <h2>App, same voice.</h2>
+      </div>
+      <div class="copy">
+        <p>The mobile app translates the system to screen without changing a line &mdash; the same warm white ground, the same serif display, the same leaf as the launch icon. The customer who bought a Fresh Start cream recognises the app from the packaging.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/two-one-o/11-mobile-app.webp" alt="Two One O mobile app — warm white ground, serif display, leaf marque" loading="lazy"></div>
   </div>
 </section>
 
@@ -80,11 +218,11 @@
   <div class="container">
     <div class="fade-up">
       <h2>A skincare line that reads as one voice.</h2>
-      <p>A complete identity system — logo, packaging, moodboard and brand pattern — designed so Two One O can add SKUs without the system fraying.</p>
+      <p>Complete identity system &mdash; logo, typography, colour, pattern, packaging grid, print collateral and app &mdash; designed so Two One O can add SKUs without the system fraying.</p>
       <div class="cs-stats">
         <div class="cs-stat"><div class="num">3 SKUs</div><div class="cap">Launch range</div></div>
-        <div class="cs-stat"><div class="num">1 voice</div><div class="cap">Across the line</div></div>
-        <div class="cs-stat"><div class="num">Scalable</div><div class="cap">Open system</div></div>
+        <div class="cs-stat"><div class="num">2 families</div><div class="cap">Serif + sans</div></div>
+        <div class="cs-stat"><div class="num">Open</div><div class="cap">Ready for next SKU</div></div>
       </div>
     </div>
   </div>
@@ -98,7 +236,7 @@
       <div class="cs-next-info">
         <div class="cap">Presentation Design · E-Learning</div>
         <h3>Digital Marketing Institute</h3>
-        <div class="arrow">View case study</div>
+        <div class="arrow">View project</div>
       </div>
     </a>
   </div>

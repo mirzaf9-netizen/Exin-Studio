@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SABIO Group — ExIn Studio</title>
-<meta name="description" content="Case study: SABIO Group — branded exhibition environment for a digital CX transformation partner.">
+<meta name="description" content="SABIO Group — branded exhibition environment, print materials and web banners for the Netherlands CX transformation partner.">
 <meta property="og:title" content="SABIO Group — ExIn Studio">
-<meta property="og:description" content="Case study: SABIO Group — branded exhibition environment for a digital CX transformation partner.">
+<meta property="og:description" content="SABIO Group — branded exhibition environment, print materials and web banners for the Netherlands CX transformation partner.">
 <meta property="og:image" content="https://exinstudio.com/images/work/sabio.webp">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,71 +20,95 @@
 
 <nav class="cs-nav">
   <div class="container">
-    <a href="../index.html" class="logo" aria-label="ExIn Studio home">
-      <img src="../logo-full.svg" alt="ExIn Studio">
-    </a>
-    <a href="../index.html#work" class="back" onclick="sessionStorage.setItem('goto','work')">Back to work</a>
-    <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
+    <div class="cs-nav-inner">
+      <a href="../index.html" class="cs-nav-logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
+      <ul class="cs-nav-links">
+        <li><a href="../index.html#home" onclick="sessionStorage.setItem('goto','home')">Home</a></li>
+        <li><a href="../index.html#work" class="active" onclick="sessionStorage.setItem('goto','work')">Work</a></li>
+        <li><a href="../index.html#services" onclick="sessionStorage.setItem('goto','services')">Services</a></li>
+        <li><a href="../index.html#about" onclick="sessionStorage.setItem('goto','about')">About</a></li>
+      </ul>
+      <div class="cs-nav-right">
+        <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button class="cs-hamburger" aria-label="Open menu" onclick="document.getElementById('cs-mob-menu').style.display='flex'"><span></span><span></span><span></span></button>
+      </div>
+    </div>
   </div>
 </nav>
+<div id="cs-mob-menu" class="cs-mob-menu" onclick="if(event.target===this)this.style.display='none'">
+  <a href="../index.html#home" onclick="sessionStorage.setItem('goto','home')">Home</a>
+  <a href="../index.html#work" class="active" onclick="sessionStorage.setItem('goto','work')">Work</a>
+  <a href="../index.html#services" onclick="sessionStorage.setItem('goto','services')">Services</a>
+  <a href="../index.html#about" onclick="sessionStorage.setItem('goto','about')">About</a>
+  <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
+</div>
 
 <section class="cs-hero">
   <div class="container">
     <div class="label">Branded Environments · Exhibition</div>
     <h1>A booth that <span class="grad">does the pitch for you.</span></h1>
-    <p class="lede">Branded exhibition environment for SABIO Group — the Netherlands-based digital customer-experience transformation partner — designed to open the conversation before a rep says a word.</p>
+    <p class="lede">Branded exhibition environment for SABIO Group &mdash; the Netherlands-based digital customer-experience transformation partner &mdash; designed to open the conversation before a rep says a word.</p>
     <div class="cs-meta">
       <div class="cs-meta-item"><div class="label-sm">Client</div><div class="val">SABIO Group</div></div>
       <div class="cs-meta-item"><div class="label-sm">Discipline</div><div class="val">Branded Environments</div></div>
-      <div class="cs-meta-item"><div class="label-sm">Deliverable</div><div class="val">Booth + roll-up + counter</div></div>
-      <div class="cs-meta-item"><div class="label-sm">Scope</div><div class="val">Trade show</div></div>
+      <div class="cs-meta-item"><div class="label-sm">Deliverable</div><div class="val">Booth + print + digital</div></div>
+      <div class="cs-meta-item"><div class="label-sm">Market</div><div class="val">Netherlands</div></div>
     </div>
-    <div class="cs-hero-media fade-up"><img src="../images/work/sabio.webp" alt="SABIO Group — ExIn Studio — cover"></div>
+    <div class="cs-hero-media fade-up"><img src="../images/work/sabio/01-cover.webp" alt="SABIO Group trade-show booth — curved banner, roll-up and counter"></div>
   </div>
 </section>
 
 <section class="cs-section">
   <div class="container">
     <div class="cs-section-grid fade-up">
-      <div class="label-sm">The brief</div>
+      <div class="label-sm">The client</div>
       <div class="copy">
-          <p>SABIO needed a trade-show presence that could carry their Dutch-market CX transformation message — <em>Hét bedrijf voor digitale CX-transformatie</em> — from the aisle in, under a few seconds of eye contact.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="cs-section">
-  <div class="container">
-    <div class="cs-section-grid fade-up">
-      <div class="label-sm">The approach</div>
-      <div class="copy">
-          <p>The curved banner wall holds the headline in heavy sans caps on SABIO's signature yellow, with the brand's astronaut character handling the emotional pull — human, confident, and in motion.</p>
-          <p>A roll-up with the illustrated service icon sits beside the counter, so a visitor can read the proposition at display scale, the service at eye level, and the booth counter at conversation level — <strong>three reading distances, one story</strong>.</p>
+        <p>SABIO is one of the Netherlands' leading digital CX transformation partners. For a flagship industry trade show, they needed a booth that could carry their Dutch-market message &mdash; <em>H&eacute;t bedrijf voor digitale CX-transformatie</em> &mdash; from the aisle in, under a few seconds of eye contact.</p>
+        <p>We built the system across three reading distances: the <strong>banner</strong> (billboard scale), the <strong>roll-up</strong> (eye level), and the <strong>counter</strong> (conversation level) &mdash; three surfaces, one story.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="cs-wall">
+<section class="cs-chapter">
   <div class="container">
-    <div class="cs-wall-grid">
-      <div class="fade-up">
-        <div class="cell"><img src="../images/work/sabio.webp" alt="Curved banner, roll-up and counter — three reading distances holding one headline." loading="lazy"></div>
-        <div class="cs-wall-caption">Curved banner, roll-up and counter — three reading distances holding one headline.</div>
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">01 &middot; Print materials</div>
+        <h2>Print that pulls visitors in.</h2>
+      </div>
+      <div class="copy">
+        <p>Alongside the booth, the print system carries the same visual language &mdash; yellow and navy field, the SABIO astronaut mascot doing the emotional pull, headlines in heavy sans. The brand reads the same from a leaflet in the hand as from a banner across the hall.</p>
       </div>
     </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/sabio/02-print-materials.webp" alt="SABIO print collateral — brochures, leaflets and trade-show handouts" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cs-chapter">
+  <div class="container">
+    <div class="cs-chapter-head fade-up">
+      <div>
+        <div class="cs-chapter-eyebrow">02 &middot; Web banners</div>
+        <h2>The same brand, on screen.</h2>
+      </div>
+      <div class="copy">
+        <p>Digital banners run the same system &mdash; yellow and navy, mascot-led, headline-forward &mdash; sized for display ad placements and the sabiogroup.com/nl campaign landing pages. The visitor who sees the banner online recognises the booth on the floor, and the other way around.</p>
+      </div>
+    </div>
+    <div class="cs-chapter-media fade-up"><img src="../images/work/sabio/03-web-banners.webp" alt="SABIO web banners — same mascot, same yellow-navy system, sized for display placements" loading="lazy"></div>
   </div>
 </section>
 
 <section class="cs-result">
   <div class="container">
     <div class="fade-up">
-      <h2>A booth that reads from the aisle in.</h2>
-      <p>Designed as a system — curved banner, roll-up, counter — so the elements travel together to future shows and stay coherent without redesign.</p>
+      <h2>One system across booth, print and screen.</h2>
+      <p>Designed as a kit of parts &mdash; curved banner, roll-up, counter, print collateral and web banners &mdash; so SABIO's marketing team can travel the system to the next show and the next campaign without a redesign.</p>
       <div class="cs-stats">
-        <div class="cs-stat"><div class="num">3 surfaces</div><div class="cap">Banner + roll-up + counter</div></div>
-        <div class="cs-stat"><div class="num">Dutch market</div><div class="cap">CX transformation</div></div>
-        <div class="cs-stat"><div class="num">Portable</div><div class="cap">Trade-show ready</div></div>
+        <div class="cs-stat"><div class="num">3 surfaces</div><div class="cap">Booth, print, digital</div></div>
+        <div class="cs-stat"><div class="num">Dutch</div><div class="cap">Market CX transformation</div></div>
+        <div class="cs-stat"><div class="num">Portable</div><div class="cap">Travels to the next show</div></div>
       </div>
     </div>
   </div>
@@ -93,12 +117,12 @@
 <section class="cs-next">
   <div class="container">
     <div class="cs-next-eyebrow">Next project</div>
-    <a href="two-one-o.html" class="cs-next-card fade-up">
-      <div class="cs-next-media"><img src="../images/work/two-one-o.webp" alt="Two One O Skin Science"></div>
+    <a href="octafast.html" class="cs-next-card fade-up">
+      <div class="cs-next-media"><img src="../images/work/octafast.webp" alt="Octafast"></div>
       <div class="cs-next-info">
-        <div class="cap">Brand Identity · Packaging</div>
-        <h3>Two One O Skin Science</h3>
-        <div class="arrow">View case study</div>
+        <div class="cap">Brand Identity · Food Delivery</div>
+        <h3>Octafast</h3>
+        <div class="arrow">View project</div>
       </div>
     </a>
   </div>
