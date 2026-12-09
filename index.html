@@ -145,6 +145,7 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .hero h1 .grad,.grad{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .hero-sub{font-size:1.2rem;max-width:720px;margin:0 auto 52px;color:var(--text-secondary);line-height:1.6;text-wrap:balance;}
 .hero-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
+.hero-actions-below{margin-top:48px;margin-bottom:0;}
 .hero-trust{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
 .hero-trust-item{display:flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:600;color:var(--text-muted);}
 .hero-trust-icon{color:var(--accent);}
@@ -751,17 +752,6 @@ body { overflow-x: hidden !important; width: 100% !important; }
       </div>
       <h1>Design that makes <span class="grad">complex content</span> clear.</h1>
       <p class="hero-sub">The long-term design partner for teams with complex, high-volume content.</p>
-      <div class="hero-actions">
-        <a href="#" class="btn btn-primary btn-lg" onclick="showPage('work')">See our work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a href="#" class="btn btn-secondary btn-lg" onclick="showPage('contact')">Get in touch</a>
-      </div>
-      <div class="hero-trust">
-        <div class="hero-trust-item"><span class="hero-trust-icon">&#10003;</span> 10,000+ slides delivered</div>
-        <div class="hero-trust-item"><span class="hero-trust-icon">&#10003;</span> 24hr turnaround</div>
-        <div class="hero-trust-item"><span class="hero-trust-icon">&#10003;</span> 3+ year partnerships</div>
-        <div class="hero-trust-item"><span class="hero-trust-icon">&#10003;</span> Unlimited revisions</div>
-      </div>
-
       <!-- WORK SHOWCASE BANNER CAROUSEL -->
       <div class="hero-showcase">
         <div class="hero-showcase-track-wrap">
@@ -827,6 +817,11 @@ body { overflow-x: hidden !important; width: 100% !important; }
           </div>
           <button class="hss-arrow" onclick="hsNext()" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg></button>
         </div>
+      </div>
+
+      <div class="hero-actions hero-actions-below">
+        <a href="#" class="btn btn-primary btn-lg" onclick="showPage('work')">See our work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="#" class="btn btn-secondary btn-lg" onclick="showPage('contact')">Get in touch</a>
       </div>
 
     </div>
