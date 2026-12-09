@@ -20,8 +20,10 @@
 
 <nav class="cs-nav">
   <div class="container">
-    <a href="../index.html" class="logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
-    <a href="../index.html#work" class="back" onclick="sessionStorage.setItem('goto','work')">Back to work</a>
+    <div class="cs-nav-brand">
+      <a href="../index.html" class="logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
+      <a href="../index.html#work" class="back" onclick="sessionStorage.setItem('goto','work')">Back to work</a>
+    </div>
     <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
   </div>
 </nav>
@@ -55,9 +57,15 @@
 
 <section class="cs-carousel-section">
   <div class="container">
-    <div class="cs-carousel-eyebrow fade-up">The deck</div>
-    <h2 class="fade-up">Twenty-three slides across one module.</h2>
-    <p class="fade-up">The complete Social Media Marketing Trends session &mdash; cover, agenda, chapter opens, data callouts, device mockups and takeaways. Drag to move through the module.</p>
+    <div class="cs-carousel-head fade-up">
+      <div class="carousel-title">
+        <div class="cs-carousel-eyebrow">The deck</div>
+        <h2>Twenty-three slides across one module.</h2>
+      </div>
+      <div class="carousel-copy">
+        <p>The complete Social Media Marketing Trends session &mdash; cover, agenda, chapter opens, data callouts, device mockups and takeaways. Drag to move through the module.</p>
+      </div>
+    </div>
   </div>
   <div class="cs-marquee-wrap">
     <div class="cs-marquee-track">

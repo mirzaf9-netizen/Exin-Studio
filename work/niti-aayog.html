@@ -20,8 +20,10 @@
 
 <nav class="cs-nav">
   <div class="container">
-    <a href="../index.html" class="logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
-    <a href="../index.html#work" class="back" onclick="sessionStorage.setItem('goto','work')">Back to work</a>
+    <div class="cs-nav-brand">
+      <a href="../index.html" class="logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
+      <a href="../index.html#work" class="back" onclick="sessionStorage.setItem('goto','work')">Back to work</a>
+    </div>
     <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
   </div>
 </nav>
@@ -55,9 +57,15 @@
 
 <section class="cs-carousel-section">
   <div class="container">
-    <div class="cs-carousel-eyebrow fade-up">The publication</div>
-    <h2 class="fade-up">Spreads from a 300-page dashboard.</h2>
-    <p class="fade-up">Cover, chapter opens, data spreads, infographics and state-level dashboards. The publication is organised by SDG &mdash; the spreads below show a cross-section. Drag to move through.</p>
+    <div class="cs-carousel-head fade-up">
+      <div class="carousel-title">
+        <div class="cs-carousel-eyebrow">The publication</div>
+        <h2>Spreads from a 300-page dashboard.</h2>
+      </div>
+      <div class="carousel-copy">
+        <p>Cover, chapter opens, data spreads, infographics and state-level dashboards. The publication is organised by SDG &mdash; the spreads below show a cross-section. Drag to move through.</p>
+      </div>
+    </div>
   </div>
   <div class="cs-marquee-wrap">
     <div class="cs-marquee-track">
