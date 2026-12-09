@@ -79,7 +79,8 @@ html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden;}
 body{font-family:var(--font);background:var(--bg);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 
 /* TYPOGRAPHY — improved sizing, line-height, spacing */
-h1,h2,h3,h4{font-weight:700;line-height:1.2;letter-spacing:-0.03em;}
+h1,h2,h3,h4{font-weight:700;line-height:1.2;letter-spacing:-0.03em;text-wrap:balance;}
+p{text-wrap:pretty;}
 h1{font-size:clamp(2.8rem,5.5vw,5.2rem);line-height:1.12;}
 h2{font-size:clamp(2rem,3.5vw,3.2rem);line-height:1.18;}
 h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.3;}
@@ -138,10 +139,11 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
 .hero-badge span{font-size:0.82rem;font-weight:600;color:var(--text-secondary);}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.6;transform:scale(1.3);}}
-.hero h1{margin-bottom:28px;max-width:680px;margin-left:auto;margin-right:auto;white-space:normal;}
-@media(max-width:900px){.hero h1{font-size:2.4rem;}}
+.hero h1{margin-bottom:28px;max-width:900px;margin-left:auto;margin-right:auto;white-space:normal;text-wrap:balance;}
+.hero-sub{text-wrap:pretty;}
+@media(max-width:900px){.hero h1{font-size:2.4rem;max-width:100%;}}
 .hero h1 .grad,.grad{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-sub{font-size:1.2rem;max-width:580px;margin:0 auto 52px;color:var(--text-secondary);line-height:1.75;}
+.hero-sub{font-size:1.2rem;max-width:720px;margin:0 auto 52px;color:var(--text-secondary);line-height:1.6;text-wrap:balance;}
 .hero-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
 .hero-trust{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
 .hero-trust-item{display:flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:600;color:var(--text-muted);}
@@ -741,7 +743,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
         <span>Presentation &amp; Editorial Design Studio</span>
       </div>
       <h1>Design that makes <span class="grad">complex content</span> clear.</h1>
-      <p class="hero-sub">A long-term design partner for teams with complex, high-volume content needs. Presentations, reports, and everything in between.</p>
+      <p class="hero-sub">The long-term design partner for teams with complex, high-volume content.</p>
       <div class="hero-actions">
         <a href="#" class="btn btn-primary btn-lg" onclick="showPage('work')">See our work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="#" class="btn btn-secondary btn-lg" onclick="showPage('contact')">Get in touch</a>
@@ -828,9 +830,9 @@ body { overflow-x: hidden !important; width: 100% !important; }
                   </div>
                 </div>
                 <div class="hss-right">
-                  <a class="hss-feature" href="work/wharton.html">
-                    <div class="hss-feature-media"><img src="images/work/wharton.webp" alt="Wharton School of Marketing Social Media Marketing Trends session deck" loading="lazy"></div>
-                    <div class="hss-feature-info"><span class="hss-feature-client">Wharton School of Marketing</span><span class="hss-feature-link">View project</span></div>
+                  <a class="hss-feature" href="work/welton.html">
+                    <div class="hss-feature-media"><img src="images/work/welton.webp" alt="Welton School of Marketing Social Media Marketing Trends session deck" loading="lazy"></div>
+                    <div class="hss-feature-info"><span class="hss-feature-client">Welton School of Marketing</span><span class="hss-feature-link">View project</span></div>
                   </a>
                 </div>
               </div>
@@ -934,7 +936,6 @@ body { overflow-x: hidden !important; width: 100% !important; }
           <div class="client-card"><div class="client-card-left"><strong>Medical E-Learning Platform</strong><span>Europe &middot; 3+ year partnership</span></div><div class="client-card-tag">E-Learning</div></div>
           <div class="client-card"><div class="client-card-left"><strong>Global Consulting Firm</strong><span>International &middot; Ongoing</span></div><div class="client-card-tag">Consulting</div></div>
           <div class="client-card"><div class="client-card-left"><strong>NGO &amp; Development Organizations</strong><span>Multiple regions &middot; Publications</span></div><div class="client-card-tag">NGO</div></div>
-          <div class="client-card"><div class="client-card-left"><strong>Corporate L&amp;D Teams</strong><span>Enterprise &middot; Training materials</span></div><div class="client-card-tag">Corporate</div></div>
         </div>
       </div>
       <div class="trusted-right">
@@ -981,96 +982,10 @@ body { overflow-x: hidden !important; width: 100% !important; }
     </div>
     <div class="pain-cta">
       <h2>This is where ExIn Studio comes in.</h2>
-      <p>We embed deeply into your content workflow &mdash; learning your brand, your audience, and your standards &mdash; so every deliverable looks like it was made by someone who actually cares.</p>
+      <p>We embed into your content workflow, learn your brand and audience, and make every deliverable look like someone cared.</p>
       <div class="pain-cta-actions">
         <a href="#" class="btn btn-white btn-lg" onclick="showPage('contact')">Let&apos;s work together <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="#" class="btn btn-ghost btn-lg" onclick="showPage('work')">See our work</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW WE WORK -->
-<section class="section">
-  <div class="container">
-    <div class="how-wrap">
-      <div class="how-left">
-        <div class="label">How it works</div>
-        <h2>You send the content. We make it exceptional.</h2>
-        <p>No lengthy onboarding. No back-and-forth briefing calls. Just fast, high-quality design that respects your deadline and your brand.</p>
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">01</div>
-            <div>
-              <h4>Send us your content</h4>
-              <p>Share your raw material &mdash; a rough deck, a Word doc, a brief, or just a topic. We work with whatever you have. No templates required, no lengthy forms.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">02</div>
-            <div>
-              <h4>We transform it in 24 hours</h4>
-              <p>Your content comes back structured, visual, and on-brand. We handle hierarchy, layout, and typography &mdash; everything that makes content look like it was made by someone who cares.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">03</div>
-            <div>
-              <h4>Refine until it&apos;s perfect</h4>
-              <p>We revise until you&apos;re completely satisfied. No revision caps, no extra charges. And over time, fewer revisions &mdash; because we know your brand better each time.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="how-visual">
-        <div class="how-visual-label">What your content becomes</div>
-        <div class="mock-task" style="padding:22px;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
-            <div>
-              <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#9896A8;margin-bottom:6px;">Annual Report 2024</div>
-              <div style="font-size:1.1rem;font-weight:800;letter-spacing:-0.03em;color:#0D0D1A;line-height:1.2;">Delivering Impact at Scale</div>
-            </div>
-            <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#5B3CF5,#C084FC);flex-shrink:0;"></div>
-          </div>
-          <div style="display:flex;gap:8px;margin-bottom:12px;">
-            <div style="flex:1;background:rgba(91,60,245,0.06);border-radius:8px;padding:10px;border:1px solid rgba(91,60,245,0.1);">
-              <div style="font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,#5B3CF5,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">94%</div>
-              <div style="font-size:0.62rem;color:#9896A8;margin-top:3px;font-weight:500;">Retention rate</div>
-            </div>
-            <div style="flex:1;background:rgba(34,197,94,0.06);border-radius:8px;padding:10px;border:1px solid rgba(34,197,94,0.1);">
-              <div style="font-size:1.1rem;font-weight:800;color:#16A34A;">+34%</div>
-              <div style="font-size:0.62rem;color:#9896A8;margin-top:3px;font-weight:500;">Revenue growth</div>
-            </div>
-            <div style="flex:1;background:rgba(249,115,22,0.06);border-radius:8px;padding:10px;border:1px solid rgba(249,115,22,0.1);">
-              <div style="font-size:1.1rem;font-weight:800;color:#EA580C;">12</div>
-              <div style="font-size:0.62rem;color:#9896A8;margin-top:3px;font-weight:500;">New markets</div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:5px;">
-            <div style="height:5px;border-radius:3px;background:linear-gradient(90deg,#5B3CF5 72%,#EBEBF5 72%);"></div>
-            <div style="height:5px;border-radius:3px;background:linear-gradient(90deg,#5B3CF5 48%,#EBEBF5 48%);"></div>
-            <div style="height:5px;border-radius:3px;background:linear-gradient(90deg,#5B3CF5 88%,#EBEBF5 88%);"></div>
-          </div>
-        </div>
-        <div class="mock-task" style="padding:22px;">
-          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#9896A8;margin-bottom:10px;">Slide 04 / Executive Briefing</div>
-          <div style="font-size:0.95rem;font-weight:800;letter-spacing:-0.02em;color:#0D0D1A;margin-bottom:14px;">Three strategic priorities for Q4</div>
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(91,60,245,0.06);border-left:3px solid #5B3CF5;border-radius:0 8px 8px 0;">
-              <div style="font-size:0.72rem;font-weight:700;color:#5B3CF5;flex-shrink:0;">01</div>
-              <div style="font-size:0.72rem;color:#5A5870;">Expand into two new European markets</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(91,60,245,0.04);border-left:3px solid #9B59F5;border-radius:0 8px 8px 0;">
-              <div style="font-size:0.72rem;font-weight:700;color:#9B59F5;flex-shrink:0;">02</div>
-              <div style="font-size:0.72rem;color:#5A5870;">Launch updated product training modules</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(91,60,245,0.02);border-left:3px solid #C084FC;border-radius:0 8px 8px 0;">
-              <div style="font-size:0.72rem;font-weight:700;color:#C084FC;flex-shrink:0;">03</div>
-              <div style="font-size:0.72rem;color:#5A5870;">Standardize reporting templates globally</div>
-            </div>
-          </div>
-        </div>
-        <div class="delivery-pill"><div class="delivery-dot"></div><p><strong>First draft delivered</strong> &middot; Within 24 hours</p></div>
       </div>
     </div>
   </div>
@@ -1309,13 +1224,13 @@ body { overflow-x: hidden !important; width: 100% !important; }
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/wharton.html">
+      <a class="work-card fade-up" href="work/welton.html">
         <div class="work-media">
-          <img src="images/work/wharton.webp" alt="Wharton School of Marketing &mdash; Social Media Marketing Trends session deck" loading="lazy">
+          <img src="images/work/welton.webp" alt="Welton School of Marketing &mdash; Social Media Marketing Trends session deck" loading="lazy">
           <div class="work-view">VIEW</div>
         </div>
         <div class="work-meta">
-          <h3>Wharton School of Marketing</h3>
+          <h3>Welton School of Marketing</h3>
           <div class="work-caption"><span>Presentation Design</span><span class="dot"></span><span>Session Deck</span></div>
         </div>
       </a>

@@ -19,7 +19,7 @@ That's it. No renaming needed. Claude reads each image to see what it is and rou
 - `globally-united/` — Globally United
 - `sydney-airport/` — Sydney Airport 100 Years Annual Report
 - `niti-aayog/` — Niti Aayog
-- `wharton/` — Wharton School of Marketing session deck
+- `welton/` — Welton School of Marketing session deck
 - `dmi/` — Digital Marketing Institute (6 placeholders — replace with full export)
 - `wwf-earth-hour/` — WWF India Earth Hour campaign posters
 - `sabio/` — SABIO Group trade-show branded environment
