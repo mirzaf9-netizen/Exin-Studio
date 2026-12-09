@@ -72,12 +72,14 @@ img{max-width:100%;display:block;}
 .cs-wall-caption{font-size:0.86rem;color:var(--text-muted);margin-top:14px;padding-left:4px;}
 @media (max-width:860px){.cs-wall-grid.two{grid-template-columns:1fr;} .cs-wall-grid{gap:20px;} .cs-wall-grid .cell{border-radius:var(--radius-lg);}}
 
-/* CHAPTER — text + big image */
+/* CHAPTER — text + big image, all left-aligned to container edges */
 .cs-chapter{padding:64px 0;}
 .cs-chapter + .cs-chapter{padding-top:0;}
-.cs-chapter-head{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;margin-bottom:44px;}
+.cs-chapter-head{display:block;margin-bottom:44px;}
+.cs-chapter-head > div:first-child{margin-bottom:24px;}
 .cs-chapter-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
-.cs-chapter-head h2{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:800;letter-spacing:-0.02em;line-height:1.2;max-width:14ch;}
+.cs-chapter-head h2{font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-0.02em;line-height:1.15;max-width:18ch;}
+.cs-chapter-head .copy{max-width:68ch;}
 .cs-chapter-head .copy p{font-size:1.1rem;color:var(--text-secondary);line-height:1.75;margin-bottom:18px;}
 .cs-chapter-head .copy p:last-child{margin-bottom:0;}
 .cs-chapter-head .copy strong{color:var(--text-primary);font-weight:700;}
@@ -100,7 +102,7 @@ img{max-width:100%;display:block;}
 .cs-chapter-media.stack{display:grid;grid-template-columns:1fr;gap:24px;background:transparent;border-radius:0;overflow:visible;}
 .cs-chapter-media.stack > .cell{border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-soft);}
 .cs-chapter-caption{font-size:0.86rem;color:var(--text-muted);margin-top:14px;padding-left:4px;}
-@media (max-width:860px){.cs-chapter-head{grid-template-columns:1fr;gap:18px;margin-bottom:28px;} .cs-chapter-head h2{max-width:none;} .cs-chapter{padding:48px 0;} .cs-chapter-media{border-radius:var(--radius-lg);} .cs-chapter-media.two{grid-template-columns:1fr;gap:16px;}}
+@media (max-width:860px){.cs-chapter-head{margin-bottom:28px;} .cs-chapter-head h2{max-width:none;} .cs-chapter{padding:48px 0;} .cs-chapter-media{border-radius:var(--radius-lg);} .cs-chapter-media.two{grid-template-columns:1fr;gap:16px;}}
 
 /* INTERLUDE — full-bleed image beat between hero and first chapter */
 .cs-interlude{padding:40px 0;}
