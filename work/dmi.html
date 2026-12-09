@@ -20,15 +20,28 @@
 
 <nav class="cs-nav">
   <div class="container">
-    <a href="../index.html" class="logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
-    <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
+    <div class="cs-nav-inner">
+      <a href="../index.html" class="cs-nav-logo" aria-label="ExIn Studio home"><img src="../logo-full.svg" alt="ExIn Studio"></a>
+      <ul class="cs-nav-links">
+        <li><a href="../index.html#home" onclick="sessionStorage.setItem('goto','home')">Home</a></li>
+        <li><a href="../index.html#work" class="active" onclick="sessionStorage.setItem('goto','work')">Work</a></li>
+        <li><a href="../index.html#services" onclick="sessionStorage.setItem('goto','services')">Services</a></li>
+        <li><a href="../index.html#about" onclick="sessionStorage.setItem('goto','about')">About</a></li>
+      </ul>
+      <div class="cs-nav-right">
+        <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button class="cs-hamburger" aria-label="Open menu" onclick="document.getElementById('cs-mob-menu').style.display='flex'"><span></span><span></span><span></span></button>
+      </div>
+    </div>
   </div>
 </nav>
-
-<a href="../index.html#work" class="cs-back-float" onclick="sessionStorage.setItem('goto','work')" aria-label="Back to work">
-  <span class="icon" aria-hidden="true">&larr;</span>
-  <span>Back to work</span>
-</a>
+<div id="cs-mob-menu" class="cs-mob-menu" onclick="if(event.target===this)this.style.display='none'">
+  <a href="../index.html#home" onclick="sessionStorage.setItem('goto','home')">Home</a>
+  <a href="../index.html#work" class="active" onclick="sessionStorage.setItem('goto','work')">Work</a>
+  <a href="../index.html#services" onclick="sessionStorage.setItem('goto','services')">Services</a>
+  <a href="../index.html#about" onclick="sessionStorage.setItem('goto','about')">About</a>
+  <a href="../index.html#contact" class="cs-cta" onclick="sessionStorage.setItem('goto','contact')">Get in touch</a>
+</div>
 
 <section class="cs-hero">
   <div class="container">
