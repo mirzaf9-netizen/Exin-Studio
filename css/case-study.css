@@ -88,6 +88,22 @@ img{max-width:100%;display:block;}
 .cs-interlude-media img{width:100%;height:auto;display:block;}
 @media (max-width:860px){.cs-interlude{padding:24px 0;} .cs-interlude-media{border-radius:var(--radius-lg);}}
 
+/* HORIZONTAL SLIDER (reports, presentations) */
+.cs-carousel-section{padding:64px 0 96px;}
+.cs-carousel-section .container{margin-bottom:40px;}
+.cs-carousel-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.cs-carousel-section h2{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:800;letter-spacing:-0.02em;line-height:1.2;max-width:22ch;}
+.cs-carousel-section > .container > p{font-size:1.05rem;color:var(--text-secondary);max-width:640px;margin-top:14px;line-height:1.7;}
+.cs-carousel-scroller{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:16px;}
+.cs-carousel-scroller::-webkit-scrollbar{display:none;}
+.cs-carousel-track{display:flex;gap:20px;padding:4px 32px;width:max-content;}
+.cs-carousel-slide{flex:0 0 min(640px,82vw);scroll-snap-align:start;border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-soft);box-shadow:0 2px 12px rgba(13,13,26,0.04);}
+.cs-carousel-slide img{width:100%;height:auto;display:block;}
+.cs-carousel-counter{text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:24px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;}
+.cs-carousel-counter::before{content:'\2190  ';opacity:0.5;}
+.cs-carousel-counter::after{content:'  \2192';opacity:0.5;}
+@media (max-width:860px){.cs-carousel-section{padding:48px 0 72px;} .cs-carousel-slide{flex:0 0 min(420px,86vw);} .cs-carousel-track{gap:14px;padding:4px 20px;} .cs-carousel-slide{border-radius:var(--radius-lg);}}
+
 /* COLOR SWATCHES */
 .cs-swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:var(--radius-xl);overflow:hidden;}
 .cs-swatch{padding:28px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-size:0.86rem;line-height:1.5;}
