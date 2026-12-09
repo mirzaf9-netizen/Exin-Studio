@@ -129,6 +129,9 @@ nav.scrolled{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border
 .nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
 .nav-links a{font-size:1.05rem;font-weight:500;color:var(--text-secondary);transition:color 0.2s;}
 .nav-links a:hover{color:var(--text-primary);}
+.nav-links a.active{color:var(--accent);font-weight:600;}
+#mob-menu a.active{color:var(--accent);}
+body.theme-dark .nav-links a.active{color:#fff;}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
 .hamburger span{display:block;width:22px;height:1.5px;background:var(--text-primary);transition:var(--transition);}
 
@@ -761,10 +764,10 @@ body { overflow-x: hidden !important; width: 100% !important; }
     <div class="nav-inner">
       <a href="#" class="nav-logo" onclick="showPage('home')"><img src="logo-full.svg" alt="ExIn Studio"></a>
       <ul class="nav-links">
-        <li><a href="#" onclick="showPage('home')">Home</a></li>
-        <li><a href="#" onclick="showPage('work')">Work</a></li>
-        <li><a href="#" onclick="showPage('services')">Services</a></li>
-        <li><a href="#" onclick="showPage('about')">About</a></li>
+        <li><a href="#" data-nav="home" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" data-nav="work" onclick="showPage('work')">Work</a></li>
+        <li><a href="#" data-nav="services" onclick="showPage('services')">Services</a></li>
+        <li><a href="#" data-nav="about" onclick="showPage('about')">About</a></li>
       </ul>
       <div style="display:flex;align-items:center;gap:12px;">
         <a href="#" class="btn btn-primary nav-cta" onclick="showPage('contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -775,10 +778,10 @@ body { overflow-x: hidden !important; width: 100% !important; }
 </nav>
 
 <div id="mob-menu" style="display:none;position:fixed;inset:0;background:white;z-index:99;padding:100px 32px 40px;flex-direction:column;gap:28px;">
-  <a href="#" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('home');toggleMenu()">Home</a>
-  <a href="#" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('work');toggleMenu()">Work</a>
-  <a href="#" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('services');toggleMenu()">Services</a>
-  <a href="#" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('about');toggleMenu()">About</a>
+  <a href="#" data-nav="home" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#" data-nav="work" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('work');toggleMenu()">Work</a>
+  <a href="#" data-nav="services" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('services');toggleMenu()">Services</a>
+  <a href="#" data-nav="about" style="font-size:2rem;font-weight:800;letter-spacing:-0.04em;" onclick="showPage('about');toggleMenu()">About</a>
   <a href="#" class="btn btn-primary" style="margin-top:16px;width:fit-content;" onclick="showPage('contact');toggleMenu()">Get in touch</a>
 </div>
 
@@ -1538,7 +1541,7 @@ body { overflow-x: hidden !important; width: 100% !important; }
       <div class="footer-brand"><a href="#" class="footer-logo" onclick="showPage('home')"><img src="ExIn_Studio_13_White-Full.svg" alt="ExIn Studio"></a><p>A long-term design partner for teams with complex, high-volume content needs. Presentations, reports, and everything in between.</p></div>
       <div class="footer-col"><h5>Studio</h5><ul><li><a href="#" onclick="showPage('work')">Work</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
       <div class="footer-col"><h5>Services</h5><ul><li><a href="#" onclick="showPage('services')">Presentation Design</a></li><li><a href="#" onclick="showPage('services')">Editorial Design</a></li><li><a href="#" onclick="showPage('services')">E-Learning</a></li><li><a href="#" onclick="showPage('services')">Reports &amp; Publications</a></li></ul></div>
-      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li><li><a href="https://upwork.com" target="_blank">Upwork</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="https://www.linkedin.com/company/exinstudio/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://upwork.com" target="_blank">Upwork</a></li></ul></div>
     </div>
     <div class="footer-bottom"><p>&copy; 2025 ExIn Studio. All rights reserved.</p><a href="mailto:hello@exinstudio.com" class="footer-email">hello@exinstudio.com</a></div>
   </div>
@@ -1546,13 +1549,13 @@ body { overflow-x: hidden !important; width: 100% !important; }
 
 <script>
 // PAGE NAV
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');if(n!=='home')document.body.classList.remove('theme-dark');if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh();},60);window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));if(n!=='home')document.body.classList.remove('theme-dark');if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh();},60);window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
 // Deep-link handling for return from case study pages
 (function(){
   var valid=['home','work','services','about','contact'];
   function routeFromHash(){var h=location.hash.replace('#','');if(valid.indexOf(h)>-1)showPage(h);}
   function routeFromSession(){var g=sessionStorage.getItem('goto');if(g&&valid.indexOf(g)>-1){sessionStorage.removeItem('goto');showPage(g);}}
-  window.addEventListener('DOMContentLoaded',function(){routeFromSession();if(!sessionStorage.getItem('goto'))routeFromHash();});
+  window.addEventListener('DOMContentLoaded',function(){routeFromSession();if(!sessionStorage.getItem('goto'))routeFromHash();var cur=document.querySelector('.page.active');var n=cur?cur.id.replace('page-',''):'home';document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));});
   window.addEventListener('hashchange',routeFromHash);
 })();
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);});
