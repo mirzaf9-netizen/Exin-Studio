@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>The raise deck · ExIn Studio</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#111014;color:#f2eee8;font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(800px 560px at 78% 6%,rgba(245,150,60,.10),transparent 70%);display:flex;align-items:center;justify-content:center;padding:24px}
+.box{width:100%;max-width:440px}
+.logo{height:22px;display:block;margin-bottom:56px}
+.label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ee8a3c}
+h1{font-weight:800;font-size:clamp(44px,11vw,64px);line-height:.95;letter-spacing:-.05em;margin:14px 0 18px}
+.grad{background:linear-gradient(90deg,#f5a03c,#e45a9d 55%,#b955dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:#cfcac3;margin:0 0 32px;font-size:16px;line-height:1.55}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;font:inherit;font-size:16px;color:#f2eee8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;outline:none}
+input:focus{border-color:#f5a03c}
+button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:10px;padding:0 22px;color:#111014;cursor:pointer;background:linear-gradient(90deg,#f5a03c,#e45a9d)}
+button:disabled{opacity:.6;cursor:wait}
+.msg{min-height:22px;margin-top:14px;font-size:14px;color:#86828c}
+.msg.err{color:#ff8a7a}
+</style>
+</head>
+<body>
+<main class="box">
+  <img class="logo" src="/ExIn_Studio_13_White-Full.svg" alt="ExIn Studio">
+  <span class="label">Private case study</span>
+  <h1>The raise <span class="grad">deck.</span></h1>
+  <p>This case study was shared with you privately. Enter the password to view it.</p>
+  <form id="f" autocomplete="off">
+    <input id="pw" type="password" placeholder="Password" aria-label="Password" required autofocus>
+    <button id="go" type="submit">View</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+</main>
+<script>
+(()=>{
+const KEY="exin-raise-pw";
+const f=document.getElementById("f"),pw=document.getElementById("pw"),go=document.getElementById("go"),msg=document.getElementById("msg");
+let payload=null;
+async function getPayload(){ if(!payload){ const r=await fetch("payload.bin",{cache:"force-cache"}); if(!r.ok) throw new Error("load"); payload=new Uint8Array(await r.arrayBuffer()); } return payload; }
+function b64(bytes){ let s=""; const c=0x8000; for(let i=0;i<bytes.length;i+=c) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+c)); return btoa(s); }
+async function unlock(pass){
+  const data=await getPayload();
+  const salt=data.subarray(0,16), iv=data.subarray(16,28), ct=data.subarray(28);
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const plain=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct));
+  const hl=new DataView(plain.buffer).getUint32(0);
+  const head=JSON.parse(new TextDecoder().decode(plain.subarray(4,4+hl)));
+  const body=plain.subarray(4+hl), IMG={};
+  for(const [k,o,l] of head.imgs) IMG[k]="data:image/jpeg;base64,"+b64(body.subarray(o,o+l));
+  return {html:head.html,IMG};
+}
+async function attempt(pass,silent){
+  go.disabled=true; msg.className="msg"; msg.textContent=silent?"Opening…":"Unlocking…";
+  try{
+    const {html,IMG}=await unlock(pass);
+    try{ localStorage.setItem(KEY,JSON.stringify({p:pass,t:Date.now()})); }catch(e){}
+    window.__IMG=IMG;
+    document.open(); document.write(html); document.close();
+  }catch(e){
+    go.disabled=false;
+    if(e && e.message==="load"){ msg.className="msg err"; msg.textContent="Couldn’t load the page. Please check your connection and try again."; return; }
+    try{ localStorage.removeItem(KEY); }catch(_){}
+    if(!silent){ msg.className="msg err"; msg.textContent="That password didn’t work. Please try again."; pw.select(); }
+    else msg.textContent="";
+  }
+}
+f.addEventListener("submit",e=>{ e.preventDefault(); if(pw.value) attempt(pw.value,false); });
+try{ const saved=JSON.parse(localStorage.getItem(KEY)||"null"); if(saved && Date.now()-saved.t<7*864e5) attempt(saved.p,true); }catch(e){}
+})();
+</script>
+</body>
+</html>
