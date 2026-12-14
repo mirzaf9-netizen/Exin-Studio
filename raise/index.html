@@ -46,7 +46,7 @@ button:disabled{opacity:.6;cursor:wait}
 const KEY="exin-raise-pw";
 const f=document.getElementById("f"),pw=document.getElementById("pw"),go=document.getElementById("go"),msg=document.getElementById("msg");
 let payload=null;
-async function getPayload(){ if(!payload){ const r=await fetch("payload.bin",{cache:"force-cache"}); if(!r.ok) throw new Error("load"); payload=new Uint8Array(await r.arrayBuffer()); } return payload; }
+async function getPayload(){ if(!payload){ const r=await fetch("/raise/payload.bin",{cache:"force-cache"}); if(!r.ok) throw new Error("load"); payload=new Uint8Array(await r.arrayBuffer()); } return payload; }
 function b64(bytes){ let s=""; const c=0x8000; for(let i=0;i<bytes.length;i+=c) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+c)); return btoa(s); }
 async function unlock(pass){
   const data=await getPayload();
