@@ -42,7 +42,14 @@ function initMotion(){
 }
 
 // FORM
-function handleSubmit(e){e.preventDefault();document.getElementById('contact-form').style.display='none';document.getElementById('form-success').style.display='block';}
+function handleSubmit(e){
+  e.preventDefault();
+  var f=e.target,v=function(n){return f.elements[n].value.trim();};
+  var subject='Project enquiry from '+v('first-name')+' '+v('last-name')+(v('organization')?', '+v('organization'):'');
+  var body=['Name: '+v('first-name')+' '+v('last-name'),'Email: '+v('email'),'Organization: '+v('organization'),'Service: '+v('service'),'',v('message')].join('\r\n');
+  window.location.href='mailto:hello@exinstudio.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  document.getElementById('form-note').textContent='Your email app should now show a draft. It is not sent until you press Send there. If nothing opened, email hello@exinstudio.com directly.';
+}
 
 document.addEventListener('DOMContentLoaded',initMotion);
 window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.refresh();});
