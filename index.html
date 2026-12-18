@@ -299,7 +299,17 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
   .contact-form-card{padding:24px;}
   .hero-actions .btn,.footer-cta-btns .btn,.pain-cta-actions .btn{width:100%;}
 }
+
+/* MOTION: one entrance per section, quick colour changes on hover, nothing loops */
+a,.btn,.faq-q,h3,.cap strong{transition:color .15s ease-out,background-color .15s ease-out,border-color .15s ease-out;}
+.js .fade-up{opacity:0;transform:translateY(12px);transition:opacity .45s ease-out,transform .45s ease-out;}
+.js .fade-up.visible{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;}
+  .js .fade-up{opacity:1;transform:none;}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
 </head>
@@ -365,14 +375,14 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- SELECTED WORK -->
 <section class="section">
-  <div class="container">
+  <div class="container fade-up">
     <div class="label">Selected work</div>
     <h2>Recent reports, decks and identities</h2>
     <div class="pick-grid">
-      <a class="pick wide fade-up" href="work/sydney-airport.html"><span class="shot"><img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy"></span><h3>Sydney Airport</h3><p>A centenary annual report designed as one coherent book.</p></a>
-      <a class="pick fade-up" href="work/welton.html"><span class="shot"><img src="images/work/welton.webp" alt="Social Media Marketing Trends session deck" loading="lazy"></span><h3>Welton School of Marketing</h3><p>Session deck built to hold a live room and survive as self-paced study.</p></a>
-      <a class="pick fade-up" href="work/octafast.html"><span class="shot"><img src="images/work/octafast.webp" alt="Octafast food delivery brand identity" loading="lazy"></span><h3>Octafast</h3><p>A full identity system for a green gifting delivery service.</p></a>
-      <a class="pick wide fade-up" href="work/niti-aayog.html"><span class="shot"><img src="images/work/niti-aayog.webp" alt="Niti Aayog report design" loading="lazy"></span><h3>Niti Aayog</h3><p>Policy and research publications.</p></a>
+      <a class="pick wide" href="work/sydney-airport.html"><span class="shot"><img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy"></span><h3>Sydney Airport</h3><p>A centenary annual report designed as one coherent book.</p></a>
+      <a class="pick" href="work/welton.html"><span class="shot"><img src="images/work/welton.webp" alt="Social Media Marketing Trends session deck" loading="lazy"></span><h3>Welton School of Marketing</h3><p>Session deck built to hold a live room and survive as self-paced study.</p></a>
+      <a class="pick" href="work/octafast.html"><span class="shot"><img src="images/work/octafast.webp" alt="Octafast food delivery brand identity" loading="lazy"></span><h3>Octafast</h3><p>A full identity system for a green gifting delivery service.</p></a>
+      <a class="pick wide" href="work/niti-aayog.html"><span class="shot"><img src="images/work/niti-aayog.webp" alt="Niti Aayog report design" loading="lazy"></span><h3>Niti Aayog</h3><p>Policy and research publications.</p></a>
     </div>
     <a class="more" href="#" onclick="showPage('work')">See all work</a>
   </div>
@@ -380,7 +390,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- TRUSTED -->
 <section class="section">
-  <div class="container">
+  <div class="container fade-up">
     <div class="trusted-wrap">
       <div class="trusted-left">
         <div class="label">Who we work with</div>
@@ -443,26 +453,26 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- SERVICES — STACKING CARDS -->
 <section class="svc-stack">
-  <div class="container">
+  <div class="container fade-up">
     <div class="svc-stack-intro">
       <div class="label">Services</div>
       <h2>Slides, reports, identity and ongoing support</h2>
       <p>Four kinds of work, handled by one studio.</p>
     </div>
 
-    <div class="svc-row fade-up">
+    <div class="svc-row">
       <h3>Decks that work in the room and on paper</h3>
       <div><p>Pitch decks, course covers, data-rich executive briefings. Built to hold a room and survive the handout.</p><ul class="tags"><li>Pitch decks</li><li>E-learning</li><li>Templates</li><li>Data viz</li></ul></div>
     </div>
-    <div class="svc-row fade-up">
+    <div class="svc-row">
       <h3>Reports built to be read</h3>
       <div><p>Annual reports, policy publications and long-form editorial. Typography-led, data-rich, print and screen.</p><ul class="tags"><li>Annual reports</li><li>Whitepapers</li><li>Brochures</li><li>Research</li></ul></div>
     </div>
-    <div class="svc-row fade-up">
+    <div class="svc-row">
       <h3>One identity across every placement</h3>
       <div><p>Identity systems, campaign posters and branded environments. A single clear device, sized for every placement.</p><ul class="tags"><li>Brand identity</li><li>Campaigns</li><li>Packaging</li><li>Exhibition</li></ul></div>
     </div>
-    <div class="svc-row fade-up">
+    <div class="svc-row">
       <h3>Retainers for ongoing work</h3>
       <div><p>Our longest client partnerships run three years. We embed, learn your brand, and the output gets better with every deliverable.</p><ul class="tags"><li>Retainers</li><li>24hr turnaround</li><li>Systems</li><li>Unlimited revisions</li></ul></div>
     </div>
@@ -471,39 +481,39 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- BENEFITS -->
 <section class="section">
-  <div class="container">
+  <div class="container fade-up">
     <div class="label">Why ExIn Studio</div>
     <h2>What you get</h2>
     <div class="benefits-grid">
-      <div class="benefit-card fade-up"><h3>Senior craft, every time</h3><p>Every deliverable is handled by a senior designer with 4+ years of focused experience in presentation and editorial design.</p></div>
-      <div class="benefit-card fade-up"><h3>24-hour turnaround</h3><p>Fast without cutting corners. Most deliverables come back within 24 hours &mdash; because your deadlines are real.</p></div>
-      <div class="benefit-card fade-up"><h3>Long-term partnerships</h3><p>We embed into your workflow, learn your brand, and become a seamless extension of your team over time.</p></div>
-      <div class="benefit-card fade-up"><h3>High-volume ready</h3><p>10,000+ slides delivered. We&apos;re built for scale &mdash; whether it&apos;s 10 slides or 300, the quality never drops.</p></div>
-      <div class="benefit-card fade-up"><h3>Unlimited revisions</h3><p>No revision limits and no extra charges.</p></div>
-      <div class="benefit-card fade-up"><h3>100% yours</h3><p>Every file, every source document &mdash; fully handed over. You own everything we create, forever.</p></div>
+      <div class="benefit-card"><h3>Senior craft, every time</h3><p>Every deliverable is handled by a senior designer with 4+ years of focused experience in presentation and editorial design.</p></div>
+      <div class="benefit-card"><h3>24-hour turnaround</h3><p>Fast without cutting corners. Most deliverables come back within 24 hours &mdash; because your deadlines are real.</p></div>
+      <div class="benefit-card"><h3>Long-term partnerships</h3><p>We embed into your workflow, learn your brand, and become a seamless extension of your team over time.</p></div>
+      <div class="benefit-card"><h3>High-volume ready</h3><p>10,000+ slides delivered. We&apos;re built for scale &mdash; whether it&apos;s 10 slides or 300, the quality never drops.</p></div>
+      <div class="benefit-card"><h3>Unlimited revisions</h3><p>No revision limits and no extra charges.</p></div>
+      <div class="benefit-card"><h3>100% yours</h3><p>Every file, every source document &mdash; fully handed over. You own everything we create, forever.</p></div>
     </div>
   </div>
 </section>
 
 <!-- TESTIMONIALS -->
 <section class="section">
-  <div class="container">
+  <div class="container fade-up">
     <div class="label">What clients say</div>
     <h2>From our clients</h2>
   </div>
   <div class="container">
     <div class="quotes">
-      <figure class="quote fade-up"><blockquote>&ldquo;Working with ExIn Studio has transformed how we present our content. The consistency, speed, and quality across thousands of deliverables is something we haven&apos;t found anywhere else. They feel like part of our team.&rdquo;</blockquote><figcaption><strong>Head of Content</strong>European Medical E-Learning Platform &middot; 3+ year partnership</figcaption></figure>
-      <figure class="quote fade-up"><blockquote>&ldquo;We sent a rough deck the night before a board presentation. By morning it looked like it came from a top-tier consultancy. The speed was impressive &mdash; the quality was extraordinary. We&apos;ve never looked back.&rdquo;</blockquote><figcaption><strong>Director of Strategy</strong>International Consulting Firm &middot; Ongoing partnership</figcaption></figure>
-      <figure class="quote fade-up"><blockquote>&ldquo;Our research whitepaper needed to speak to both policymakers and practitioners. ExIn Studio understood this immediately &mdash; the typography, structure, and data visualizations were all perfectly calibrated for our audience.&rdquo;</blockquote><figcaption><strong>Research Director</strong>Global Development Organization &middot; Whitepaper series</figcaption></figure>
-      <figure class="quote fade-up"><blockquote>&ldquo;Our annual report used to take months and three rounds of agency revisions. With ExIn Studio, we had a publication-quality report in days. Complex data made genuinely readable &mdash; the data visualization work alone was worth it.&rdquo;</blockquote><figcaption><strong>Communications Lead</strong>European NGO Network &middot; Annual report design</figcaption></figure>
+      <figure class="quote"><blockquote>&ldquo;Working with ExIn Studio has transformed how we present our content. The consistency, speed, and quality across thousands of deliverables is something we haven&apos;t found anywhere else. They feel like part of our team.&rdquo;</blockquote><figcaption><strong>Head of Content</strong>European Medical E-Learning Platform &middot; 3+ year partnership</figcaption></figure>
+      <figure class="quote"><blockquote>&ldquo;We sent a rough deck the night before a board presentation. By morning it looked like it came from a top-tier consultancy. The speed was impressive &mdash; the quality was extraordinary. We&apos;ve never looked back.&rdquo;</blockquote><figcaption><strong>Director of Strategy</strong>International Consulting Firm &middot; Ongoing partnership</figcaption></figure>
+      <figure class="quote"><blockquote>&ldquo;Our research whitepaper needed to speak to both policymakers and practitioners. ExIn Studio understood this immediately &mdash; the typography, structure, and data visualizations were all perfectly calibrated for our audience.&rdquo;</blockquote><figcaption><strong>Research Director</strong>Global Development Organization &middot; Whitepaper series</figcaption></figure>
+      <figure class="quote"><blockquote>&ldquo;Our annual report used to take months and three rounds of agency revisions. With ExIn Studio, we had a publication-quality report in days. Complex data made genuinely readable &mdash; the data visualization work alone was worth it.&rdquo;</blockquote><figcaption><strong>Communications Lead</strong>European NGO Network &middot; Annual report design</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- COMPARISON -->
 <section class="section">
-  <div class="container">
+  <div class="container fade-up">
     <div class="label">The difference</div>
     <h2>ExIn Studio, a freelancer or an agency</h2>
     <div class="table-wrap">
@@ -525,7 +535,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- FAQ -->
 <section class="section" style="background:var(--bg-soft);border-top:1px solid var(--border);">
-  <div class="container">
+  <div class="container fade-up">
     <div class="label">FAQ</div>
     <h2>Frequently asked questions</h2>
     <div class="faq-list">
@@ -541,7 +551,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- FOOTER CTA -->
 <section class="footer-cta">
-  <div class="container">
+  <div class="container fade-up">
     <h2>Send us the deck or report you&apos;re working on</h2>
     <p>Whether you have an urgent deadline or a long-term content challenge, we&apos;d love to hear from you.</p>
     <div class="footer-cta-btns">
@@ -561,7 +571,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
     <p>Each project started with complex content that needed a clear structure.</p>
     <div class="work-grid">
 
-      <a class="work-card fade-up" href="work/octafast.html">
+      <a class="work-card" href="work/octafast.html">
         <div class="work-media">
           <img src="images/work/octafast.webp" alt="Octafast food delivery brand identity" loading="lazy">
           
@@ -572,7 +582,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/dmi.html">
+      <a class="work-card" href="work/dmi.html">
         <div class="work-media">
           <img src="images/work/dmi.webp" alt="Digital Marketing Institute &mdash; DMI Pro course cover" loading="lazy">
           
@@ -583,7 +593,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/sydney-airport.html">
+      <a class="work-card" href="work/sydney-airport.html">
         <div class="work-media">
           <img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report" loading="lazy">
           
@@ -594,7 +604,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/niti-aayog.html">
+      <a class="work-card" href="work/niti-aayog.html">
         <div class="work-media">
           <img src="images/work/niti-aayog.webp" alt="Niti Aayog SDG India Index &amp; Dashboard" loading="lazy">
           
@@ -605,7 +615,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/globally-united.html">
+      <a class="work-card" href="work/globally-united.html">
         <div class="work-media">
           <img src="images/work/globally-united.webp" alt="Globally United Locally Connected 2021 Strategy Report" loading="lazy">
           
@@ -616,7 +626,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/welton.html">
+      <a class="work-card" href="work/welton.html">
         <div class="work-media">
           <img src="images/work/welton.webp" alt="Welton School of Marketing &mdash; Social Media Marketing Trends session deck" loading="lazy">
           
@@ -627,7 +637,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/two-one-o.html">
+      <a class="work-card" href="work/two-one-o.html">
         <div class="work-media">
           <img src="images/work/two-one-o.webp" alt="Two One O Skin Science brand identity and packaging" loading="lazy">
           
@@ -638,7 +648,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/wwf-earth-hour.html">
+      <a class="work-card" href="work/wwf-earth-hour.html">
         <div class="work-media">
           <img src="images/work/wwf-earth-hour.webp" alt="WWF India &mdash; Earth Hour campaign poster" loading="lazy">
           
@@ -649,7 +659,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
         </div>
       </a>
 
-      <a class="work-card fade-up" href="work/sabio.html">
+      <a class="work-card" href="work/sabio.html">
         <div class="work-media">
           <img src="images/work/sabio.webp" alt="SABIO Group trade show booth and banner system" loading="lazy">
           
@@ -663,7 +673,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
     </div>
   </div>
 </section>
-<section class="footer-cta"><div class="container"><h2>Have a project in mind</h2><p>We&apos;d love to hear about your content challenges and discuss how we can help.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Start a conversation</a><a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a></div></div></section>
+<section class="footer-cta"><div class="container fade-up"><h2>Have a project in mind</h2><p>We&apos;d love to hear about your content challenges and discuss how we can help.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Start a conversation</a><a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a></div></div></section>
 </div>
 
 <!-- ========== SERVICES ========== -->
@@ -676,7 +686,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
   </div>
 </section>
 <section class="section" >
-  <div class="container">
+  <div class="container fade-up">
     <div class="svc-group">
       <div class="label">Presentation Design</div>
       <h2>Presentations</h2>
@@ -706,7 +716,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
   </div>
 </section>
 <section class="section">
-  <div class="container">
+  <div class="container fade-up">
     <div class="label">Core expertise</div>
     <h2>What we&apos;re best at</h2>
     <div class="exp-grid">
@@ -722,7 +732,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container fade-up">
     <div>
       <div class="label">How we work</div>
       <h2>Our process.</h2>
@@ -735,7 +745,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
     </div>
   </div>
 </section>
-<section class="footer-cta"><div class="container"><h2>Start with a short brief</h2><p>Tell us about your project and we&apos;ll get back to you within 24 hours.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in touch</a><a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a></div></div></section>
+<section class="footer-cta"><div class="container fade-up"><h2>Start with a short brief</h2><p>Tell us about your project and we&apos;ll get back to you within 24 hours.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in touch</a><a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a></div></div></section>
 </div>
 
 <!-- ========== ABOUT ========== -->
@@ -749,7 +759,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- SECTION 1: The Name -->
 <section class="about-section">
-  <div class="container"><div class="narrow">
+  <div class="container fade-up"><div class="narrow">
     <h2>ExIn &mdash; External forces. Internal results.</h2>
     <div>
     <p>ExIn is short for Extrovert and Introvert &mdash; a name that reflects who we design for. Every organization has content that speaks outward: to clients, funders, and the world. And every organization has content that drives things inward: training, alignment, and standards that shape how teams work.</p>
@@ -760,7 +770,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- SECTION 3: The Studio -->
 <section class="about-section">
-  <div class="container"><div class="narrow">
+  <div class="container fade-up"><div class="narrow">
     <h2>Built for organizations with real content challenges.</h2>
     <div>
     <p>ExIn Studio is a presentation and editorial design studio founded on the belief that great design is the result of deep familiarity &mdash; with a client&apos;s brand, their audience, and the content itself.</p>
@@ -773,22 +783,22 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <!-- SECTION 4: Values grid -->
 <section class="section" style="background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div class="container">
+  <div class="container fade-up">
     <div class="label">How we work</div>
     <h2>What we believe in.</h2>
     <div class="benefits-grid">
-      <div class="benefit-card fade-up"><h3>Clarity above all</h3><p>Every design decision is measured against one question: does this make the content clearer? If not, it doesn&apos;t belong.</p></div>
-      <div class="benefit-card fade-up"><h3>Respect for deadlines</h3><p>A deliverable that arrives late isn&apos;t excellent &mdash; it&apos;s a problem. We treat your deadline as a hard constraint, not a target.</p></div>
-      <div class="benefit-card fade-up"><h3>Long-term thinking</h3><p>The best design partnerships compound over time. We invest in understanding your content so every project is better than the last.</p></div>
-      <div class="benefit-card fade-up"><h3>Typography as foundation</h3><p>Type sets the tone before a word is read. We treat typographic decisions as structural, not decorative.</p></div>
-      <div class="benefit-card fade-up"><h3>Partnership, not transactions</h3><p>We&apos;re not a task queue. We embed into your workflow, learn your standards, and function as an extension of your team.</p></div>
-      <div class="benefit-card fade-up"><h3>No surprises</h3><p>Clear timelines, transparent pricing, and honest communication. You always know where the work stands.</p></div>
+      <div class="benefit-card"><h3>Clarity above all</h3><p>Every design decision is measured against one question: does this make the content clearer? If not, it doesn&apos;t belong.</p></div>
+      <div class="benefit-card"><h3>Respect for deadlines</h3><p>A deliverable that arrives late isn&apos;t excellent &mdash; it&apos;s a problem. We treat your deadline as a hard constraint, not a target.</p></div>
+      <div class="benefit-card"><h3>Long-term thinking</h3><p>The best design partnerships compound over time. We invest in understanding your content so every project is better than the last.</p></div>
+      <div class="benefit-card"><h3>Typography as foundation</h3><p>Type sets the tone before a word is read. We treat typographic decisions as structural, not decorative.</p></div>
+      <div class="benefit-card"><h3>Partnership, not transactions</h3><p>We&apos;re not a task queue. We embed into your workflow, learn your standards, and function as an extension of your team.</p></div>
+      <div class="benefit-card"><h3>No surprises</h3><p>Clear timelines, transparent pricing, and honest communication. You always know where the work stands.</p></div>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container fade-up">
     <div class="label">Core expertise</div>
     <h2>What we&apos;re best at</h2>
     <div class="exp-grid">
@@ -804,7 +814,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 </section>
 
 
-<section class="footer-cta"><div class="container"><h2>Talk to us about ongoing design work</h2><p>We&apos;re always open to conversations with organizations that take their content seriously.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in touch</a><a href="#" class="btn btn-secondary" onclick="showPage('work')">See our work</a></div></div></section>
+<section class="footer-cta"><div class="container fade-up"><h2>Talk to us about ongoing design work</h2><p>We&apos;re always open to conversations with organizations that take their content seriously.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in touch</a><a href="#" class="btn btn-secondary" onclick="showPage('work')">See our work</a></div></div></section>
 </div>
 
 <!-- ========== CONTACT ========== -->
@@ -865,7 +875,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 <script>
 // PAGE NAV
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));window.scrollTo({top:0,behavior:'smooth'});setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));window.scrollTo(0,0);setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
 // Deep-link handling for return from case study pages
 (function(){
   var valid=['home','work','services','about','contact'];
@@ -881,7 +891,7 @@ function toggleMenu(){var m=document.getElementById('mob-menu');m.style.display=
 function toggleFaq(el){var item=el.parentElement;var open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.firstElementChild.setAttribute('aria-expanded','false');});if(!open){item.classList.add('open');el.setAttribute('aria-expanded','true');}}
 
 // FADE UP
-function initFadeUps(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('visible');},i*80);obs.unobserve(e.target);}});},{threshold:0.1});document.querySelectorAll('.fade-up:not(.visible)').forEach(function(el){obs.observe(el);});}
+function initFadeUps(){if(!window.IntersectionObserver){document.documentElement.classList.remove('js');return;}var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.fade-up:not(.visible)').forEach(function(el){obs.observe(el);});}
 
 // FORM
 function handleSubmit(e){e.preventDefault();document.getElementById('contact-form').style.display='none';document.getElementById('form-success').style.display='block';}
