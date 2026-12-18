@@ -47,9 +47,25 @@ function initMotion(){
 }
 
 // FORM
+// Google Apps Script web app URL (see google-apps-script/contact-form.gs). While empty, the form falls back to an email draft.
+var FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbynyok11O_9x_8ARIM2og4WlOJUea4iCYxNYg9T2e_sXiQKMtFF_b2vHEKjm4HjGsK2/exec';
+
 function handleSubmit(e){
   e.preventDefault();
   var f=e.target,v=function(n){return f.elements[n].value.trim();};
+  var note=document.getElementById('form-note');
+  if(FORM_ENDPOINT){
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;note.textContent='Sending...';
+    var data=new URLSearchParams();
+    ['first-name','last-name','email','organization','service','message','website'].forEach(function(n){data.append(n,v(n));});
+    // no-cors: Google gives no readable reply, so success means the request left the browser without a network error
+    fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:data}).then(function(){
+      f.reset();btn.disabled=false;note.textContent='Thank you. Your message has been sent and we will reply within 24 hours.';
+    }).catch(function(){
+      btn.disabled=false;note.textContent='Sorry, that did not send. Please email hello@exinstudio.com directly.';
+    });
+    return;
+  }
   var subject='Project enquiry from '+v('first-name')+' '+v('last-name')+(v('organization')?', '+v('organization'):'');
   var body=['Name: '+v('first-name')+' '+v('last-name'),'Email: '+v('email'),'Organization: '+v('organization'),'Service: '+v('service'),'',v('message')].join('\r\n');
   window.location.href='mailto:hello@exinstudio.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
