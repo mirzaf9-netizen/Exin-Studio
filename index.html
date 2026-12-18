@@ -95,10 +95,32 @@
         <a href="#contact" class="btn btn-secondary" onclick="showPage('contact')">Get in touch</a>
       </div>
     </div>
-    <a class="hero-work" href="work/dmi.html">
-      <span class="shot"><img src="images/work/dmi.webp" alt="Digital Marketing Institute course design"></span>
-      <span class="cap"><strong>Digital Marketing Institute</strong><span>Diploma course design system</span></span>
-    </a>
+    <div class="showcase" aria-roledescription="carousel" aria-label="Recent projects">
+      <div class="showcase-stage">
+        <a class="hero-work active" href="work/dmi.html">
+          <span class="shot"><img src="images/work/dmi.webp" alt="Digital Marketing Institute course design"></span>
+          <span class="cap"><strong>Digital Marketing Institute</strong><span>Diploma course design system</span></span>
+        </a>
+        <a class="hero-work" href="work/sydney-airport.html">
+          <span class="shot"><img src="images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report"></span>
+          <span class="cap"><strong>Sydney Airport</strong><span>Centenary annual report</span></span>
+        </a>
+        <a class="hero-work" href="work/welton.html">
+          <span class="shot"><img src="images/work/welton.webp" alt="Social Media Marketing Trends session deck"></span>
+          <span class="cap"><strong>Welton School of Marketing</strong><span>E-learning session deck</span></span>
+        </a>
+        <a class="hero-work" href="work/octafast.html">
+          <span class="shot"><img src="images/work/octafast.webp" alt="Octafast food delivery brand identity"></span>
+          <span class="cap"><strong>Octafast</strong><span>Brand identity</span></span>
+        </a>
+      </div>
+      <div class="showcase-dots">
+        <button type="button" aria-label="Show Digital Marketing Institute" aria-current="true" onclick="showSlide(0)"></button>
+        <button type="button" aria-label="Show Sydney Airport" aria-current="false" onclick="showSlide(1)"></button>
+        <button type="button" aria-label="Show Welton School of Marketing" aria-current="false" onclick="showSlide(2)"></button>
+        <button type="button" aria-label="Show Octafast" aria-current="false" onclick="showSlide(3)"></button>
+      </div>
+    </div>
   </div>
 </section>
 

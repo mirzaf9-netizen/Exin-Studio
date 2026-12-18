@@ -46,3 +46,28 @@ function handleSubmit(e){e.preventDefault();document.getElementById('contact-for
 
 document.addEventListener('DOMContentLoaded',initMotion);
 window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.refresh();});
+
+// HERO SHOWCASE: changes every 4.5s; pauses on hover, keyboard focus and hidden tabs; no autoplay with reduced motion
+(function(){
+  var box=document.querySelector('.showcase');if(!box)return;
+  var slides=box.querySelectorAll('.hero-work'),dots=box.querySelectorAll('.showcase-dots button');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)'),current=0,timer,hover=false,focus=false;
+  window.showSlide=function(n){
+    current=n;
+    slides.forEach(function(s,i){s.classList.toggle('active',i===n);});
+    dots.forEach(function(d,i){d.setAttribute('aria-current',i===n);});
+    play();
+  };
+  function play(){
+    clearInterval(timer);
+    if(reduce.matches||hover||focus||document.hidden)return;
+    timer=setInterval(function(){showSlide((current+1)%slides.length);},4500);
+  }
+  box.addEventListener('mouseenter',function(){hover=true;play();});
+  box.addEventListener('mouseleave',function(){hover=false;play();});
+  box.addEventListener('focusin',function(e){focus=e.target.matches(':focus-visible');play();});
+  box.addEventListener('focusout',function(){focus=false;play();});
+  document.addEventListener('visibilitychange',play);
+  reduce.addEventListener('change',play);
+  play();
+})();
