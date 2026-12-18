@@ -21,6 +21,7 @@ function initMotion(){
   if(!window.gsap||!window.ScrollTrigger)return;
   gsap.registerPlugin(ScrollTrigger);
   if(motionMedia)motionMedia.revert();
+  if(ScrollTrigger.clearScrollMemory)ScrollTrigger.clearScrollMemory();
   motionMedia=gsap.matchMedia();
   motionMedia.add('(prefers-reduced-motion: no-preference)',function(){
     var page=document.querySelector('.page.active');
@@ -39,6 +40,8 @@ function initMotion(){
       gsap.from(icon.querySelectorAll('[pathLength]'),{strokeDashoffset:1,duration:1,ease:'power2.inOut',stagger:.12,scrollTrigger:{trigger:icon,start:'top 85%',once:true}});
     });
   });
+  // positions are measured again once the newly shown page has been laid out
+  requestAnimationFrame(function(){ScrollTrigger.refresh();});
 }
 
 // FORM
