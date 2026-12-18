@@ -32,7 +32,9 @@ function initMotion(){
       ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.08,overwrite:true,clearProps:'opacity,transform'});}});
     }
     reveal('.label, .section h2, .svc-stack h2, .footer-cta h2, .footer-cta p, .footer-cta-btns, .about-section .narrow > *',24);
-    reveal('.stat-item, .pick, .client-card, .stat-row, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item',32);
+    reveal('.stat-item, .pick, .client-card, .how-step, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item',32);
+    var line=page.querySelector('.how-line');
+    if(line)gsap.from(line,{scaleX:0,duration:.9,ease:'power2.inOut',clearProps:'transform',scrollTrigger:{trigger:line,start:'top 85%',once:true}});
     page.querySelectorAll('.svc-face').forEach(function(face){
       gsap.from(face,{opacity:0,y:64,scale:.97,duration:.7,ease:'power3.out',clearProps:'opacity,transform',scrollTrigger:{trigger:face.parentElement,start:'top 90%',once:true}});
     });
