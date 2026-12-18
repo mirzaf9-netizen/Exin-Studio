@@ -116,9 +116,23 @@ nav.scrolled{border-bottom-color:var(--border);}
 /* SERVICES ON HOME */
 .svc-stack{padding:112px 0;border-top:1px solid var(--border);}
 .svc-stack-intro{margin-bottom:56px;}
-.svc-row{padding:40px 0;border-top:1px solid var(--border);}
-.svc-row h3{font-size:2rem;font-weight:500;line-height:1.2;max-width:18ch;}
-.svc-row p{max-width:56ch;}
+/* stacking cards: each one sticks a little lower than the one before */
+.svc-card-stack{position:sticky;top:calc(96px + var(--i) * 24px);margin-bottom:32px;}
+.svc-card-stack:last-child{margin-bottom:0;}
+.svc-face{min-height:400px;padding:48px 56px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-card);transition:transform .25s ease-out,border-color .25s ease-out;}
+.svc-card-stack:nth-child(2) .svc-face{background:#EFECE5;}
+.svc-card-stack:nth-child(3) .svc-face{background:#E8E4DB;}
+.svc-card-stack:nth-child(4) .svc-face{background:var(--text-primary);border-color:var(--text-primary);color:var(--bg);}
+.svc-card-stack:nth-child(4) p,.svc-card-stack:nth-child(4) .tags,.svc-card-stack:nth-child(4) .svc-num{color:#B9B6C0;}
+.svc-face:hover{transform:translateY(-4px);border-color:var(--accent);}
+.svc-face-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;}
+.svc-face .icon{width:56px;height:56px;margin:0;color:var(--accent);transition:transform .25s ease-out;}
+.svc-card-stack:nth-child(4) .icon{color:#B3A5FF;}
+.svc-face:hover .icon{transform:rotate(-6deg) scale(1.1);}
+.svc-num{font-size:2rem;font-weight:500;color:var(--text-muted);font-variant-numeric:tabular-nums;}
+.svc-face h3{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.15;margin-bottom:16px;max-width:22ch;}
+.svc-face p{max-width:56ch;}
+.svc-face .tags{margin-top:24px;}
 .tags{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin-top:16px;font-size:0.875rem;color:var(--text-muted);}
 
 /* LISTS (benefits, values, services) */
@@ -226,7 +240,7 @@ footer p,.footer-col a,.footer-email{color:#B9B6C0;font-size:0.9375rem;}
 
 /* RESPONSIVE */
 @media(max-width:1024px){
-  .hero-split,.trusted-wrap,.svc-row,.contact-grid,.about-section .narrow,.pain-cta{grid-template-columns:minmax(0,1fr);gap:32px;}
+  .hero-split,.trusted-wrap,.contact-grid,.about-section .narrow,.pain-cta{grid-template-columns:minmax(0,1fr);gap:32px;}
   .pain-cta h2,.pain-cta p,.pain-cta-actions{grid-column:1;grid-row:auto;justify-content:flex-start;}
   .pain-grid{grid-template-columns:1fr;}
   .stats-inner{grid-template-columns:repeat(3,1fr);}
@@ -279,3 +293,4 @@ a:hover>.shot img{transform:scale(1.04);}
 .pick:hover h3,.work-card:hover h3,.exp-grid a:hover h3{transform:translateX(4px);}
 .pain-card,.client-card,.stat-row,.benefit-card,.svc-card{transition:border-color .2s ease-out;}
 .pain-card:hover,.benefit-card:hover,.svc-card:hover{border-top-color:var(--accent);}
+@media(max-width:768px){.svc-card-stack{position:static;margin-bottom:16px;}.svc-face{min-height:0;padding:28px 24px;}}

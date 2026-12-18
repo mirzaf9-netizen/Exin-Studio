@@ -32,6 +32,9 @@ function initMotion(){
     }
     reveal('.label, .section h2, .svc-stack h2, .footer-cta h2, .footer-cta p, .footer-cta-btns, .about-section .narrow > *',24);
     reveal('.stat-item, .pick, .client-card, .stat-row, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item',32);
+    page.querySelectorAll('.svc-face').forEach(function(face){
+      gsap.from(face,{opacity:0,y:64,scale:.97,duration:.7,ease:'power3.out',clearProps:'opacity,transform',scrollTrigger:{trigger:face.parentElement,start:'top 90%',once:true}});
+    });
     page.querySelectorAll('.icon').forEach(function(icon){
       gsap.from(icon.querySelectorAll('[pathLength]'),{strokeDashoffset:1,duration:1,ease:'power2.inOut',stagger:.12,scrollTrigger:{trigger:icon,start:'top 85%',once:true}});
     });
