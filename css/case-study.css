@@ -194,3 +194,6 @@ img{max-width:100%;display:block;}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;} html{scroll-behavior:auto;} .fade-up{opacity:1!important;transform:none!important;}}
 
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+.cs-cta,.cs-cta:hover{background:linear-gradient(120deg,#5B3CF5,#8A45E8);}
+.cs-cta:hover{filter:brightness(.9);}

@@ -2,6 +2,8 @@
   --bg:#F7F5F0;--bg-soft:#EFECE5;--bg-card:#FDFCF9;
   --text-primary:#17161A;--text-secondary:#4E4B54;--text-muted:#6F6B75;
   --accent:#5B3CF5;--accent-dark:#3D22D4;
+  --gradient:linear-gradient(120deg,#5B3CF5,#9B59F5);
+  --gradient-btn:linear-gradient(120deg,#5B3CF5,#8A45E8);
   --border:#DEDAD1;
   --font:'Schibsted Grotesk',system-ui,sans-serif;
   --radius:8px;--radius-lg:12px;
@@ -304,3 +306,10 @@ a:hover>.shot img{transform:scale(1.04);}
 .showcase-dots button::before{content:'';width:100%;height:3px;border-radius:2px;background:var(--border);transition:background-color .2s ease-out;}
 .showcase-dots button:hover::before{background:var(--text-muted);}
 .showcase-dots button[aria-current="true"]::before{background:var(--accent);}
+
+/* BRAND GRADIENT: buttons, one hero word, footer call-to-action only */
+.grad-word{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.btn-primary,.btn-primary:hover{background:var(--gradient-btn);}
+.btn-primary:hover{filter:brightness(.9);}
+.footer-cta{position:relative;}
+.footer-cta::before{content:'';position:absolute;left:0;right:0;top:-1px;height:4px;background:var(--gradient);}
