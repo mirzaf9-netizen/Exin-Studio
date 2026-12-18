@@ -55,33 +55,35 @@
 </head>
 <body>
 
+<a class="skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');m.focus();m.scrollIntoView()">Skip to content</a>
 <nav id="nav">
   <div class="container">
     <div class="nav-inner">
-      <a href="#" class="nav-logo" onclick="showPage('home')"><img src="logo-full.svg" alt="ExIn Studio"></a>
+      <a href="#home" class="nav-logo" onclick="showPage('home')"><img src="logo-full.svg" alt="ExIn Studio"></a>
       <ul class="nav-links">
-        <li><a href="#" data-nav="home" onclick="showPage('home')">Home</a></li>
-        <li><a href="#" data-nav="work" onclick="showPage('work')">Work</a></li>
-        <li><a href="#" data-nav="services" onclick="showPage('services')">Services</a></li>
-        <li><a href="#" data-nav="about" onclick="showPage('about')">About</a></li>
+        <li><a href="#home" data-nav="home" onclick="showPage('home')">Home</a></li>
+        <li><a href="#work" data-nav="work" onclick="showPage('work')">Work</a></li>
+        <li><a href="#services" data-nav="services" onclick="showPage('services')">Services</a></li>
+        <li><a href="#about" data-nav="about" onclick="showPage('about')">About</a></li>
       </ul>
       <div class="nav-actions">
-        <a href="#" class="btn btn-primary nav-cta" onclick="showPage('contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <button type="button" class="hamburger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <a href="#contact" class="btn btn-primary nav-cta" onclick="showPage('contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mob-menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
       </div>
     </div>
   </div>
 </nav>
 
 <div id="mob-menu">
-  <a href="#" data-nav="home" onclick="showPage('home');toggleMenu()">Home</a>
-  <a href="#" data-nav="work" onclick="showPage('work');toggleMenu()">Work</a>
-  <a href="#" data-nav="services" onclick="showPage('services');toggleMenu()">Services</a>
-  <a href="#" data-nav="about" onclick="showPage('about');toggleMenu()">About</a>
-  <a href="#" class="btn btn-primary" onclick="showPage('contact');toggleMenu()">Get in touch</a>
+  <a href="#home" data-nav="home" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#work" data-nav="work" onclick="showPage('work');toggleMenu()">Work</a>
+  <a href="#services" data-nav="services" onclick="showPage('services');toggleMenu()">Services</a>
+  <a href="#about" data-nav="about" onclick="showPage('about');toggleMenu()">About</a>
+  <a href="#contact" class="btn btn-primary" onclick="showPage('contact');toggleMenu()">Get in touch</a>
 </div>
 
 <!-- ========== HOME ========== -->
+<main id="main" tabindex="-1">
 <div id="page-home" class="page active">
 
 <section class="hero">
@@ -90,8 +92,8 @@
       <h1>Presentations and reports that make <span class="grad">complex content</span> clear</h1>
       <p class="hero-sub">We design decks, course slides and reports for e-learning platforms, consulting firms and NGOs.</p>
       <div class="hero-actions">
-        <a href="#" class="btn btn-primary" onclick="showPage('work')">See our work</a>
-        <a href="#" class="btn btn-secondary" onclick="showPage('contact')">Get in touch</a>
+        <a href="#work" class="btn btn-primary" onclick="showPage('work')">See our work</a>
+        <a href="#contact" class="btn btn-secondary" onclick="showPage('contact')">Get in touch</a>
       </div>
     </div>
     <a class="hero-work" href="work/dmi.html">
@@ -124,7 +126,7 @@
       <a class="pick" href="work/octafast.html"><span class="shot"><img src="images/work/octafast.webp" alt="Octafast food delivery brand identity" loading="lazy"></span><h3>Octafast</h3><p>A full identity system for a green gifting delivery service.</p></a>
       <a class="pick wide" href="work/niti-aayog.html"><span class="shot"><img src="images/work/niti-aayog.webp" alt="Niti Aayog report design" loading="lazy"></span><h3>Niti Aayog</h3><p>Policy and research publications.</p></a>
     </div>
-    <a class="more" href="#" onclick="showPage('work')">See all work</a>
+    <a class="more" href="#work" onclick="showPage('work')">See all work</a>
   </div>
 </section>
 
@@ -184,8 +186,8 @@
       <h2>Your team writes the content, we design it</h2>
       <p>We work inside your content workflow and learn your brand and audience.</p>
       <div class="pain-cta-actions">
-        <a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a href="#" class="btn btn-secondary" onclick="showPage('work')">See our work</a>
+        <a href="#contact" class="btn btn-primary" onclick="showPage('contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="#work" class="btn btn-secondary" onclick="showPage('work')">See our work</a>
       </div>
     </div>
   </div>
@@ -295,7 +297,7 @@
     <h2>Send us the deck or report you&apos;re working on</h2>
     <p>Whether you have an urgent deadline or a long-term content challenge, we&apos;d love to hear from you.</p>
     <div class="footer-cta-btns">
-      <a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="#contact" class="btn btn-primary" onclick="showPage('contact')">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a>
     </div>
   </div>
@@ -413,7 +415,7 @@
     </div>
   </div>
 </section>
-<section class="footer-cta"><div class="container fade-up"><h2>Have a project in mind</h2><p>We&apos;d love to hear about your content challenges and discuss how we can help.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Start a conversation</a><a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a></div></div></section>
+<section class="footer-cta"><div class="container fade-up"><h2>Have a project in mind</h2><p>We&apos;d love to hear about your content challenges and discuss how we can help.</p><div class="footer-cta-btns"><a href="#contact" class="btn btn-primary" onclick="showPage('contact')">Start a conversation</a><a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a></div></div></section>
 </div>
 
 <!-- ========== SERVICES ========== -->
@@ -485,7 +487,7 @@
     </div>
   </div>
 </section>
-<section class="footer-cta"><div class="container fade-up"><h2>Start with a short brief</h2><p>Tell us about your project and we&apos;ll get back to you within 24 hours.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in touch</a><a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a></div></div></section>
+<section class="footer-cta"><div class="container fade-up"><h2>Start with a short brief</h2><p>Tell us about your project and we&apos;ll get back to you within 24 hours.</p><div class="footer-cta-btns"><a href="#contact" class="btn btn-primary" onclick="showPage('contact')">Get in touch</a><a href="mailto:hello@exinstudio.com" class="btn btn-secondary">hello@exinstudio.com</a></div></div></section>
 </div>
 
 <!-- ========== ABOUT ========== -->
@@ -493,7 +495,7 @@
 <section class="page-hero">
   <div class="container" >
     <div class="label">About</div>
-    <h1>Design as a <span class="grad">long-term practice.</span></h1>
+    <h1>Design as a <span class="grad"><span style="white-space:nowrap">long-term</span> practice.</span></h1>
   </div>
 </section>
 
@@ -554,7 +556,7 @@
 </section>
 
 
-<section class="footer-cta"><div class="container fade-up"><h2>Talk to us about ongoing design work</h2><p>We&apos;re always open to conversations with organizations that take their content seriously.</p><div class="footer-cta-btns"><a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in touch</a><a href="#" class="btn btn-secondary" onclick="showPage('work')">See our work</a></div></div></section>
+<section class="footer-cta"><div class="container fade-up"><h2>Talk to us about ongoing design work</h2><p>We&apos;re always open to conversations with organizations that take their content seriously.</p><div class="footer-cta-btns"><a href="#contact" class="btn btn-primary" onclick="showPage('contact')">Get in touch</a><a href="#work" class="btn btn-secondary" onclick="showPage('work')">See our work</a></div></div></section>
 </div>
 
 <!-- ========== CONTACT ========== -->
@@ -581,13 +583,13 @@
         <div class="form-title">Send us a message</div>
         <form id="contact-form" onsubmit="handleSubmit(event)">
           <div class="form-row">
-            <div class="form-group"><label>First name</label><input type="text" placeholder="Sarah" required></div>
-            <div class="form-group"><label>Last name</label><input type="text" placeholder="Johnson" required></div>
+            <div class="form-group"><label for="first-name">First name</label><input id="first-name" name="first-name" type="text" placeholder="Sarah" required></div>
+            <div class="form-group"><label for="last-name">Last name</label><input id="last-name" name="last-name" type="text" placeholder="Johnson" required></div>
           </div>
-          <div class="form-group"><label>Email address</label><input type="email" placeholder="sarah@organization.com" required></div>
-          <div class="form-group"><label>Organization</label><input type="text" placeholder="Your organization name"></div>
-          <div class="form-group"><label>What do you need?</label><select><option value="">Select a service...</option><option>Presentation Design</option><option>E-Learning / Training Materials</option><option>Annual / Impact Report</option><option>Editorial Design</option><option>Slide Templates &amp; Standards</option><option>Ongoing Design Partnership</option><option>Something else</option></select></div>
-          <div class="form-group"><label>Tell us about your project</label><textarea placeholder="Describe your content, timeline, volume, and any specific requirements..."></textarea></div>
+          <div class="form-group"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="sarah@organization.com" required></div>
+          <div class="form-group"><label for="organization">Organization</label><input id="organization" name="organization" type="text" placeholder="Your organization name"></div>
+          <div class="form-group"><label for="service">What do you need?</label><select id="service" name="service"><option value="">Select a service...</option><option>Presentation Design</option><option>E-Learning / Training Materials</option><option>Annual / Impact Report</option><option>Editorial Design</option><option>Slide Templates &amp; Standards</option><option>Ongoing Design Partnership</option><option>Something else</option></select></div>
+          <div class="form-group"><label for="message">Tell us about your project</label><textarea id="message" name="message" placeholder="Describe your content, timeline, volume, and any specific requirements..."></textarea></div>
           <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send message <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </form>
         <div id="form-success" style="display:none;text-align:center;padding:52px 0;">
@@ -600,13 +602,15 @@
 </section>
 </div>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand"><a href="#" class="footer-logo" onclick="showPage('home')"><img src="ExIn_Studio_13_White-Full.svg" alt="ExIn Studio"></a><p>A long-term design partner for teams with complex, high-volume content needs. Presentations, reports, and everything in between.</p></div>
-      <div class="footer-col"><h5>Studio</h5><ul><li><a href="#" onclick="showPage('work')">Work</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
-      <div class="footer-col"><h5>Services</h5><ul><li><a href="#" onclick="showPage('services')">Presentation Design</a></li><li><a href="#" onclick="showPage('services')">Editorial Design</a></li><li><a href="#" onclick="showPage('services')">E-Learning</a></li><li><a href="#" onclick="showPage('services')">Reports &amp; Publications</a></li></ul></div>
+      <div class="footer-brand"><a href="#home" class="footer-logo" onclick="showPage('home')"><img src="ExIn_Studio_13_White-Full.svg" alt="ExIn Studio"></a><p>A long-term design partner for teams with complex, high-volume content needs. Presentations, reports, and everything in between.</p></div>
+      <div class="footer-col"><h5>Studio</h5><ul><li><a href="#work" onclick="showPage('work')">Work</a></li><li><a href="#services" onclick="showPage('services')">Services</a></li><li><a href="#about" onclick="showPage('about')">About</a></li><li><a href="#contact" onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a href="#services" onclick="showPage('services')">Presentation Design</a></li><li><a href="#services" onclick="showPage('services')">Editorial Design</a></li><li><a href="#services" onclick="showPage('services')">E-Learning</a></li><li><a href="#services" onclick="showPage('services')">Reports &amp; Publications</a></li></ul></div>
       <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:hello@exinstudio.com">hello@exinstudio.com</a></li><li><a href="https://www.linkedin.com/company/exinstudio/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://upwork.com" target="_blank">Upwork</a></li></ul></div>
     </div>
     <div class="footer-bottom"><p>&copy; 2026 ExIn Studio. All rights reserved.</p><a href="mailto:hello@exinstudio.com" class="footer-email">hello@exinstudio.com</a></div>

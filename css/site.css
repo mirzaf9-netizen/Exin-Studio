@@ -258,3 +258,8 @@ a,.btn,.faq-q,h3,.cap strong{transition:color .15s ease-out,background-color .15
   *,*::before,*::after{transition:none!important;animation:none!important;}
   .js .fade-up{opacity:1;transform:none;}
 }
+
+.skip{position:absolute;left:-9999px;}
+.skip:focus{left:16px;top:16px;z-index:200;background:var(--bg-card);padding:12px 16px;border-radius:var(--radius);}
+main:focus{outline:none;}
+.stats .stats-inner{padding-top:32px;padding-bottom:32px;}

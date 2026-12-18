@@ -9,7 +9,8 @@ function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.r
   window.addEventListener('hashchange',routeFromHash);
 })();
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);});
-function toggleMenu(){var m=document.getElementById('mob-menu');m.style.display=m.style.display==='flex'?'none':'flex';}
+function toggleMenu(){var m=document.getElementById('mob-menu');var open=m.style.display!=='flex';m.style.display=open?'flex':'none';document.querySelector('.hamburger').setAttribute('aria-expanded',open);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('mob-menu').style.display==='flex'){toggleMenu();document.querySelector('.hamburger').focus();}});
 
 // FAQ
 function toggleFaq(el){var item=el.parentElement;var open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.firstElementChild.setAttribute('aria-expanded','false');});if(!open){item.classList.add('open');el.setAttribute('aria-expanded','true');}}
