@@ -1,5 +1,5 @@
 // PAGE NAV
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));window.scrollTo(0,0);setTimeout(initFadeUps,100);if(history.replaceState)history.replaceState(null,'','#'+n);}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));window.scrollTo(0,0);setTimeout(initMotion,0);if(history.replaceState)history.replaceState(null,'','#'+n);}
 // Deep-link handling for return from case study pages
 (function(){
   var valid=['home','work','services','about','contact'];
@@ -15,10 +15,31 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
 // FAQ
 function toggleFaq(el){var item=el.parentElement;var open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.firstElementChild.setAttribute('aria-expanded','false');});if(!open){item.classList.add('open');el.setAttribute('aria-expanded','true');}}
 
-// FADE UP
-function initFadeUps(){if(!window.IntersectionObserver){document.documentElement.classList.remove('js');return;}var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.fade-up:not(.visible)').forEach(function(el){obs.observe(el);});}
+// MOTION: scroll reveals for the visible page. Skipped for reduced motion, or if GSAP does not load.
+var motionMedia;
+function initMotion(){
+  if(!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  if(motionMedia)motionMedia.revert();
+  motionMedia=gsap.matchMedia();
+  motionMedia.add('(prefers-reduced-motion: no-preference)',function(){
+    var page=document.querySelector('.page.active');
+    function reveal(selector,y){
+      var els=page.querySelectorAll(selector);
+      if(!els.length)return;
+      gsap.set(els,{opacity:0,y:y});
+      ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.08,overwrite:true,clearProps:'opacity,transform'});}});
+    }
+    reveal('.label, .section h2, .svc-stack h2, .footer-cta h2, .footer-cta p, .footer-cta-btns, .about-section .narrow > *',24);
+    reveal('.stat-item, .pick, .client-card, .stat-row, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item',32);
+    page.querySelectorAll('.icon').forEach(function(icon){
+      gsap.from(icon.querySelectorAll('[pathLength]'),{strokeDashoffset:1,duration:1,ease:'power2.inOut',stagger:.12,scrollTrigger:{trigger:icon,start:'top 85%',once:true}});
+    });
+  });
+}
 
 // FORM
 function handleSubmit(e){e.preventDefault();document.getElementById('contact-form').style.display='none';document.getElementById('form-success').style.display='block';}
 
-document.addEventListener('DOMContentLoaded',initFadeUps);
+document.addEventListener('DOMContentLoaded',initMotion);
+window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.refresh();});
