@@ -55,14 +55,18 @@ function handleSubmit(e){
   var f=e.target,v=function(n){return f.elements[n].value.trim();};
   var note=document.getElementById('form-note');
   if(FORM_ENDPOINT){
-    var btn=f.querySelector('button[type=submit]');btn.disabled=true;note.textContent='Sending...';
+    var card=f.closest('.contact-form-card'),btn=f.querySelector('button[type=submit]'),label=btn.querySelector('.btn-label');
+    btn.disabled=true;card.classList.add('is-sending');label.textContent='Sending';
+    note.textContent='';note.classList.remove('is-error');
     var data=new URLSearchParams();
     ['first-name','last-name','email','organization','service','message','website'].forEach(function(n){data.append(n,v(n));});
+    var settle=function(){card.classList.remove('is-sending');btn.disabled=false;label.textContent='Send message';};
+    var wait=new Promise(function(r){setTimeout(r,800);}); // keep the sending state visible long enough to read
     // no-cors: Google gives no readable reply, so success means the request left the browser without a network error
-    fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:data}).then(function(){
-      f.reset();btn.disabled=false;note.textContent='Thank you. Your message has been sent and we will reply within 24 hours.';
+    Promise.all([fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:data}),wait]).then(function(){
+      settle();f.reset();card.classList.add('is-sent');document.getElementById('form-success').focus({preventScroll:true});
     }).catch(function(){
-      btn.disabled=false;note.textContent='Sorry, that did not send. Please email hello@exinstudio.com directly.';
+      settle();note.classList.add('is-error');note.textContent='Sorry, that did not send. Your message is still here. Please try again or email hello@exinstudio.com.';
     });
     return;
   }
@@ -71,6 +75,8 @@ function handleSubmit(e){
   window.location.href='mailto:hello@exinstudio.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   document.getElementById('form-note').textContent='Your email app should now show a draft. It is not sent until you press Send there. If nothing opened, email hello@exinstudio.com directly.';
 }
+
+function resetForm(){document.querySelector('.contact-form-card').classList.remove('is-sent');document.getElementById('first-name').focus();}
 
 document.addEventListener('DOMContentLoaded',initMotion);
 window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.refresh();});

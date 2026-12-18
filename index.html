@@ -612,6 +612,7 @@
       </div>
       <div class="contact-form-card">
         <div class="form-title">Send us a message</div>
+        <div class="form-stack">
         <form id="contact-form" onsubmit="handleSubmit(event)">
           <div class="form-row">
             <div class="form-group"><label for="first-name">First name</label><input id="first-name" name="first-name" type="text" placeholder="Sarah" required></div>
@@ -622,8 +623,15 @@
           <div class="form-group"><label for="service">What do you need?</label><select id="service" name="service"><option value="">Select a service...</option><option>Presentation Design</option><option>E-Learning / Training Materials</option><option>Annual / Impact Report</option><option>Editorial Design</option><option>Slide Templates &amp; Standards</option><option>Ongoing Design Partnership</option><option>Something else</option></select></div>
           <div class="form-group"><label for="message">Tell us about your project</label><textarea id="message" name="message" placeholder="Describe your content, timeline, volume, and any specific requirements..."></textarea></div>
           <div style="position:absolute;left:-9999px;" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send message<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;"><span class="btn-spinner" aria-hidden="true"></span><span class="btn-label">Send message</span><svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </form>
+        <div class="form-success" id="form-success" tabindex="-1" role="status">
+          <svg class="tick" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle class="tick-ring" cx="28" cy="28" r="26" pathLength="1"/><path class="tick-mark" d="M17 29l8 8 14-17" pathLength="1"/></svg>
+          <div class="form-title">Message sent</div>
+          <p>Thank you. We will reply within 24 hours.</p>
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">Send another message</button>
+        </div>
+        </div>
         <p id="form-note" role="status">We reply within 24 hours. Prefer email? Write to hello@exinstudio.com.</p>
       </div>
     </div>

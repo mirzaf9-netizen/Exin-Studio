@@ -304,6 +304,30 @@ a:hover>.shot img{transform:scale(1.04);}
 .footer-cta{position:relative;}
 .footer-cta::before{content:'';position:absolute;left:0;right:0;top:-1px;height:4px;background:var(--gradient);}
 #form-note{margin-top:16px;font-size:0.875rem;}
+#form-note.is-error{color:#B3261E;}
+
+/* FORM STATES: sending greys the form and shows a spinner; sent swaps in a drawn tick. Only opacity and transform animate. */
+.form-stack{display:grid;}
+.form-stack>*{grid-area:1/1;}
+#contact-form{transition:opacity .25s ease-out,filter .25s ease-out,visibility 0s;}
+.is-sending #contact-form{opacity:.5;filter:grayscale(1);pointer-events:none;}
+.btn-spinner{display:none;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;}
+.is-sending .btn-spinner{display:inline-block;}
+.is-sending .btn-arrow{display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.is-sent #contact-form{opacity:0;visibility:hidden;transition:opacity .25s ease-out,visibility 0s .25s;}
+.is-sent #form-note{display:none;}
+.form-success{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s ease-out,transform .35s ease-out,visibility 0s .35s;}
+.form-success .form-title{margin:0;}
+.form-success p{color:var(--text-secondary);}
+.form-success .btn{margin-top:12px;}
+.is-sent .form-success{opacity:1;visibility:visible;transform:none;transition-delay:.2s,.2s,0s;}
+.tick{width:64px;height:64px;margin-bottom:8px;color:#2E7D4F;}
+.tick circle,.tick path{stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.is-sent .tick-ring{animation:draw .5s ease-out .3s forwards;}
+.is-sent .tick-mark{animation:draw .35s ease-out .75s forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+@media(prefers-reduced-motion:reduce){.tick circle,.tick path{stroke-dashoffset:0;animation:none!important;}.btn-spinner{animation-duration:2s;}}
 
 /* WHO WE WORK WITH: one centred column */
 .who-col{max-width:1024px;margin:0 auto;padding:0 32px;}
