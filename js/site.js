@@ -105,3 +105,62 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
   reduce.addEventListener('change',play);
   play();
 })();
+
+// HOME REDESIGN: headline reveal, card-stack tilt, count-up stats, before/after slider, work cursor, sticky CTA
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // 1. headline: wrap each word so it can rise into view
+  var h1=document.querySelector('.kinetic');
+  if(h1&&!h1.dataset.split){
+    h1.dataset.split='1';var i=0,frag=document.createDocumentFragment();
+    function word(node){var w=document.createElement('span');w.className='w';var s=document.createElement('span');s.style.setProperty('--i',i++);s.appendChild(node);w.appendChild(s);frag.appendChild(w);frag.appendChild(document.createTextNode(' '));}
+    Array.prototype.slice.call(h1.childNodes).forEach(function(n){
+      if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(function(t){word(document.createTextNode(t));});}
+      else{word(n);}
+    });
+    h1.textContent='';h1.appendChild(frag);
+  }
+  // 2. card stack follows the pointer (mouse only)
+  var stack=document.getElementById('stack');
+  if(stack&&!reduce.matches){
+    stack.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      var r=stack.getBoundingClientRect();
+      stack.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);
+      stack.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2);
+    });
+    stack.addEventListener('pointerleave',function(){stack.style.setProperty('--mx',0);stack.style.setProperty('--my',0);});
+  }
+  // 3. stats count up once when they scroll into view
+  var nums=document.querySelectorAll('.stat-num');
+  if(nums.length&&'IntersectionObserver' in window&&!reduce.matches){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){
+      if(!en.isIntersecting)return;io.unobserve(en.target);
+      var el=en.target,m=el.textContent.trim().match(/^(\d+)(.*)$/);if(!m)return;
+      var to=+m[1],suffix=m[2],t0=null;
+      (function step(t){t0=t0||t;var p=Math.min((t-t0)/1200,1),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e)+suffix;if(p<1)requestAnimationFrame(step);})(performance.now());
+    });},{threshold:.6});
+    nums.forEach(function(n){io.observe(n);});
+  }
+  // 4. before/after slider (native range input: pointer, touch and keyboard)
+  var cmp=document.getElementById('cmp');
+  if(cmp){var rng=cmp.querySelector('.cmp-range');rng.addEventListener('input',function(){cmp.style.setProperty('--p',rng.value+'%');});}
+  // 5. "View" cursor over selected work (mouse devices only)
+  if(window.matchMedia('(hover:hover)').matches&&!reduce.matches){
+    var cur=document.createElement('div');cur.className='view-cursor';cur.setAttribute('aria-hidden','true');cur.textContent='View';document.body.appendChild(cur);
+    document.addEventListener('pointermove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+    document.querySelectorAll('.pick').forEach(function(p){p.addEventListener('pointerenter',function(){cur.classList.add('on');});p.addEventListener('pointerleave',function(){cur.classList.remove('on');});});
+  }
+  // 6. sticky CTA: home page only, after the hero, hidden once the closing CTA is near
+  var stk=document.getElementById('stk');
+  if(stk){
+    var link=stk.querySelector('a');
+    function sync(){
+      var home=document.getElementById('page-home').classList.contains('active');
+      var end=document.querySelector('.footer-cta-deck');
+      var show=home&&window.scrollY>700&&end&&window.scrollY<end.offsetTop-window.innerHeight;
+      stk.classList.toggle('on',!!show);stk.setAttribute('aria-hidden',show?'false':'true');link.tabIndex=show?0:-1;
+    }
+    window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);
+  }
+})();
