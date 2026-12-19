@@ -142,16 +142,13 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
     });},{threshold:.6});
     nums.forEach(function(n){io.observe(n);});
   }
-  // 4. before/after slider (native range input: pointer, touch and keyboard)
-  var cmp=document.getElementById('cmp');
-  if(cmp){var rng=cmp.querySelector('.cmp-range');rng.addEventListener('input',function(){cmp.style.setProperty('--p',rng.value+'%');});}
-  // 5. "View" cursor over selected work (mouse devices only)
+  // 4. "View" cursor over selected work (mouse devices only)
   if(window.matchMedia('(hover:hover)').matches&&!reduce.matches){
     var cur=document.createElement('div');cur.className='view-cursor';cur.setAttribute('aria-hidden','true');cur.textContent='View';document.body.appendChild(cur);
     document.addEventListener('pointermove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
     document.querySelectorAll('.pick').forEach(function(p){p.addEventListener('pointerenter',function(){cur.classList.add('on');});p.addEventListener('pointerleave',function(){cur.classList.remove('on');});});
   }
-  // 6. sticky CTA: home page only, after the hero, hidden once the closing CTA is near
+  // 5. sticky CTA: home page only, after the hero, hidden once the closing CTA is near
   var stk=document.getElementById('stk');
   if(stk){
     var link=stk.querySelector('a');
