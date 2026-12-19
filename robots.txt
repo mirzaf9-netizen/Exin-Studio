@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://exinstudio.com/sitemap.xml
+Sitemap: https://www.exinstudio.com/sitemap.xml

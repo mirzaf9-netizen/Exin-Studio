@@ -10,25 +10,28 @@ ExIn combines **Ex**trovert and **In**trovert — external forces driving intern
 
 ## Structure
 
-This is a single-file HTML site (no build step) deployed via Vercel, connected to this GitHub repo.
+Plain static HTML (no build step) deployed via Vercel, connected to this GitHub repo. `vercel.json` turns on clean URLs, so `about.html` is served at `/about` and `.html` addresses redirect there.
 
 ```
-index.html          — the entire site (all pages, styles, and JS in one file)
-logo-full.svg        — full horizontal logo lockup (mark + wordmark), for light backgrounds
-logo-mark-light.svg  — icon only, no background, for light backgrounds
-logo-mark-dark.svg   — icon only, circular badge, for dark backgrounds
-favicon.svg          — browser tab icon (based on logo-mark-dark)
-robots.txt           — search engine crawl rules
-sitemap.xml          — sitemap for search engines
+index.html                       — home page (/)
+work/index.html                  — work index (/work)
+work/<slug>.html                 — case studies (/work/<slug>)
+services/index.html              — services hub (/services)
+services/presentation-design.html, report-design.html, e-learning-design.html
+about.html, contact.html         — /about, /contact
+404.html                         — not-found page
+css/site.css, js/site.js         — shared styles and scripts
+images/og/                       — 1200x630 social preview images
+robots.txt, sitemap.xml          — search engine files (www.exinstudio.com)
 ```
 
 ## Pages
 
-The site is a single-page app — "pages" (Home, Work, Services, About, Contact) are `<div>` sections toggled via JavaScript (`showPage()`), not separate URLs. All content lives in `index.html`.
+Every page is its own file with its own title, description, canonical URL, preview image and structured data. The header, menu and footer are repeated in each file, so a change to them has to be made in every page. Old `#section` links (for example `/#services`) are sent to the matching page by `js/site.js`.
 
 ## Making changes
 
-1. Edit `index.html` directly (or use Claude Code locally).
+1. Edit the page files directly (or use Claude Code locally).
 2. Commit and push to this repo.
 3. Vercel auto-deploys within ~30 seconds — no build step required.
 

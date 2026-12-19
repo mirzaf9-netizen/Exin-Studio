@@ -1,12 +1,18 @@
 // PAGE NAV
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));window.scrollTo(0,0);setTimeout(initMotion,0);if(history.replaceState)history.replaceState(null,'','#'+n);}
-// Deep-link handling for return from case study pages
+// Each section is its own page now (/work, /services, /about, /contact).
+// showPage stays for any old inline call and simply goes to that page.
+var PAGE_URLS={home:'/',work:'/work',services:'/services',about:'/about',contact:'/contact'};
+function showPage(n){if(PAGE_URLS[n])location.href=PAGE_URLS[n];}
+// Old links like exinstudio.com/#services, or a case study's saved "goto", go to the matching page
 (function(){
-  var valid=['home','work','services','about','contact'];
-  function routeFromHash(){var h=location.hash.replace('#','');if(valid.indexOf(h)>-1)showPage(h);}
-  function routeFromSession(){var g=sessionStorage.getItem('goto');if(g&&valid.indexOf(g)>-1){sessionStorage.removeItem('goto');showPage(g);}}
-  window.addEventListener('DOMContentLoaded',function(){routeFromSession();if(!sessionStorage.getItem('goto'))routeFromHash();var cur=document.querySelector('.page.active');var n=cur?cur.id.replace('page-',''):'home';document.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));});
-  window.addEventListener('hashchange',routeFromHash);
+  var g=null;try{g=sessionStorage.getItem('goto');if(g)sessionStorage.removeItem('goto');}catch(e){}
+  function route(){
+    var h=location.hash.replace('#','')||g;g=null;
+    if(h&&h!=='home'&&PAGE_URLS[h]&&location.pathname!==PAGE_URLS[h])location.replace(PAGE_URLS[h]);
+  }
+  route();
+  window.addEventListener('hashchange',route);
+  window.addEventListener('DOMContentLoaded',function(){var cur=document.querySelector('.page.active');var n=cur?cur.id.replace('page-',''):'home';document.querySelectorAll('a[data-nav]').forEach(function(a){a.classList.toggle('active',a.dataset.nav===n);});});
 })();
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);});
 function toggleMenu(){var m=document.getElementById('mob-menu');var open=m.style.display!=='flex';m.style.display=open?'flex':'none';document.querySelector('.hamburger').setAttribute('aria-expanded',open);}
@@ -153,7 +159,7 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
   if(stk){
     var link=stk.querySelector('a');
     function sync(){
-      var home=document.getElementById('page-home').classList.contains('active');
+      var hp=document.getElementById('page-home');var home=!!hp&&hp.classList.contains('active');
       var end=document.querySelector('.footer-cta-deck');
       var show=home&&window.scrollY>700&&end&&window.scrollY<end.offsetTop-window.innerHeight;
       stk.classList.toggle('on',!!show);stk.setAttribute('aria-hidden',show?'false':'true');link.tabIndex=show?0:-1;
