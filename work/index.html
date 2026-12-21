@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<script>(function(){var t;try{t=localStorage.getItem("exin-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
+<script src="/js/theme.js" defer></script>
 <title>Presentation &amp; Report Design Portfolio | ExIn Studio</title>
 <meta name="description" content="Case studies in presentation, report and brand design, from Sydney Airport&#x27;s centenary annual report to Niti Aayog policy publications.">
 <meta name="robots" content="index, follow">
@@ -110,7 +112,7 @@
 <nav id="nav">
   <div class="container">
     <div class="nav-inner">
-      <a href="/" class="nav-logo"><img src="/logo-full.svg" alt="ExIn Studio"></a>
+      <a href="/" class="nav-logo"><img class="logo-on-dark" src="/logo-full-on-dark.svg" alt="ExIn Studio"><img class="logo-on-light" src="/logo-full.svg" alt="ExIn Studio"></a>
       <ul class="nav-links">
         <li><a href="/" data-nav="home">Home</a></li>
         <li><a href="/work" data-nav="work">Work</a></li>
@@ -119,6 +121,7 @@
       </ul>
       <div class="nav-actions">
         <a href="/contact" class="btn btn-primary nav-cta">Send us your deck <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button type="button" class="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme" hidden><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></button>
         <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mob-menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
       </div>
     </div>
