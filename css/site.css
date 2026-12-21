@@ -517,3 +517,28 @@ nav{background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(1.4);ba
 :root:not([data-theme="light"]) .card3d{box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);}
 :root:not([data-theme="light"]) .stat-num{background:linear-gradient(120deg,#F2F0EB 30%,#C4B8FF);-webkit-background-clip:text;background-clip:text;color:transparent;}
 :root:not([data-theme="light"]) nav:not(.scrolled){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;}
+
+/* HOME HERO: curved row of work images (js/tilted-hero.js), centred title above, text and buttons below */
+.hero-tilt{padding:0;}
+.tilt{--tilt-axis:53;position:relative;height:clamp(680px,100svh,900px);container-type:size;overflow:hidden;}
+.tilt-band{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease-out;}
+.tilt-band.on{opacity:1;}
+.tgh-tile{position:absolute;transform-style:preserve-3d;animation:tgh-orbit var(--dur) linear var(--delay) infinite;}
+.tgh-slice{position:absolute;top:0;overflow:hidden;background:var(--bg-soft);}
+.tgh-slice.first{border-radius:10px 0 0 10px;}
+.tgh-slice.last{border-radius:0 10px 10px 0;}
+.tgh-slice img{position:absolute;top:0;max-width:none;object-fit:cover;}
+.tilt-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding-top:128px;padding-bottom:56px;}
+.hero-tilt h1{font-size:clamp(2.4rem,4.6vw,4.25rem);line-height:1.02;letter-spacing:-0.035em;max-width:16ch;margin:0 auto;}
+.tilt-bottom .hero-sub{margin:0 auto;max-width:44ch;font-size:1.125rem;}
+.tilt-bottom .hero-actions{justify-content:center;margin-top:24px;}
+/* reduced motion: the row is laid out but holds still (beats the site-wide animation:none) */
+@media(prefers-reduced-motion:reduce){
+  .tgh-tile{animation-name:tgh-orbit!important;animation-duration:var(--dur)!important;animation-delay:var(--delay)!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;animation-play-state:paused!important;}
+}
+@media(max-width:768px){
+  .tilt{--tilt-axis:50;height:clamp(720px,100svh,860px);}
+  .tilt-content{padding-top:104px;padding-bottom:36px;}
+  .tilt-bottom .hero-sub{font-size:1rem;}
+  .tilt-bottom .hero-actions .btn{width:auto;}
+}
