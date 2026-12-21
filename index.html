@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<script>(function(){var t;try{t=localStorage.getItem("exin-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
+<script src="/js/theme.js" defer></script>
 <title>Presentation &amp; Report Design Studio | ExIn Studio</title>
 <meta name="description" content="Presentation, report and e-learning design for consulting firms, NGOs and e-learning platforms. 24-hour turnaround, unlimited revisions.">
 <meta name="robots" content="index, follow">
@@ -146,7 +148,7 @@
 <nav id="nav">
   <div class="container">
     <div class="nav-inner">
-      <a href="/" class="nav-logo"><img src="/logo-full.svg" alt="ExIn Studio"></a>
+      <a href="/" class="nav-logo"><img class="logo-on-dark" src="/logo-full-on-dark.svg" alt="ExIn Studio"><img class="logo-on-light" src="/logo-full.svg" alt="ExIn Studio"></a>
       <ul class="nav-links">
         <li><a href="/" data-nav="home">Home</a></li>
         <li><a href="/work" data-nav="work">Work</a></li>
@@ -155,6 +157,7 @@
       </ul>
       <div class="nav-actions">
         <a href="/contact" class="btn btn-primary nav-cta">Send us your deck <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button type="button" class="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme" hidden><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></button>
         <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mob-menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -173,23 +176,18 @@
 <main id="main" tabindex="-1">
 <div id="page-home" class="page active">
 
-<section class="hero">
-  <div class="container hero-split">
-    <div>
-      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>24hr average turnaround</p>
-      <h1 class="kinetic">Presentations and reports that make <span class="grad-word">complex</span> content clear</h1>
-      <p class="hero-sub">We design decks, course slides and reports for e-learning platforms, consulting firms and NGOs.</p>
-      <div class="hero-actions">
-        <a href="/contact" class="btn btn-primary">Send us your deck <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a href="/work" class="btn btn-secondary">See our work</a>
+<section class="hero hero-tilt">
+  <div class="tilt" data-tilt='[{"src":"/images/work/sydney-airport/02-mockup-1.webp","alt":"Sydney Airport annual report"},{"src":"/images/work/welton/slide-01.webp","alt":"Welton session deck"},{"src":"/images/work/globally-united/02-mockup-1.webp","alt":"Globally United strategy report"},{"src":"/images/work/octafast/02-main-banner.webp","alt":"Octafast brand identity"},{"src":"/images/work/niti-aayog/02-mockup-1.webp","alt":"Niti Aayog SDG India Index"},{"src":"/images/work/two-one-o/02-brand-moodboard.webp","alt":"Two One O brand moodboard"},{"src":"/images/work/dmi/slide-01.webp","alt":"DMI course deck"},{"src":"/images/work/sabio/02-print-materials.webp","alt":"SABIO print materials"},{"src":"/images/work/sydney-airport/03-mockup-2.webp","alt":"Sydney Airport report spread"},{"src":"/images/work/welton/slide-03.webp","alt":"Welton session deck slide"},{"src":"/images/work/octafast/07-typography.webp","alt":"Octafast typography"},{"src":"/images/work/globally-united/03-mockup-2.webp","alt":"Globally United report spread"},{"src":"/images/work/sabio/03-web-banners.webp","alt":"SABIO web banners"},{"src":"/images/work/niti-aayog/03-mockup-2.webp","alt":"Niti Aayog report spread"}]'>
+    <div class="tilt-band" aria-hidden="true"></div>
+    <div class="container tilt-content">
+      <h1 class="kinetic">Presentations and reports, <span class="grad-word">made clear</span></h1>
+      <div class="tilt-bottom">
+        <p class="hero-sub">We design decks, course slides and reports for e-learning platforms, consulting firms and NGOs.</p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">Send us your deck <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a href="/work" class="btn btn-secondary">See our work</a>
+        </div>
       </div>
-    </div>
-    <div class="stack" id="stack" role="group" aria-label="Recent projects">
-      <a class="card3d c1" href="/work/octafast"><img src="/images/work/octafast.webp" alt="Octafast food delivery brand identity"></a>
-      <a class="card3d c2" href="/work/sydney-airport"><img src="/images/work/sydney-airport.webp" alt="Sydney Airport 100 Years Annual Report"></a>
-      <a class="card3d c3" href="/work/welton"><img src="/images/work/welton.webp" alt="Social Media Marketing Trends session deck for Welton School of Marketing"></a>
-      <div class="chip chip-a" aria-hidden="true"><strong>100+</strong>reports and publications</div>
-      <div class="chip chip-b" aria-hidden="true"><strong>10k+</strong>slides delivered</div>
     </div>
   </div>
 </section>
@@ -431,6 +429,7 @@
 <div class="sticky-cta" id="stk" aria-hidden="true"><span>Deck due soon?</span><a class="btn btn-primary" href="/contact" tabindex="-1">Send it over</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="/js/tilted-hero.js" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>
