@@ -6,9 +6,9 @@
 /* THEMES: dark by default (also without JavaScript); light when the visitor picks it. Same values as css/site.css. */
 :root,[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#121115; --bg-soft:#1A191E; --bg-card:#1D1C21; --text-primary:#F2F0EB; --text-secondary:#BDBAC4; --text-muted:#9A96A1;
-  --accent:#A492FF; --accent-soft:rgba(164,146,255,0.12); --border:#2E2C34;
-  --ink:#0B0A0D; --ink-line:#2A2830; --nav-bg:rgba(18,17,21,0.85); --menu-bg:rgba(18,17,21,0.98); --slide-shadow:rgba(0,0,0,0.4);
+  --bg:#07060D; --bg-soft:#0D0B16; --bg-card:#100E1A; --text-primary:#F2F0EB; --text-secondary:#BDBAC4; --text-muted:#9A96A1;
+  --accent:#A492FF; --accent-soft:rgba(164,146,255,0.12); --border:rgba(255,255,255,0.1);
+  --ink:#040308; --ink-line:rgba(255,255,255,0.1); --nav-bg:rgba(7,6,13,0.78); --menu-bg:rgba(7,6,13,0.98); --slide-shadow:rgba(0,0,0,0.4);
 }
 [data-theme="light"]{
   color-scheme:light;
@@ -221,3 +221,14 @@ img{max-width:100%;display:block;}
 .logo-on-light{display:none!important;}
 [data-theme="light"] .logo-on-light{display:block!important;}
 [data-theme="light"] .logo-on-dark{display:none!important;}
+
+/* DARK THEME LOOK (same idea as css/site.css): brand glow and a faint grid behind the hero, glowing primary buttons */
+:root:not([data-theme="light"]) .cs-hero{isolation:isolate;}
+:root:not([data-theme="light"]) .cs-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(55% 45% at 10% 12%,rgba(91,60,245,.36),transparent 70%),radial-gradient(40% 35% at 95% 25%,rgba(155,89,245,.14),transparent 70%);}
+:root:not([data-theme="light"]) .cs-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask:radial-gradient(60% 50% at 70% 20%,#000 15%,transparent 70%);mask:radial-gradient(60% 50% at 70% 20%,#000 15%,transparent 70%);}
+:root:not([data-theme="light"]) .cs-cta{box-shadow:0 10px 30px -10px rgba(124,77,255,.75),inset 0 1px 0 rgba(255,255,255,.18);}
+:root:not([data-theme="light"]) .cs-footer-cta{background:radial-gradient(50% 80% at 50% 0%,rgba(91,60,245,.3),transparent 70%),var(--ink);}
+:root:not([data-theme="light"]) .cs-hero-media,:root:not([data-theme="light"]) .cs-chapter-media,:root:not([data-theme="light"]) .cs-interlude-media,:root:not([data-theme="light"]) .cs-next-media{box-shadow:0 0 0 1px rgba(255,255,255,.08);}

@@ -9,13 +9,13 @@
    js in each page's <head> sets data-theme="light" only when the visitor picked light. */
 :root,[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#121115;--bg-soft:#1A191E;--bg-soft-2:#222027;--bg-card:#1D1C21;
+  --bg:#07060D;--bg-soft:#0D0B16;--bg-soft-2:#14121F;--bg-card:#100E1A;
   --text-primary:#F2F0EB;--text-secondary:#BDBAC4;--text-muted:#9A96A1;
   --accent:#A492FF;--accent-dark:#C4B8FF;
-  --border:#2E2C34;--input-bg:#18171C;--input-border:#6E6A76;
-  --stack-1:#1D1C21;--stack-2:#232128;--stack-3:#29272F;
-  --band:#17142B;--band-line:#36325A;--ink:#0B0A0D;--on-ink:#F2F0EB;--ink-line:#2A2830;--frame:#2A2830;
-  --nav-bg:rgba(18,17,21,.82);--menu-bg:rgba(18,17,21,.98);
+  --border:rgba(255,255,255,.1);--input-bg:#0D0B16;--input-border:#6E6A76;
+  --stack-1:#100E1A;--stack-2:#15121F;--stack-3:#1B1826;
+  --band:#0F0B24;--band-line:#3A3366;--ink:#040308;--on-ink:#F2F0EB;--ink-line:rgba(255,255,255,.1);--frame:#1E1B2C;
+  --nav-bg:rgba(7,6,13,.78);--menu-bg:rgba(7,6,13,.98);
   --error:#FF8A80;--success:#5BD08A;--shadow:rgba(0,0,0,.6);
 }
 [data-theme="light"]{
@@ -497,3 +497,22 @@ nav{background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(1.4);ba
 .logo-on-light{display:none!important;}
 [data-theme="light"] .logo-on-light{display:block!important;}
 [data-theme="light"] .logo-on-dark{display:none!important;}
+
+/* DARK THEME LOOK: deep violet-black, soft brand glows, a faint grid behind the hero,
+   outlined glass cards and glowing primary buttons. Light theme is unchanged. */
+:root:not([data-theme="light"]) .hero,:root:not([data-theme="light"]) .page-hero{position:relative;isolation:isolate;}
+:root:not([data-theme="light"]) .hero::before,:root:not([data-theme="light"]) .page-hero::before{content:'';position:absolute;inset:-96px 0 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 55% at 12% 18%,rgba(91,60,245,.38),transparent 70%),radial-gradient(45% 40% at 4% 92%,rgba(192,132,252,.22),transparent 70%),radial-gradient(40% 45% at 88% 30%,rgba(155,89,245,.16),transparent 70%);}
+:root:not([data-theme="light"]) .hero::after,:root:not([data-theme="light"]) .page-hero::after{content:'';position:absolute;inset:-96px 0 0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask:radial-gradient(70% 70% at 70% 45%,#000 20%,transparent 75%);mask:radial-gradient(70% 70% at 70% 45%,#000 20%,transparent 75%);}
+:root:not([data-theme="light"]) .btn-primary{box-shadow:0 10px 30px -10px rgba(124,77,255,.75),inset 0 1px 0 rgba(255,255,255,.18);}
+:root:not([data-theme="light"]) .btn-primary:hover{box-shadow:0 14px 36px -10px rgba(155,89,245,.9),inset 0 1px 0 rgba(255,255,255,.18);}
+:root:not([data-theme="light"]) .btn-secondary{border-color:rgba(255,255,255,.55);}
+:root:not([data-theme="light"]) .btn-primary,:root:not([data-theme="light"]) .btn-primary:hover{background:linear-gradient(120deg,#5B3CF5,#9B59F5 60%,#B46CF5);}
+:root:not([data-theme="light"]) .client-card,:root:not([data-theme="light"]) .quote,:root:not([data-theme="light"]) .svc-face,:root:not([data-theme="light"]) .contact-form-card,:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .hero-eyebrow{border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);}
+:root:not([data-theme="light"]) .quote:nth-child(2){background:linear-gradient(160deg,rgba(91,60,245,.18),rgba(16,14,26,.9) 55%);}
+:root:not([data-theme="light"]) .pain-section{background:radial-gradient(60% 80% at 0% 0%,rgba(91,60,245,.28),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgba(192,132,252,.14),transparent 70%),var(--band);}
+:root:not([data-theme="light"]) .svc-card-stack:nth-child(4) .svc-face{background:radial-gradient(80% 120% at 100% 0%,rgba(155,89,245,.28),transparent 60%),var(--band);}
+:root:not([data-theme="light"]) .card3d{box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);}
+:root:not([data-theme="light"]) .stat-num{background:linear-gradient(120deg,#F2F0EB 30%,#C4B8FF);-webkit-background-clip:text;background-clip:text;color:transparent;}
