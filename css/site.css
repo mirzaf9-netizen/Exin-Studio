@@ -13,6 +13,7 @@
   --text-primary:#F2F0EB;--text-secondary:#BDBAC4;--text-muted:#9A96A1;
   --accent:#A492FF;--accent-dark:#C4B8FF;
   --border:#2E2C34;--input-bg:#18171C;--input-border:#6E6A76;
+  --stack-1:#1D1C21;--stack-2:#232128;--stack-3:#29272F;
   --band:#17142B;--band-line:#36325A;--ink:#0B0A0D;--on-ink:#F2F0EB;--ink-line:#2A2830;--frame:#2A2830;
   --nav-bg:rgba(18,17,21,.82);--menu-bg:rgba(18,17,21,.98);
   --error:#FF8A80;--success:#5BD08A;--shadow:rgba(0,0,0,.6);
@@ -23,6 +24,7 @@
   --text-primary:#17161A;--text-secondary:#4E4B54;--text-muted:#6F6B75;
   --accent:#5B3CF5;--accent-dark:#3D22D4;
   --border:#DEDAD1;--input-bg:#fff;--input-border:#8C8893;
+  --stack-1:#FDFCF9;--stack-2:#EFECE5;--stack-3:#E8E4DB;
   --band:#17161A;--band-line:#45434B;--ink:#17161A;--on-ink:#F7F5F0;--ink-line:#35333A;--frame:#fff;
   --nav-bg:rgba(247,245,240,.82);--menu-bg:rgba(247,245,240,.98);
   --error:#B3261E;--success:#2E7D4F;--shadow:rgba(23,22,26,.5);
@@ -130,9 +132,9 @@ nav.scrolled{border-bottom-color:var(--border);}
 /* stacking cards: each one sticks a little lower than the one before */
 .svc-card-stack{position:sticky;top:calc(96px + var(--i) * 24px);margin-bottom:32px;}
 .svc-card-stack:last-child{margin-bottom:0;}
-.svc-face{min-height:400px;padding:48px 56px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-card);transition:transform .25s ease-out,border-color .25s ease-out;}
-.svc-card-stack:nth-child(2) .svc-face{background:var(--bg-soft);}
-.svc-card-stack:nth-child(3) .svc-face{background:var(--bg-soft-2);}
+.svc-face{min-height:400px;padding:48px 56px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--stack-1);transition:transform .25s ease-out,border-color .25s ease-out;}
+.svc-card-stack:nth-child(2) .svc-face{background:var(--stack-2);}
+.svc-card-stack:nth-child(3) .svc-face{background:var(--stack-3);}
 .svc-card-stack:nth-child(3) .tags,.svc-card-stack:nth-child(3) .svc-num{color:var(--text-secondary);}
 .svc-card-stack:nth-child(4) .svc-face{background:var(--band);border-color:var(--band-line);color:var(--on-ink);}
 .svc-card-stack:nth-child(4) p,.svc-card-stack:nth-child(4) .tags,.svc-card-stack:nth-child(4) .svc-num{color:#B9B6C0;}
