@@ -9,7 +9,7 @@
   var images;try{images=JSON.parse(root.getAttribute('data-tilt'));}catch(e){return;}
   if(!images.length||!window.ResizeObserver||!(window.CSS&&CSS.supports&&CSS.supports('width','1cqw')))return;
   var SLICES=16,CAMERA=1.6,MAX_WIDTH=55;
-  var speed=4,tileHeight=26,aspect=16/9,gap=6,curve=80,fade=10;
+  var speed=4,tileHeight=25,aspect=16/9,gap=6,curve=80,fade=16;
   var bend=Math.min(85,Math.max(5,curve))*Math.PI/180;
   function arc(b){return (CAMERA-1+Math.cos(b))/(2*CAMERA*Math.sin(b));}
   function round(n){return +n.toFixed(4);}
