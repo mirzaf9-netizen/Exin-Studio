@@ -59,8 +59,12 @@
   draw();
   // closed: any click opens it (a card click opens the curtain, not the link).
   // open: a click on empty space closes it; cards, buttons and the headline work as normal.
+  // the state is read at pointerdown, because pressing a card focuses its link before the click lands
+  var closedAtDown=null,pointerFocus=false;
+  stage.addEventListener('pointerdown',function(){closedAtDown=prog.t<=0.5;pointerFocus=true;setTimeout(function(){pointerFocus=false;},600);});
   stage.addEventListener('click',function(e){
-    if(prog.t<=0.5){e.preventDefault();open(1);return;}
+    var closed=closedAtDown===null?prog.t<=0.5:closedAtDown;closedAtDown=null;
+    if(closed){e.preventDefault();open(1);return;}
     if(e.target.closest('a,button,.ct-text'))return;
     open(0);
   });
@@ -72,7 +76,7 @@
     }
   },{passive:false});
   // keyboard: tabbing into the hero opens it so the headline and links can be seen
-  stage.addEventListener('focusin',function(){if(prog.t<1)open(1);});
+  stage.addEventListener('focusin',function(){if(!pointerFocus&&prog.t<1)open(1);});
   if(!reduce&&window.matchMedia('(hover:hover)').matches){
     stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();px.t=((e.clientX-r.left)/r.width-.5)*2;py.t=((e.clientY-r.top)/r.height-.5)*2;kick();});
     stage.addEventListener('pointerleave',function(){px.t=0;py.t=0;kick();});
