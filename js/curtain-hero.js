@@ -7,6 +7,7 @@
   var stage=document.querySelector('[data-curtain]');if(!stage)return;
   var cards=[].slice.call(stage.querySelectorAll('.ct-card'));
   var text=stage.querySelector('.ct-text'),pill=stage.querySelector('.ct-pill'),wasOpen=null;
+  var verb=window.matchMedia('(hover:none)').matches?'Tap':'Click';
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var total=cards.length,half=total/2;
   var W=0,H=0,mobile=false;
@@ -40,7 +41,7 @@
     });
     var to=pw(p,[.3,.8],[0,1]),ty2=pw(p,[.25,.85],[30,0]);
     text.style.opacity=to.toFixed(3);text.style.transform='translateY('+ty2.toFixed(1)+'px)';
-    var isOpen=p>0.65;if(isOpen!==wasOpen){wasOpen=isOpen;stage.classList.toggle('is-open',isOpen);if(pill)pill.textContent=isOpen?'Click the background to close the curtain':'Click or scroll to open';}
+    var isOpen=p>0.65;if(isOpen!==wasOpen){wasOpen=isOpen;stage.classList.toggle('is-open',isOpen);if(pill)pill.textContent=isOpen?verb+' the background to close the curtain':verb+' or scroll to open';}
     stage.style.setProperty('--ct-line',pw(p,[.35,.85],[0,1]).toFixed(3));
   }
   function tick(now){
