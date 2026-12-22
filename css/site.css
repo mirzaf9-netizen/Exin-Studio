@@ -538,6 +538,10 @@ nav{background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(1.4);ba
 .is-open .ct-card:hover{z-index:50!important;}
 .is-open .ct-card:hover .ct-inner,.is-open .ct-card:focus-visible .ct-inner{transform:rotate(calc(-1 * var(--rot,0deg))) scale(1.16);box-shadow:0 30px 60px -18px rgba(0,0,0,.6),0 0 0 1px var(--accent);}
 .ct-card:hover img{transform:scale(1.08);}
+.ct-pill{position:absolute;bottom:20px;left:50%;z-index:30;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border);border-radius:99px;background:var(--nav-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:0.75rem;color:var(--text-muted);white-space:nowrap;pointer-events:none;}
+.ct-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:#E0A63A;transition:background-color .3s;}
+.is-open .ct-pill::before{background:#3DBE84;}
+html:not(.js) .ct-pill{display:none;}
 /* without JavaScript: no cards, headline shown as normal */
 html:not(.js) .ct-cards{display:none;}
 @media(max-width:768px){

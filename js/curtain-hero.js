@@ -6,7 +6,7 @@
 (function(){
   var stage=document.querySelector('[data-curtain]');if(!stage)return;
   var cards=[].slice.call(stage.querySelectorAll('.ct-card'));
-  var text=stage.querySelector('.ct-text');
+  var text=stage.querySelector('.ct-text'),pill=stage.querySelector('.ct-pill'),wasOpen=null;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var total=cards.length,half=total/2;
   var W=0,H=0,mobile=false;
@@ -40,7 +40,7 @@
     });
     var to=pw(p,[.3,.8],[0,1]),ty2=pw(p,[.25,.85],[30,0]);
     text.style.opacity=to.toFixed(3);text.style.transform='translateY('+ty2.toFixed(1)+'px)';
-    stage.classList.toggle('is-open',p>0.65);
+    var isOpen=p>0.65;if(isOpen!==wasOpen){wasOpen=isOpen;stage.classList.toggle('is-open',isOpen);if(pill)pill.textContent=isOpen?'Click the background to close the curtain':'Click or scroll to open';}
     stage.style.setProperty('--ct-line',pw(p,[.35,.85],[0,1]).toFixed(3));
   }
   function tick(now){
@@ -56,7 +56,7 @@
   // closed on first paint, then the curtain parts
   draw();setTimeout(function(){open(1);},reduce?0:350);
   // click on empty space toggles; a click on a card follows its link
-  stage.addEventListener('click',function(e){if(e.target.closest('a,button'))return;open(prog.t>0.5?0:1);});
+  stage.addEventListener('click',function(e){if(e.target.closest('a,button,.ct-text'))return;open(prog.t>0.5?0:1);});
   // scrolling down over a closed curtain opens it before the page moves on
   stage.addEventListener('wheel',function(e){
     if(e.deltaY>0&&prog.t<1){e.preventDefault();prog.t=clamp(prog.t+e.deltaY*0.002);if(reduce)prog.v=prog.t;kick();}
