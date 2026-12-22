@@ -1,6 +1,7 @@
 // HOME HERO: "curtain split". Eight landscape work cards start stacked in the middle, then part
-// into two curved wings on load, revealing the headline. Click empty space to close or reopen,
+// into two curved wings when the visitor clicks or scrolls, revealing the headline. Click empty space to close or reopen,
 // scroll down over a closed curtain to open it, and the wings drift with the pointer.
+// Starts closed, like the original component.
 // Plain-JS port of the Curtain Split Hero component Farman sent (React + framer-motion originally);
 // the springs below stand in for framer-motion's useSpring.
 (function(){
@@ -54,14 +55,24 @@
   function open(v){prog.t=v;if(reduce){prog.v=v;prog.vel=0;}kick();}
   size();new ResizeObserver(function(){size();kick();}).observe(stage);
   stage.classList.add('ct-ready');
-  // closed on first paint, then the curtain parts
-  draw();setTimeout(function(){open(1);},reduce?0:350);
-  // click on empty space toggles; a click on a card follows its link
-  stage.addEventListener('click',function(e){if(e.target.closest('a,button,.ct-text'))return;open(prog.t>0.5?0:1);});
-  // scrolling down over a closed curtain opens it before the page moves on
+  // starts closed; it opens only when the visitor clicks, scrolls, or tabs into it
+  draw();
+  // closed: any click opens it (a card click opens the curtain, not the link).
+  // open: a click on empty space closes it; cards, buttons and the headline work as normal.
+  stage.addEventListener('click',function(e){
+    if(prog.t<=0.5){e.preventDefault();open(1);return;}
+    if(e.target.closest('a,button,.ct-text'))return;
+    open(0);
+  });
+  // scroll down over the hero opens it before the page moves on; scroll up at the very top closes it
   stage.addEventListener('wheel',function(e){
-    if(e.deltaY>0&&prog.t<1){e.preventDefault();prog.t=clamp(prog.t+e.deltaY*0.002);if(reduce)prog.v=prog.t;kick();}
+    var down=e.deltaY>0;
+    if((down&&prog.t<1)||(!down&&prog.t>0&&window.scrollY<=0)){
+      e.preventDefault();prog.t=clamp(prog.t+e.deltaY*0.002);if(reduce)prog.v=prog.t;kick();
+    }
   },{passive:false});
+  // keyboard: tabbing into the hero opens it so the headline and links can be seen
+  stage.addEventListener('focusin',function(){if(prog.t<1)open(1);});
   if(!reduce&&window.matchMedia('(hover:hover)').matches){
     stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();px.t=((e.clientX-r.left)/r.width-.5)*2;py.t=((e.clientY-r.top)/r.height-.5)*2;kick();});
     stage.addEventListener('pointerleave',function(){px.t=0;py.t=0;kick();});

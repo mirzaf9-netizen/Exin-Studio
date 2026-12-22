@@ -530,6 +530,7 @@ nav{background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(1.4);ba
 .ct-line{display:block;width:64px;height:1px;margin:24px 0 4px;background:var(--accent);transform:scaleX(var(--ct-line,1));}
 .ct-text .hero-sub{margin:16px auto 0;max-width:40ch;font-size:1.0625rem;}
 .ct-text .hero-actions{justify-content:center;margin-top:28px;}
+.ct-ready:not(.is-open) .ct-text{pointer-events:none;}
 .ct-cards{position:absolute;inset:0;z-index:10;pointer-events:none;}
 .ct-card{position:absolute;left:50%;top:50%;width:var(--ct-w,200px);height:var(--ct-h,125px);pointer-events:auto;will-change:transform;transform:translate(-50%,-50%);visibility:hidden;}
 .ct-ready .ct-card{visibility:visible;}
