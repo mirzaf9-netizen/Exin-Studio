@@ -562,7 +562,8 @@ html:not(.js) .ct-cards{display:none;}
    ===================================================================== */
 .x-head{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-bottom:56px;}
 .x-head h2{max-width:18ch;}
-.x-head .more{flex:none;margin:0 0 6px;}
+.x-head .more{flex:none;margin:0 0 6px;white-space:nowrap;}
+.x-head .more svg{width:16px;height:16px;transition:transform .6s cubic-bezier(.22,.61,.36,1);}
 .x-lede{max-width:42ch;margin:0 0 6px;font-size:1.0625rem;}
 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:var(--accent);}
 
@@ -663,3 +664,8 @@ html:not(.js) .ct-cards{display:none;}
   .x-names-track span:nth-child(n+10){display:none;}
   .x-shot img,.x-row-title,.x-row-go,.x-peek{transition:none;}
 }
+.footer-privacy{margin-left:12px;text-decoration:underline;text-underline-offset:3px;}
+#page-privacy .narrow{row-gap:36px;}
+#page-privacy .narrow h2{font-size:1.5rem;}
+#page-privacy .narrow p{margin-top:0;}
+#page-privacy .narrow a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
