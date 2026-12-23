@@ -681,3 +681,13 @@ html:not(.js) .ct-cards{display:none;}
 .work-grid .work-card{transition:opacity .8s ease;}
 @media(max-width:720px){.work-grid.is-filtered .work-card{grid-column:1 / -1;}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+/* SERVICE PAGES: three real pages or slides under the title */
+.svc-strip{padding:0 0 96px;}
+.svc-strip-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;align-items:end;}
+.svc-strip figure{overflow:hidden;border-radius:12px;background:var(--bg-soft);box-shadow:0 30px 60px -30px var(--shadow);}
+.svc-strip figure:nth-child(2){transform:translateY(-28px);}
+.svc-strip img{width:100%;height:auto;}
+:root:not([data-theme="light"]) .svc-strip figure{box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);}
+@media(max-width:720px){.svc-strip-row{grid-template-columns:1fr 1fr;}.svc-strip figure:first-child{grid-column:1/-1;}.svc-strip figure:nth-child(2){transform:none;}.svc-strip{padding-bottom:64px;}}
+.svc-strip--report .svc-strip-row{grid-template-columns:2fr 1fr 1fr;}
+@media(max-width:720px){.svc-strip--report .svc-strip-row{grid-template-columns:1fr 1fr;}}
