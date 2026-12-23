@@ -35,10 +35,13 @@ function initMotion(){
       var els=page.querySelectorAll(selector);
       if(!els.length)return;
       gsap.set(els,{opacity:0,y:y});
-      ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.08,overwrite:true,clearProps:'opacity,transform'});}});
+      ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:1.2,ease:'power2.out',stagger:.14,overwrite:true,clearProps:'opacity,transform'});}});
     }
     reveal('.label, .section h2, .svc-stack h2, .footer-cta h2, .footer-cta p, .footer-cta-btns, .about-section .narrow > *',24);
-    reveal('.stat-item, .pick, .client-card, .how-step, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item',32);
+    reveal('.stat-item, .pick, .client-card, .how-step, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item, .x-card, .x-stats li, .x-rows li, .x-steps li, .x-who li, .x-lede',28);
+    // the process line fills in step with the scroll, slowly
+    var steps=page.querySelector('.x-steps');
+    if(steps)gsap.fromTo(steps,{'--prog':0},{'--prog':1,ease:'none',scrollTrigger:{trigger:steps,start:'top 85%',end:'bottom 55%',scrub:1.2}});
     var line=page.querySelector('.how-line');
     if(line)gsap.from(line,{scaleX:0,duration:.9,ease:'power2.inOut',clearProps:'transform',scrollTrigger:{trigger:line,start:'top 85%',once:true}});
     page.querySelectorAll('.svc-face').forEach(function(face){
@@ -166,4 +169,17 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
     }
     window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);
   }
+})();
+
+// SERVICE ROWS: a work preview follows the pointer over each row (mouse only, no reduced motion)
+(function(){
+  var list=document.querySelector('.x-rows'),peek=document.querySelector('.x-peek');
+  if(!list||!peek||!window.matchMedia('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var img=peek.querySelector('img'),box=list.parentElement,x=0,y=0,tx=0,ty=0,raf=0;
+  function loop(){x+=(tx-x)*0.12;y+=(ty-y)*0.12;peek.style.left=x+'px';peek.style.top=y+'px';raf=(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0;}
+  list.querySelectorAll('.x-row').forEach(function(row){
+    row.addEventListener('pointerenter',function(e){if(img.getAttribute('src')!==row.dataset.img)img.src=row.dataset.img;peek.classList.add('on');});
+    row.addEventListener('pointerleave',function(){peek.classList.remove('on');});
+  });
+  box.addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();tx=e.clientX-r.left+170;ty=e.clientY-r.top;if(!peek.classList.contains('on')){x=tx;y=ty;}if(!raf)raf=requestAnimationFrame(loop);});
 })();
