@@ -183,3 +183,18 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
   });
   box.addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();tx=e.clientX-r.left+170;ty=e.clientY-r.top;if(!peek.classList.contains('on')){x=tx;y=ty;}if(!raf)raf=requestAnimationFrame(loop);});
 })();
+
+// WORK FILTER: shows one kind of project at a time; without JS every project shows
+(function(){
+  var bar=document.querySelector('.work-filter'),grid=document.querySelector('.work-grid');
+  if(!bar||!grid)return;bar.hidden=false;
+  var cards=grid.querySelectorAll('.work-card'),fade=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var f=b.dataset.f;
+    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    grid.classList.toggle('is-filtered',f!=='all');
+    cards.forEach(function(c){var show=f==='all'||c.dataset.cat===f;c.classList.toggle('is-out',!show);
+      if(show&&fade){c.style.opacity=0;requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.opacity='';});});}});
+    if(window.ScrollTrigger)ScrollTrigger.refresh();
+  });
+})();
