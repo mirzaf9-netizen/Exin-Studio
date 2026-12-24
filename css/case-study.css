@@ -241,3 +241,7 @@ img{max-width:100%;display:block;}
 .cs-brief p{font-size:1.02rem;line-height:1.6;color:var(--text-primary);}
 @media(max-width:800px){.cs-brief{grid-template-columns:minmax(0,1fr);margin-top:40px;}}
 @media print{.fade-up{opacity:1!important;transform:none!important;}}
+/* Dec 24: small labels became real side headings */
+.cs-side-h{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:var(--text-primary);margin:0;text-wrap:balance;}
+.cs-section-grid .cs-side-h{position:sticky;top:120px;}
+.cs-chapter-head .copy>p:first-child,.cs-carousel-head .carousel-copy>p:first-child{margin-top:0;}

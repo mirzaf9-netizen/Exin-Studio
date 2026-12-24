@@ -18,4 +18,10 @@
   <url><loc>https://www.exinstudio.com/about</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.exinstudio.com/contact</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.exinstudio.com/privacy</loc><lastmod>2026-12-23</lastmod></url>
+  <url>
+    <loc>https://www.exinstudio.com/careers</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

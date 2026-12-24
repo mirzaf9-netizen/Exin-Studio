@@ -202,3 +202,47 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
     if(window.ScrollTrigger)ScrollTrigger.refresh();
   });
 })();
+
+// CAREERS FORM: sends to the same Google Apps Script as the contact form.
+// The summary fields (first-name, email, service, message) keep it readable by the older script too;
+// the updated script (google-apps-script/contact-form.gs) also files it under Applications and saves the CV to Drive.
+(function(){
+  var f=document.getElementById('career-form');if(!f)return;
+  var file=f.elements['cv'],name=document.getElementById('c-cv-name'),MAX=5*1024*1024;
+  file.addEventListener('change',function(){var x=file.files[0];name.textContent=x?x.name+' ('+Math.max(1,Math.round(x.size/1024))+' KB)':'PDF or Word, up to 5 MB';});
+  window.handleApply=function(e){
+    e.preventDefault();
+    var note=document.getElementById('form-note'),v=function(n){var el=f.elements[n];return el&&el.value?el.value.trim():'';};
+    note.classList.remove('is-error');
+    var bad=null;
+    ['name','email','country','role','portfolio','availability','start','experience'].some(function(n){var el=f.elements[n];if(!el.value.trim()||!el.checkValidity()){bad=el;return true;}});
+    var cv=file.files[0];
+    if(!bad&&!cv&&!v('cv-link'))bad=f.elements['cv-link'];
+    if(!bad&&f.elements['cv-link'].value&&!f.elements['cv-link'].checkValidity())bad=f.elements['cv-link'];
+    if(!bad&&cv&&(cv.size>MAX||!/\.(pdf|docx?)$/i.test(cv.name)))bad=file;
+    if(bad){
+      note.classList.add('is-error');
+      note.textContent=bad===file?'Please upload a PDF or Word file of 5 MB or less, or paste a link to your CV.':bad===f.elements['cv-link']&&!cv?'Please upload your CV or paste a link to it.':'Please fill in '+(document.querySelector('label[for="'+bad.id+'"]')||{textContent:'this field'}).textContent.replace(/\(optional\)/,'').trim().toLowerCase()+' with a valid entry.';
+      bad.focus();return;
+    }
+    var card=f.closest('.contact-form-card'),btn=f.querySelector('button[type=submit]'),label=btn.querySelector('.btn-label');
+    btn.disabled=true;card.classList.add('is-sending');label.textContent='Sending';
+    var tools=Array.prototype.filter.call(f.querySelectorAll('input[name=tools]'),function(c){return c.checked;}).map(function(c){return c.value;}).join(', ');
+    var fields={name:v('name'),email:v('email'),country:v('country'),role:v('role'),portfolio:v('portfolio'),'cv-link':v('cv-link'),availability:v('availability'),start:v('start'),experience:v('experience'),rate:v('rate'),tools:tools,profile:v('profile'),note:v('note')};
+    var summary=['Careers application','Role: '+fields.role,'Country and time zone: '+fields.country,'Portfolio: '+fields.portfolio,'CV: '+(cv?'file attached ('+cv.name+')':'')+(fields['cv-link']?(cv?', link ':'')+fields['cv-link']:''),'Availability: '+fields.availability,'Can start: '+fields.start,'Experience: '+fields.experience,'Rate: '+(fields.rate||'-'),'Tools: '+(tools||'-'),'LinkedIn or website: '+(fields.profile||'-'),'',fields.note].join('\n');
+    var data=new URLSearchParams();
+    data.append('form','career');
+    Object.keys(fields).forEach(function(k){data.append(k,fields[k]);});
+    data.append('first-name',fields.name);data.append('last-name','');data.append('organization','Careers application');data.append('service',fields.role);data.append('message',summary);data.append('website',v('website'));
+    var settle=function(){card.classList.remove('is-sending');btn.disabled=false;label.textContent='Send application';};
+    var read=cv?new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]);};r.onerror=rej;r.readAsDataURL(cv);}):Promise.resolve(null);
+    read.then(function(b64){
+      if(b64){data.append('cv-name',cv.name);data.append('cv-type',cv.type||'application/octet-stream');data.append('cv-data',b64);}
+      return Promise.all([fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:data}),new Promise(function(r){setTimeout(r,800);})]);
+    }).then(function(){
+      settle();f.reset();name.textContent='PDF or Word, up to 5 MB';card.classList.add('is-sent');document.getElementById('form-success').focus({preventScroll:true});
+    }).catch(function(){
+      settle();note.classList.add('is-error');note.textContent='Sorry, that did not send. Your answers are still here. Please try again, or email your portfolio and CV to hello@exinstudio.com.';
+    });
+  };
+})();
