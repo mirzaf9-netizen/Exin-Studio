@@ -32,13 +32,16 @@ function initMotion(){
   motionMedia.add('(prefers-reduced-motion: no-preference)',function(){
     var page=document.querySelector('.page.active');
     function reveal(selector,y){
-      var els=page.querySelectorAll(selector);
+      var vh=window.innerHeight,els=Array.prototype.filter.call(page.querySelectorAll(selector),function(el){return el.getBoundingClientRect().top>vh*0.9;});
       if(!els.length)return;
       gsap.set(els,{opacity:0,y:y});
-      ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.08,overwrite:true,clearProps:'opacity,transform'});}});
+      ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:1.2,ease:'power2.out',stagger:.14,overwrite:true,clearProps:'opacity,transform'});}});
     }
     reveal('.label, .section h2, .svc-stack h2, .footer-cta h2, .footer-cta p, .footer-cta-btns, .about-section .narrow > *',24);
-    reveal('.stat-item, .pick, .client-card, .how-step, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item',32);
+    reveal('.stat-item, .pick, .client-card, .how-step, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item, .x-card, .x-stats li, .x-rows li, .x-steps li, .x-who li, .x-lede',28);
+    // the process line fills in step with the scroll, slowly
+    var steps=page.querySelector('.x-steps');
+    if(steps)gsap.fromTo(steps,{'--prog':0},{'--prog':1,ease:'none',scrollTrigger:{trigger:steps,start:'top 85%',end:'bottom 55%',scrub:1.2}});
     var line=page.querySelector('.how-line');
     if(line)gsap.from(line,{scaleX:0,duration:.9,ease:'power2.inOut',clearProps:'transform',scrollTrigger:{trigger:line,start:'top 85%',once:true}});
     page.querySelectorAll('.svc-face').forEach(function(face){
@@ -144,7 +147,7 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
       if(!en.isIntersecting)return;io.unobserve(en.target);
       var el=en.target,m=el.textContent.trim().match(/^(\d+)(.*)$/);if(!m)return;
       var to=+m[1],suffix=m[2],t0=null;
-      (function step(t){t0=t0||t;var p=Math.min((t-t0)/1200,1),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e)+suffix;if(p<1)requestAnimationFrame(step);})(performance.now());
+      requestAnimationFrame(function step(t){if(t0===null)t0=t;var p=Math.max(0,Math.min((t-t0)/1600,1)),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e)+suffix;if(p<1)requestAnimationFrame(step);else el.textContent=to+suffix;});
     });},{threshold:.6});
     nums.forEach(function(n){io.observe(n);});
   }
@@ -161,9 +164,85 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
     function sync(){
       var hp=document.getElementById('page-home');var home=!!hp&&hp.classList.contains('active');
       var end=document.querySelector('.footer-cta-deck');
-      var show=home&&window.scrollY>700&&end&&window.scrollY<end.offsetTop-window.innerHeight;
+      var stop=document.querySelector('.quotes')||end;var show=home&&window.scrollY>700&&stop&&stop.getBoundingClientRect().top>window.innerHeight-40;
       stk.classList.toggle('on',!!show);stk.setAttribute('aria-hidden',show?'false':'true');link.tabIndex=show?0:-1;
     }
     window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);
   }
+})();
+
+// SERVICE ROWS: a work picture slides to the row you point at, in its own column so no text is covered (wide screens, mouse only, no reduced motion)
+(function(){
+  var list=document.querySelector('.x-rows'),peek=document.querySelector('.x-peek');
+  if(!list||!peek||!window.matchMedia('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var wide=window.matchMedia('(min-width:1101px)'),img=peek.querySelector('img'),box=list.parentElement;
+  list.querySelectorAll('.x-row').forEach(function(row){
+    row.addEventListener('pointerenter',function(){
+      if(!wide.matches)return;
+      var b=box.getBoundingClientRect(),r=row.getBoundingClientRect(),t=row.querySelector('.x-row-text').getBoundingClientRect();
+      if(img.getAttribute('src')!==row.dataset.img)img.src=row.dataset.img;
+      peek.style.left=(t.left-b.left-24-110)+'px';peek.style.top=(r.top-b.top+r.height/2)+'px';
+      peek.classList.add('on');
+    });
+  });
+  list.addEventListener('pointerleave',function(){peek.classList.remove('on');});
+})();
+
+// WORK FILTER: shows one kind of project at a time; without JS every project shows
+(function(){
+  var bar=document.querySelector('.work-filter'),grid=document.querySelector('.work-grid');
+  if(!bar||!grid)return;bar.hidden=false;
+  var cards=grid.querySelectorAll('.work-card'),fade=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var f=b.dataset.f;
+    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    grid.classList.toggle('is-filtered',f!=='all');
+    cards.forEach(function(c){var show=f==='all'||c.dataset.cat===f;c.classList.toggle('is-out',!show);
+      if(show&&fade){c.style.opacity=0;requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.opacity='';});});}});
+    if(window.ScrollTrigger)ScrollTrigger.refresh();
+  });
+})();
+
+// CAREERS FORM: sends to the same Google Apps Script as the contact form.
+// The summary fields (first-name, email, service, message) keep it readable by the older script too;
+// the updated script (google-apps-script/contact-form.gs) also files it under Applications and saves the CV to Drive.
+(function(){
+  var f=document.getElementById('career-form');if(!f)return;
+  var file=f.elements['cv'],name=document.getElementById('c-cv-name'),MAX=5*1024*1024;
+  file.addEventListener('change',function(){var x=file.files[0];name.textContent=x?x.name+' ('+Math.max(1,Math.round(x.size/1024))+' KB)':'PDF or Word, up to 5 MB';});
+  window.handleApply=function(e){
+    e.preventDefault();
+    var note=document.getElementById('form-note'),v=function(n){var el=f.elements[n];return el&&el.value?el.value.trim():'';};
+    note.classList.remove('is-error');
+    var bad=null;
+    ['name','email','country','role','portfolio','availability','start','experience'].some(function(n){var el=f.elements[n];if(!el.value.trim()||!el.checkValidity()){bad=el;return true;}});
+    var cv=file.files[0];
+    if(!bad&&!cv&&!v('cv-link'))bad=f.elements['cv-link'];
+    if(!bad&&f.elements['cv-link'].value&&!f.elements['cv-link'].checkValidity())bad=f.elements['cv-link'];
+    if(!bad&&cv&&(cv.size>MAX||!/\.(pdf|docx?)$/i.test(cv.name)))bad=file;
+    if(bad){
+      note.classList.add('is-error');
+      note.textContent=bad===file?'Please upload a PDF or Word file of 5 MB or less, or paste a link to your CV.':bad===f.elements['cv-link']&&!cv?'Please upload your CV or paste a link to it.':'Please check this field: '+(document.querySelector('label[for="'+bad.id+'"]')||{textContent:'the highlighted field'}).textContent.replace(/\(optional\)/,'').trim()+'.';
+      bad.focus();return;
+    }
+    var card=f.closest('.contact-form-card'),btn=f.querySelector('button[type=submit]'),label=btn.querySelector('.btn-label');
+    btn.disabled=true;card.classList.add('is-sending');label.textContent='Sending';
+    var tools=Array.prototype.filter.call(f.querySelectorAll('input[name=tools]'),function(c){return c.checked;}).map(function(c){return c.value;}).join(', ');
+    var fields={name:v('name'),email:v('email'),country:v('country'),role:v('role'),portfolio:v('portfolio'),'cv-link':v('cv-link'),availability:v('availability'),start:v('start'),experience:v('experience'),rate:v('rate'),tools:tools,profile:v('profile'),note:v('note')};
+    var summary=['Careers application','Role: '+fields.role,'Country and time zone: '+fields.country,'Portfolio: '+fields.portfolio,'CV: '+(cv?'file attached ('+cv.name+')':'')+(fields['cv-link']?(cv?', link ':'')+fields['cv-link']:''),'Availability: '+fields.availability,'Can start: '+fields.start,'Experience: '+fields.experience,'Rate: '+(fields.rate||'-'),'Tools: '+(tools||'-'),'LinkedIn or website: '+(fields.profile||'-'),'',fields.note].join('\n');
+    var data=new URLSearchParams();
+    data.append('form','career');
+    Object.keys(fields).forEach(function(k){data.append(k,fields[k]);});
+    data.append('first-name',fields.name);data.append('last-name','');data.append('organization','Careers application');data.append('service',fields.role);data.append('message',summary);data.append('website',v('website'));
+    var settle=function(){card.classList.remove('is-sending');btn.disabled=false;label.textContent='Send application';};
+    var read=cv?new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]);};r.onerror=rej;r.readAsDataURL(cv);}):Promise.resolve(null);
+    read.then(function(b64){
+      if(b64){data.append('cv-name',cv.name);data.append('cv-type',cv.type||'application/octet-stream');data.append('cv-data',b64);}
+      return Promise.all([fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:data}),new Promise(function(r){setTimeout(r,800);})]);
+    }).then(function(){
+      settle();f.reset();name.textContent='PDF or Word, up to 5 MB';card.classList.add('is-sent');document.getElementById('form-success').focus({preventScroll:true});
+    }).catch(function(){
+      settle();note.classList.add('is-error');note.textContent='Sorry, that did not send. Your answers are still here. Please try again, or email your portfolio and CV to hello@exinstudio.com.';
+    });
+  };
 })();
