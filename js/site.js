@@ -222,7 +222,7 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
     if(!bad&&cv&&(cv.size>MAX||!/\.(pdf|docx?)$/i.test(cv.name)))bad=file;
     if(bad){
       note.classList.add('is-error');
-      note.textContent=bad===file?'Please upload a PDF or Word file of 5 MB or less, or paste a link to your CV.':bad===f.elements['cv-link']&&!cv?'Please upload your CV or paste a link to it.':'Please fill in '+(document.querySelector('label[for="'+bad.id+'"]')||{textContent:'this field'}).textContent.replace(/\(optional\)/,'').trim().toLowerCase()+' with a valid entry.';
+      note.textContent=bad===file?'Please upload a PDF or Word file of 5 MB or less, or paste a link to your CV.':bad===f.elements['cv-link']&&!cv?'Please upload your CV or paste a link to it.':'Please check this field: '+(document.querySelector('label[for="'+bad.id+'"]')||{textContent:'the highlighted field'}).textContent.replace(/\(optional\)/,'').trim()+'.';
       bad.focus();return;
     }
     var card=f.closest('.contact-form-card'),btn=f.querySelector('button[type=submit]'),label=btn.querySelector('.btn-label');

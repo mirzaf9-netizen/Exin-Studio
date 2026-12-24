@@ -754,3 +754,4 @@ h2{max-width:34ch;}
 .join-inner p{margin-top:10px;color:var(--text-secondary);}
 .join-inner .btn{flex:none;}
 @media(max-width:720px){.join-inner{flex-direction:column;align-items:flex-start;padding:28px;}}
+.careers-h{font-size:1.5rem;margin-bottom:20px;max-width:none;}
