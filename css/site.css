@@ -691,3 +691,19 @@ html:not(.js) .ct-cards{display:none;}
 @media(max-width:720px){.svc-strip-row{grid-template-columns:1fr 1fr;}.svc-strip figure:first-child{grid-column:1/-1;}.svc-strip figure:nth-child(2){transform:none;}.svc-strip{padding-bottom:64px;}}
 .svc-strip--report .svc-strip-row{grid-template-columns:2fr 1fr 1fr;}
 @media(max-width:720px){.svc-strip--report .svc-strip-row{grid-template-columns:1fr 1fr;}}
+/* Dec 23 fixes: service rows keep a column for the picture; quotes rebalanced */
+@media(min-width:1101px){
+  .x-row{grid-template-columns:72px minmax(0,1fr) 220px minmax(0,1fr) 56px;}
+  .x-row-text{grid-column:4;}
+  .x-row-go{grid-column:5;}
+}
+.x-peek{width:220px;transition:opacity .6s ease,transform .8s cubic-bezier(.22,.61,.36,1),top .9s cubic-bezier(.22,.61,.36,1);}
+@media(max-width:1100px){.x-peek{display:none;}}
+.quotes{grid-template-columns:repeat(3,minmax(0,1fr));}
+.quote:nth-child(n){grid-column:auto;grid-row:auto;}
+.quote:nth-child(2){grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:end;padding:48px;}
+.quote:nth-child(2) blockquote{max-width:30ch;}
+.quote:nth-child(2) figcaption{margin-top:0;}
+.quote{display:flex;flex-direction:column;justify-content:space-between;}
+@media(max-width:900px){.quotes{grid-template-columns:minmax(0,1fr);}.quote:nth-child(2){grid-template-columns:minmax(0,1fr);gap:24px;padding:32px;}}
+@media print{[style*="opacity: 0"]{opacity:1!important;transform:none!important;}.sticky-cta{display:none;}}

@@ -32,7 +32,7 @@ function initMotion(){
   motionMedia.add('(prefers-reduced-motion: no-preference)',function(){
     var page=document.querySelector('.page.active');
     function reveal(selector,y){
-      var els=page.querySelectorAll(selector);
+      var vh=window.innerHeight,els=Array.prototype.filter.call(page.querySelectorAll(selector),function(el){return el.getBoundingClientRect().top>vh*0.9;});
       if(!els.length)return;
       gsap.set(els,{opacity:0,y:y});
       ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:1.2,ease:'power2.out',stagger:.14,overwrite:true,clearProps:'opacity,transform'});}});
@@ -147,7 +147,7 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
       if(!en.isIntersecting)return;io.unobserve(en.target);
       var el=en.target,m=el.textContent.trim().match(/^(\d+)(.*)$/);if(!m)return;
       var to=+m[1],suffix=m[2],t0=null;
-      (function step(t){t0=t0||t;var p=Math.min((t-t0)/1200,1),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e)+suffix;if(p<1)requestAnimationFrame(step);})(performance.now());
+      requestAnimationFrame(function step(t){if(t0===null)t0=t;var p=Math.max(0,Math.min((t-t0)/1600,1)),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e)+suffix;if(p<1)requestAnimationFrame(step);else el.textContent=to+suffix;});
     });},{threshold:.6});
     nums.forEach(function(n){io.observe(n);});
   }
@@ -164,24 +164,28 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
     function sync(){
       var hp=document.getElementById('page-home');var home=!!hp&&hp.classList.contains('active');
       var end=document.querySelector('.footer-cta-deck');
-      var show=home&&window.scrollY>700&&end&&window.scrollY<end.offsetTop-window.innerHeight;
+      var stop=document.querySelector('.quotes')||end;var show=home&&window.scrollY>700&&stop&&stop.getBoundingClientRect().top>window.innerHeight-40;
       stk.classList.toggle('on',!!show);stk.setAttribute('aria-hidden',show?'false':'true');link.tabIndex=show?0:-1;
     }
     window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);
   }
 })();
 
-// SERVICE ROWS: a work preview follows the pointer over each row (mouse only, no reduced motion)
+// SERVICE ROWS: a work picture slides to the row you point at, in its own column so no text is covered (wide screens, mouse only, no reduced motion)
 (function(){
   var list=document.querySelector('.x-rows'),peek=document.querySelector('.x-peek');
   if(!list||!peek||!window.matchMedia('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var img=peek.querySelector('img'),box=list.parentElement,x=0,y=0,tx=0,ty=0,raf=0;
-  function loop(){x+=(tx-x)*0.12;y+=(ty-y)*0.12;peek.style.left=x+'px';peek.style.top=y+'px';raf=(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0;}
+  var wide=window.matchMedia('(min-width:1101px)'),img=peek.querySelector('img'),box=list.parentElement;
   list.querySelectorAll('.x-row').forEach(function(row){
-    row.addEventListener('pointerenter',function(e){if(img.getAttribute('src')!==row.dataset.img)img.src=row.dataset.img;peek.classList.add('on');});
-    row.addEventListener('pointerleave',function(){peek.classList.remove('on');});
+    row.addEventListener('pointerenter',function(){
+      if(!wide.matches)return;
+      var b=box.getBoundingClientRect(),r=row.getBoundingClientRect(),t=row.querySelector('.x-row-text').getBoundingClientRect();
+      if(img.getAttribute('src')!==row.dataset.img)img.src=row.dataset.img;
+      peek.style.left=(t.left-b.left-24-110)+'px';peek.style.top=(r.top-b.top+r.height/2)+'px';
+      peek.classList.add('on');
+    });
   });
-  box.addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();tx=e.clientX-r.left+170;ty=e.clientY-r.top;if(!peek.classList.contains('on')){x=tx;y=ty;}if(!raf)raf=requestAnimationFrame(loop);});
+  list.addEventListener('pointerleave',function(){peek.classList.remove('on');});
 })();
 
 // WORK FILTER: shows one kind of project at a time; without JS every project shows
