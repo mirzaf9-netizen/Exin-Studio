@@ -17,6 +17,10 @@ function doPost(e) {
   return saveEnquiry(p);
 }
 
+function safe(row) { // stops a typed value from running as a sheet formula
+  return row.map(function (v) { return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v; });
+}
+
 function sheetNamed(name, header) {
   var book = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = book.getSheetByName(name) || book.insertSheet(name);
@@ -26,7 +30,7 @@ function sheetNamed(name, header) {
 
 function saveEnquiry(p) {
   var sheet = sheetNamed('Enquiries', ['Received', 'First name', 'Last name', 'Email', 'Organization', 'Service', 'Message']);
-  sheet.appendRow([new Date(), p['first-name'], p['last-name'], p.email, p.organization, p.service, p.message]);
+  sheet.appendRow(safe([new Date(), p['first-name'], p['last-name'], p.email, p.organization, p.service, p.message]));
   MailApp.sendEmail({
     to: NOTIFY_TO,
     replyTo: p.email,
@@ -51,8 +55,8 @@ function saveApplication(p) {
   }
   var sheet = sheetNamed('Applications', ['Received', 'Name', 'Email', 'Country and time zone', 'Role', 'Portfolio',
     'CV file', 'CV link', 'Availability', 'Can start', 'Experience', 'Rate', 'Tools', 'LinkedIn or website', 'Note']);
-  sheet.appendRow([new Date(), p.name, p.email, p.country, p.role, p.portfolio, cvUrl, p['cv-link'],
-    p.availability, p.start, p.experience, p.rate, p.tools, p.profile, p.note]);
+  sheet.appendRow(safe([new Date(), p.name, p.email, p.country, p.role, p.portfolio, cvUrl, p['cv-link'],
+    p.availability, p.start, p.experience, p.rate, p.tools, p.profile, p.note]));
   MailApp.sendEmail({
     to: NOTIFY_TO,
     replyTo: p.email,
