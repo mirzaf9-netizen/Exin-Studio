@@ -32,16 +32,13 @@ function initMotion(){
   motionMedia.add('(prefers-reduced-motion: no-preference)',function(){
     var page=document.querySelector('.page.active');
     function reveal(selector,y){
-      var vh=window.innerHeight,els=Array.prototype.filter.call(page.querySelectorAll(selector),function(el){return el.getBoundingClientRect().top>vh*0.9;});
+      var els=page.querySelectorAll(selector);
       if(!els.length)return;
       gsap.set(els,{opacity:0,y:y});
-      ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:1.2,ease:'power2.out',stagger:.14,overwrite:true,clearProps:'opacity,transform'});}});
+      ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:function(batch){gsap.to(batch,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.08,overwrite:true,clearProps:'opacity,transform'});}});
     }
     reveal('.label, .section h2, .svc-stack h2, .footer-cta h2, .footer-cta p, .footer-cta-btns, .about-section .narrow > *',24);
-    reveal('.stat-item, .pick, .client-card, .how-step, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item, .x-card, .x-stats li, .x-rows li, .x-steps li, .x-who li, .x-lede',28);
-    // the process line fills in step with the scroll, slowly
-    var steps=page.querySelector('.x-steps');
-    if(steps)gsap.fromTo(steps,{'--prog':0},{'--prog':1,ease:'none',scrollTrigger:{trigger:steps,start:'top 85%',end:'bottom 55%',scrub:1.2}});
+    reveal('.stat-item, .pick, .client-card, .how-step, .pain-card, .quote, .benefit-card, .svc-card, .work-card, .exp-grid > a, .process li, .faq-item',32);
     var line=page.querySelector('.how-line');
     if(line)gsap.from(line,{scaleX:0,duration:.9,ease:'power2.inOut',clearProps:'transform',scrollTrigger:{trigger:line,start:'top 85%',once:true}});
     page.querySelectorAll('.svc-face').forEach(function(face){
@@ -147,7 +144,7 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
       if(!en.isIntersecting)return;io.unobserve(en.target);
       var el=en.target,m=el.textContent.trim().match(/^(\d+)(.*)$/);if(!m)return;
       var to=+m[1],suffix=m[2],t0=null;
-      requestAnimationFrame(function step(t){if(t0===null)t0=t;var p=Math.max(0,Math.min((t-t0)/1600,1)),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e)+suffix;if(p<1)requestAnimationFrame(step);else el.textContent=to+suffix;});
+      requestAnimationFrame(function step(t){if(t0===null)t0=t;var p=Math.max(0,Math.min((t-t0)/1200,1)),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e)+suffix;if(p<1)requestAnimationFrame(step);else el.textContent=to+suffix;});
     });},{threshold:.6});
     nums.forEach(function(n){io.observe(n);});
   }
@@ -164,43 +161,11 @@ window.addEventListener('load',function(){if(window.ScrollTrigger)ScrollTrigger.
     function sync(){
       var hp=document.getElementById('page-home');var home=!!hp&&hp.classList.contains('active');
       var end=document.querySelector('.footer-cta-deck');
-      var stop=document.querySelector('.quotes')||end;var show=home&&window.scrollY>700&&stop&&stop.getBoundingClientRect().top>window.innerHeight-40;
+      var show=home&&window.scrollY>700&&end&&window.scrollY<end.offsetTop-window.innerHeight;
       stk.classList.toggle('on',!!show);stk.setAttribute('aria-hidden',show?'false':'true');link.tabIndex=show?0:-1;
     }
     window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);
   }
-})();
-
-// SERVICE ROWS: a work picture slides to the row you point at, in its own column so no text is covered (wide screens, mouse only, no reduced motion)
-(function(){
-  var list=document.querySelector('.x-rows'),peek=document.querySelector('.x-peek');
-  if(!list||!peek||!window.matchMedia('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var wide=window.matchMedia('(min-width:1101px)'),img=peek.querySelector('img'),box=list.parentElement;
-  list.querySelectorAll('.x-row').forEach(function(row){
-    row.addEventListener('pointerenter',function(){
-      if(!wide.matches)return;
-      var b=box.getBoundingClientRect(),r=row.getBoundingClientRect(),t=row.querySelector('.x-row-text').getBoundingClientRect();
-      if(img.getAttribute('src')!==row.dataset.img)img.src=row.dataset.img;
-      peek.style.left=(t.left-b.left-24-110)+'px';peek.style.top=(r.top-b.top+r.height/2)+'px';
-      peek.classList.add('on');
-    });
-  });
-  list.addEventListener('pointerleave',function(){peek.classList.remove('on');});
-})();
-
-// WORK FILTER: shows one kind of project at a time; without JS every project shows
-(function(){
-  var bar=document.querySelector('.work-filter'),grid=document.querySelector('.work-grid');
-  if(!bar||!grid)return;bar.hidden=false;
-  var cards=grid.querySelectorAll('.work-card'),fade=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  bar.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;var f=b.dataset.f;
-    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-    grid.classList.toggle('is-filtered',f!=='all');
-    cards.forEach(function(c){var show=f==='all'||c.dataset.cat===f;c.classList.toggle('is-out',!show);
-      if(show&&fade){c.style.opacity=0;requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.opacity='';});});}});
-    if(window.ScrollTrigger)ScrollTrigger.refresh();
-  });
 })();
 
 // CAREERS FORM: sends to the same Google Apps Script as the contact form.
