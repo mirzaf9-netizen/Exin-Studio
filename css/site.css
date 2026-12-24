@@ -707,3 +707,11 @@ html:not(.js) .ct-cards{display:none;}
 .quote{display:flex;flex-direction:column;justify-content:space-between;}
 @media(max-width:900px){.quotes{grid-template-columns:minmax(0,1fr);}.quote:nth-child(2){grid-template-columns:minmax(0,1fr);gap:24px;padding:32px;}}
 @media print{[style*="opacity: 0"]{opacity:1!important;transform:none!important;}.sticky-cta{display:none;}}
+/* Dec 24: no section numbers; short headings stay on one line, long ones wrap evenly */
+.label::before{content:none;}
+h1,h2,h3{text-wrap:balance;}
+h2{max-width:34ch;}
+.x-head h2{max-width:28ch;}
+.page-hero h1{max-width:24ch;}
+.footer-cta-deck h2{max-width:22ch;}
+.who h2,.about-section h2{max-width:none;}

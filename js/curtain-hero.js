@@ -1,7 +1,7 @@
 // HOME HERO: "curtain split". Eight landscape work cards start stacked in the middle, then part
 // into two curved wings when the visitor clicks or scrolls, revealing the headline. Click empty space to close or reopen,
 // scroll down over a closed curtain to open it, and the wings drift with the pointer.
-// Starts closed, like the original component, and opens by itself after 1.5 seconds of no action.
+// Starts closed, like the original component, and opens by itself after 1 second of no action.
 // Plain-JS port of the Curtain Split Hero component Farman sent (React + framer-motion originally);
 // an eased tween drives the reveal and springs drive the pointer drift.
 (function(){
@@ -70,12 +70,12 @@
   size();new ResizeObserver(function(){size();kick();}).observe(stage);
   stage.classList.add('ct-ready');
   // starts closed; it opens when the visitor clicks, scrolls or tabs into it,
-  // or by itself after 1.5 seconds if they have done none of those
+  // or by itself after 1 second if they have done none of those
   draw();
   var acted=false;
   function act(){acted=true;}
   ['pointerdown','wheel','focusin','touchstart','keydown'].forEach(function(t){stage.addEventListener(t,act,{passive:true});});
-  setTimeout(function(){if(!acted&&prog.t<0.5)open(1);},1500);
+  setTimeout(function(){if(!acted&&prog.t<0.5)open(1);},1000);
   // closed: any click opens it (a card click opens the curtain, not the link).
   // open: a click on empty space closes it; cards, buttons and the headline work as normal.
   // the state is read at pointerdown, because pressing a card focuses its link before the click lands
